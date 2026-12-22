@@ -3,232 +3,189 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NOVARIA STUDIO — Игровая студия и вселенные</title>
+  <title>NOVARIA STUDIO — Создаём. Развиваем. Воплощаем.</title>
   <style>
     :root {
-      --bg: #06050c;
-      --surface: rgba(18, 15, 32, 0.85);
-      --surface-solid: #120f20;
-      --surface-hover: #1c1833;
-      --border: rgba(139, 92, 246, 0.24);
-      --primary: #8b5cf6;
-      --primary-dark: #6d28d9;
-      --primary-glow: rgba(139, 92, 246, 0.35);
-      --gold: #f59e0b;
-      --secondary: #c4b5fd;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    [data-theme="winter"] {
-      --bg: #050a14;
-      --surface: rgba(13, 23, 42, 0.85);
-      --surface-solid: #0d172a;
-      --surface-hover: #162542;
-      --border: rgba(56, 189, 248, 0.3);
-      --primary: #38bdf8;
-      --primary-dark: #0284c7;
-      --primary-glow: rgba(56, 189, 248, 0.35);
-      --secondary: #bae6fd;
+      --bg: #080611;
+      --surface: rgba(20, 15, 36, 0.82);
+      --surface-solid: #140f24;
+      --surface-hover: #1e1636;
+      --border: rgba(168, 85, 247, 0.28);
+      --primary: #9333ea;
+      --primary-light: #c084fc;
+      --primary-glow: rgba(147, 51, 234, 0.42);
+      --accent: #e879f9;
+      --text: #faf5ff;
+      --muted: #a19bb5;
     }
     [data-theme="halloween"] {
-      --bg: #0c0605;
-      --surface: rgba(28, 14, 11, 0.85);
-      --surface-solid: #1c0e0b;
-      --surface-hover: #2b1611;
-      --border: rgba(249, 115, 22, 0.35);
-      --primary: #f97316;
-      --primary-dark: #c2410c;
-      --primary-glow: rgba(249, 115, 22, 0.4);
-      --secondary: #fdba74;
+      --border: rgba(249, 115, 22, 0.38);
+      --primary: #ea580c;
+      --primary-light: #fdba74;
+      --primary-glow: rgba(234, 88, 12, 0.45);
+      --accent: #f97316;
     }
     [data-theme="summer"] {
-      --bg: #0a0805;
-      --surface: rgba(24, 19, 12, 0.85);
-      --surface-solid: #18130c;
-      --surface-hover: #261e13;
-      --border: rgba(234, 179, 8, 0.3);
-      --primary: #eab308;
-      --primary-dark: #ca8a04;
-      --primary-glow: rgba(234, 179, 8, 0.35);
-      --secondary: #fef08a;
+      --border: rgba(234, 179, 8, 0.35);
+      --primary: #d97706;
+      --primary-light: #fde047;
+      --primary-glow: rgba(217, 119, 6, 0.4);
+      --accent: #facc15;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -15%, var(--primary-glow) 0%, transparent 55%),
+        radial-gradient(circle at 15% 55%, rgba(126, 34, 206, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.1) 0%, transparent 45%);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
     }
-    .bg-nebula {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 20% 15%, var(--primary-glow) 0%, transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.14) 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 65%);
-    }
-    #starfield, #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-    .star { position: absolute; background: #fff; border-radius: 50%; opacity: 0.4; animation: twinkle 3s infinite alternate; }
-    @keyframes twinkle { from { opacity: 0.15; } to { opacity: 0.75; } }
-    .particle { position: absolute; top: -24px; color: var(--secondary); opacity: 0.45; animation: fall linear infinite; user-select: none; }
+    #particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .particle { position: absolute; top: -24px; color: #e9d5ff; opacity: 0.45; animation: fall linear infinite; user-select: none; }
     @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(6, 5, 12, 0.82); backdrop-filter: blur(16px);
+      background: rgba(8, 6, 17, 0.8); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
+      max-width: 1120px; margin: 0 auto; padding: 16px 24px;
       display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
     }
-    .logo { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 900; letter-spacing: 1.2px; cursor: pointer; user-select: none; }
+    .logo { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 900; letter-spacing: 1.4px; cursor: pointer; user-select: none; }
     .logo-badge {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #31106e);
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), #4c1d95);
       display: grid; place-items: center; font-size: 18px; color: #fff;
-      box-shadow: 0 0 18px var(--primary-glow); transition: transform 0.15s;
+      box-shadow: 0 0 20px var(--primary-glow); transition: transform 0.15s;
     }
     .logo:active .logo-badge { transform: scale(0.9) rotate(-8deg); }
-    .nav-menu { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-    .nav-menu a, .drop-trigger {
-      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
-      background: none; border: none; cursor: pointer; transition: 0.2s;
-      display: inline-flex; align-items: center; gap: 5px;
+    .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .btn-support-top {
+      background: rgba(147, 51, 234, 0.16); border: 1px solid var(--border);
+      color: var(--primary-light); padding: 9px 18px; border-radius: 11px;
+      font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
     }
-    .nav-menu a:hover, .drop-trigger:hover { color: #fff; }
-    .dropdown { position: relative; }
-    .dropdown-menu {
-      position: absolute; top: 130%; left: 0; min-width: 220px;
-      background: var(--surface-solid); border: 1px solid var(--border);
-      border-radius: 14px; padding: 8px; display: none;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    .btn-support-top:hover { background: var(--primary); color: #fff; box-shadow: 0 0 18px var(--primary-glow); }
+    [data-theme="winter"] .snow-cap { position: relative; overflow: visible; }
+    [data-theme="winter"] .snow-cap::before {
+      content: ""; position: absolute; top: -6px; left: 6px; right: 6px; height: 11px;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 70%, rgba(186, 230, 253, 0.4) 100%);
+      border-radius: 999px 999px 12px 12px;
+      box-shadow: 0 3px 8px rgba(255, 255, 255, 0.35), inset 0 -2px 3px rgba(147, 197, 253, 0.6);
+      pointer-events: none;
     }
-    .dropdown:hover .dropdown-menu { display: block; }
-    .dropdown-menu a { display: block; padding: 10px 14px; border-radius: 9px; color: var(--text); font-size: 13px; }
-    .dropdown-menu a:hover { background: var(--surface-hover); color: var(--secondary); }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .btn-sm-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 800; box-shadow: 0 4px 14px var(--primary-glow); transition: 0.2s;
+    [data-theme="winter"] .snow-cap::after {
+      content: ""; position: absolute; top: 3px; left: 18px; width: 6px; height: 9px;
+      background: linear-gradient(180deg, #e0f2fe, transparent);
+      border-radius: 0 0 6px 6px;
+      box-shadow: 28px 2px 0 -1px rgba(224, 242, 254, 0.8), 75px -1px 0 0 rgba(224, 242, 254, 0.9), 130px 1px 0 -1px rgba(224, 242, 254, 0.7);
+      pointer-events: none;
     }
-    .btn-sm-gold {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #111; border: none; padding: 9px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.2s;
+    [data-theme="winter"] .frost-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 30px rgba(0, 0, 0, 0.4);
+      border-top-color: rgba(224, 242, 254, 0.55);
     }
-    .btn-sm-primary:hover, .btn-sm-gold:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .hero { text-align: center; padding: 96px 0 76px; }
-    .pill-badge {
+    .hero { text-align: center; padding: 92px 0 68px; }
+    .season-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border); color: var(--secondary);
-      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--primary-light);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 24px;
     }
-    h1 { font-size: clamp(38px, 6vw, 66px); font-weight: 900; line-height: 1.06; letter-spacing: -1px; margin-bottom: 18px; }
-    .hero-sub { font-size: 20px; font-weight: 700; color: var(--secondary); margin-bottom: 14px; letter-spacing: 0.5px; }
-    .hero p { max-width: 640px; margin: 0 auto 38px; color: var(--muted); font-size: 17px; }
-    .hero-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
-    .btn-hero-main {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    h1 { font-size: clamp(38px, 6vw, 66px); font-weight: 900; line-height: 1.06; letter-spacing: -1px; margin-bottom: 16px; }
+    .slogan {
+      font-size: clamp(20px, 2.8vw, 28px); font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--primary-light), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 20px; letter-spacing: 0.5px;
+    }
+    .hero p { max-width: 620px; margin: 0 auto 38px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; }
+    .btn-main {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--primary), #6b21a8);
       color: #fff; text-decoration: none; font-weight: 800; font-size: 15px;
-      padding: 16px 34px; border-radius: 14px; box-shadow: 0 10px 30px var(--primary-glow);
-      transition: 0.2s; display: inline-flex; align-items: center; gap: 10px; border: none; cursor: pointer;
+      padding: 16px 34px; border-radius: 14px; border: none; cursor: pointer;
+      box-shadow: 0 10px 30px var(--primary-glow); transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn-hero-ghost {
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 38px var(--primary-glow); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
       background: var(--surface); border: 1px solid var(--border); color: #fff;
-      text-decoration: none; font-weight: 700; font-size: 15px;
-      padding: 16px 30px; border-radius: 14px; transition: 0.2s; cursor: pointer;
+      font-weight: 700; font-size: 15px; padding: 16px 28px; border-radius: 14px;
+      cursor: pointer; transition: 0.2s; text-decoration: none;
     }
-    .btn-hero-main:hover, .btn-hero-ghost:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .section { padding: 64px 0; }
-    .section-center { text-align: center; margin-bottom: 42px; }
-    .section-title { font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; }
-    .section-desc { color: var(--muted); font-size: 15px; margin-top: 8px; }
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; text-align: center; }
-    .stat-val { font-size: 28px; font-weight: 900; color: #fff; }
-    .stat-lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
-    .progress-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; margin-top: 12px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 25%; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
-    .donate-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 28px; }
-    .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-    .preset-btn {
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #fff;
-      padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    .btn-ghost:hover { background: var(--surface-hover); border-color: var(--primary-light); transform: translateY(-2px); }
+    .core-widget {
+      margin: 44px auto 0; max-width: 540px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 10px 14px 10px 18px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
     }
-    .preset-btn.active, .preset-btn:hover { background: var(--primary); border-color: var(--primary); }
-    .input-dark {
-      width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--border);
-      color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 15px; margin-bottom: 12px; outline: none;
+    .core-msg { font-size: 13px; color: var(--primary-light); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .core-btn {
+      background: rgba(147, 51, 234, 0.22); border: 1px solid var(--border);
+      color: #fff; font-size: 12px; font-weight: 700; padding: 7px 14px;
+      border-radius: 999px; cursor: pointer; white-space: nowrap; transition: 0.2s;
     }
-    .input-dark:focus { border-color: var(--primary); }
-    .wall-item {
+    .core-btn:hover { background: var(--primary); }
+    .section { padding: 56px 0; }
+    .section-title { font-size: 28px; font-weight: 900; margin-bottom: 26px; letter-spacing: -0.3px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; transition: 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); background: var(--surface-hover); border-color: var(--primary-light); }
+    .card-ico {
+      width: 44px; height: 44px; border-radius: 12px; background: rgba(147, 51, 234, 0.16);
+      display: grid; place-items: center; font-size: 20px; margin-bottom: 16px; color: var(--primary-light);
+    }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .media-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .media-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .tag-soon {
+      background: rgba(147, 51, 234, 0.16); border: 1px solid var(--border);
+      color: var(--primary-light); font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    footer {
+      margin-top: 64px; padding: 32px 0; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06);
-      padding: 14px 18px; border-radius: 14px; margin-bottom: 10px;
+      flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 13px;
     }
-    .marquee-wrap {
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      background: rgba(18, 15, 32, 0.6); padding: 14px 0; overflow: hidden;
-      white-space: nowrap; position: relative; z-index: 2;
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(4, 3, 10, 0.82); backdrop-filter: blur(8px);
+      display: none; place-items: center; z-index: 100; padding: 20px;
     }
-    .marquee-track {
-      display: inline-block; animation: marquee 28s linear infinite;
-      font-weight: 800; font-size: 13px; letter-spacing: 1.5px; color: var(--secondary);
-    }
-    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .duration-bar {
-      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      padding: 6px; border-radius: 14px; gap: 6px; margin-bottom: 32px;
-    }
-    .dur-btn { background: transparent; border: none; color: var(--muted); padding: 8px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .dur-btn.active { background: var(--primary); color: #fff; }
-    .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .tier-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-      padding: 30px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s;
-    }
-    .tier-card.featured { border-color: var(--primary); box-shadow: 0 0 35px var(--primary-glow); }
-    .tier-card:hover { transform: translateY(-4px); }
-    .tier-price { font-size: 36px; font-weight: 900; margin: 14px 0; }
-    .tier-list { list-style: none; margin: 18px 0 26px; font-size: 14px; color: var(--muted); }
-    .tier-list li { margin-bottom: 10px; display: flex; gap: 8px; }
-    .jobs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .job-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
-    .job-card h3 { font-size: 19px; margin-bottom: 10px; }
-    .job-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-    .about-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; }
-    .nova-output {
-      margin-top: 14px; padding: 14px 18px; border-radius: 12px;
-      background: rgba(0, 0, 0, 0.45); border-left: 3px solid var(--primary);
-      font-family: Consolas, monospace; font-size: 14px; color: var(--secondary);
-    }
-    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
-    .faq-q { width: 100%; text-align: left; background: none; border: none; color: #fff; padding: 18px 22px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
-    .faq-a { max-height: 0; overflow: hidden; transition: 0.25s; padding: 0 22px; color: var(--muted); font-size: 14px; }
-    .faq-item.open .faq-a { max-height: 160px; padding-bottom: 18px; }
-    footer { border-top: 1px solid var(--border); background: rgba(6, 5, 12, 0.9); padding: 56px 0 32px; margin-top: 64px; position: relative; z-index: 2; }
-    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
-    .footer-col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; color: #fff; }
-    .footer-col a { display: block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 9px; }
-    .footer-col a:hover { color: var(--secondary); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); flex-wrap: wrap; gap: 12px; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); display: none; place-items: center; z-index: 100; padding: 20px; }
     .modal-bg.open { display: grid; }
-    .modal-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; max-width: 460px; width: 100%; padding: 30px; position: relative; }
+    .modal-card {
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px;
+      max-width: 440px; width: 100%; padding: 30px; position: relative;
+    }
     .close-btn { position: absolute; top: 16px; right: 20px; background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
-    @media (max-width: 900px) {
-      .stats-row, .donate-grid, .tiers-grid, .jobs-grid, .about-grid, .footer-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .cards-3, .media-grid { grid-template-columns: 1fr; }
+      .core-widget { border-radius: 18px; flex-direction: column; align-items: stretch; text-align: center; }
+      .core-msg { white-space: normal; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-nebula"></div>
-  <div id="starfield"></div>
   <div id="particles"></div>
   <header>
     <div class="nav-inner">
@@ -236,278 +193,124 @@
         <div class="logo-badge">N</div>
         <span>NOVARIA STUDIO</span>
       </div>
-      <nav class="nav-menu">
-        <a href="#donate">Поддержать</a>
-        <a href="#tiers">Тарифы</a>
+      <nav class="nav-links">
+        <a href="#studio">О студии</a>
         <a href="#team">Команда</a>
-        <div class="dropdown">
-          <button class="drop-trigger">Студия ▾</button>
-          <div class="dropdown-menu">
-            <a href="#about">О нашей студии</a>
-            <a href="#pulseText">Архив Ядра Novaria</a>
-            <a href="#team">Вступить в команду</a>
-            <a href="#faq">Частые вопросы</a>
-          </div>
-        </div>
+        <a href="#media">Медиа</a>
+        <button class="btn-support-top snow-cap" onclick="openModal('donateModal')">♥ Поддержать студию</button>
       </nav>
-      <div class="header-actions">
-        <a id="navDownload" class="btn-sm-primary" href="#">⬇ СКАЧАТЬ</a>
-        <button class="btn-sm-gold" onclick="location.href='#donate'">★ ПОДДЕРЖАТЬ</button>
-      </div>
     </div>
   </header>
   <div class="container">
     <section class="hero">
-      <div class="pill-badge" id="seasonLabel">✦ СТУДИЯ РАЗРАБОТКИ ИГРОВЫХ ВСЕЛЕННЫХ</div>
+      <div class="season-pill" id="seasonLabel">✦ NOVARIA STUDIO</div>
       <h1>Novaria Studio</h1>
-      <div class="hero-sub">СОЗДАЁМ МИРЫ, ВОПЛОЩАЕМ ИДЕИ</div>
-      <p>Независимая игровая студия. Разрабатываем масштабные вселенные, сюжетные события и объединяем всё в фирменном лаунчере.</p>
-      <div class="hero-btns">
-        <a id="heroDownload" class="btn-hero-main" href="#">⬇ СКАЧАТЬ ЛАУНЧЕР</a>
-        <a class="btn-hero-ghost" href="#tiers">ВЫБРАТЬ ТАРИФ →</a>
+      <div class="slogan">Создаём. Развиваем. Воплощаем.</div>
+      <p>Независимая игровая студия. Проектируем авторские вселенные с глубокой историей, живой атмосферой и масштабными событиями.</p>
+      <div class="hero-actions">
+        <a id="downloadBtn" class="btn-main snow-cap" href="#">⬇ Скачать лаунчер</a>
+        <button class="btn-ghost snow-cap" onclick="openModal('donateModal')">★ Поддержать команду</button>
       </div>
       <div style="margin-top: 14px; font-size: 13px; color: var(--muted);" id="releaseInfo">Windows 10/11 (64-bit) • Официальный клиент студии</div>
-    </section>
-    <section class="section" id="donate">
-      <div class="section-center">
-        <div class="pill-badge">ПОДДЕРЖКА</div>
-        <h2 class="section-title">Поддержать проект</h2>
-        <p class="section-desc">Серверы, разработка новых вселенных и события держатся на энтузиазме и вашей поддержке.</p>
-      </div>
-      <div class="stats-row">
-        <div class="stat-card">
-          <div class="stat-val">1 250 ₽</div>
-          <div class="stat-lbl">собрано за месяц</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val">2</div>
-          <div class="stat-lbl">основателя в деле</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val">5 000 ₽</div>
-          <div class="stat-lbl">цель на игровые серверы</div>
-          <div class="progress-bar"><div class="progress-fill"></div></div>
-        </div>
-      </div>
-      <div class="donate-grid">
-        <div class="panel">
-          <div class="presets">
-            <button class="preset-btn" onclick="setAmount(100, this)">100 ₽</button>
-            <button class="preset-btn active" onclick="setAmount(300, this)">300 ₽</button>
-            <button class="preset-btn" onclick="setAmount(500, this)">500 ₽</button>
-            <button class="preset-btn" onclick="setAmount(1000, this)">1 000 ₽</button>
-          </div>
-          <input type="number" id="donateSum" class="input-dark" value="300" placeholder="Своя сумма (₽)">
-          <input type="text" id="donateName" class="input-dark" placeholder="Ваш ник для Стены благодарностей">
-          <button id="donateSubmit" class="btn-hero-main" style="width: 100%; justify-content: center;" onclick="goDonate()">♥ ПОДДЕРЖАТЬ НА 300 ₽</button>
-          <p style="font-size: 12px; color: var(--muted); margin-top: 12px;">Перевод через официальную кассу студии. Личные данные команды защищены, а средства идут прямо в бюджет разработки.</p>
-        </div>
-        <div class="panel">
-          <h3 style="font-size: 16px; text-transform: uppercase; margin-bottom: 16px; color: var(--secondary);">★ Стена благодарностей</h3>
-          <div class="wall-item">
-            <div><strong>Основатель Novaria</strong><div style="font-size: 12px; color: var(--muted);">Старт инфраструктуры</div></div>
-            <span style="font-weight: 800; color: var(--secondary);">1 000 ₽</span>
-          </div>
-          <div class="wall-item">
-            <div><strong>black_Kat</strong><div style="font-size: 12px; color: var(--muted);">На развитие вселенной</div></div>
-            <span style="font-weight: 800; color: var(--secondary);">250 ₽</span>
-          </div>
-          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 13px; color: var(--muted);">
-            <strong style="color: #fff;">Куда идут средства:</strong> Аренда мощных выделенных серверов, разработка новых сюжетных событий, заказ 3D-моделей и саундтреков.
-          </div>
-        </div>
+      <div class="core-widget frost-card">
+        <div class="core-msg" id="pulseText">✦ Нажми на импульс, чтобы узнать факт о студии</div>
+        <button class="core-btn" onclick="triggerPulse()">⚡ Импульс Ядра</button>
       </div>
     </section>
-  </div>
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      ✦ АВТОРСКИЕ ВСЕЛЕННЫЕ &nbsp;&nbsp;&nbsp; ✦ СОБСТВЕННАЯ ЭКОСИСТЕМА &nbsp;&nbsp;&nbsp; ✦ ГЛОБАЛЬНЫЕ СОБЫТИЯ &nbsp;&nbsp;&nbsp; ✦ БЕЗ ШАБЛОНОВ &nbsp;&nbsp;&nbsp; ✦ ЖИВОЕ СООБЩЕСТВО &nbsp;&nbsp;&nbsp; ✦ УНИКАЛЬНЫЙ ОПЫТ &nbsp;&nbsp;&nbsp;
-      ✦ АВТОРСКИЕ ВСЕЛЕННЫЕ &nbsp;&nbsp;&nbsp; ✦ СОБСТВЕННАЯ ЭКОСИСТЕМА &nbsp;&nbsp;&nbsp; ✦ ГЛОБАЛЬНЫЕ СОБЫТИЯ &nbsp;&nbsp;&nbsp; ✦ БЕЗ ШАБЛОНОВ &nbsp;&nbsp;&nbsp; ✦ ЖИВОЕ СООБЩЕСТВО &nbsp;&nbsp;&nbsp; ✦ УНИКАЛЬНЫЙ ОПЫТ &nbsp;&nbsp;&nbsp;
-    </div>
-  </div>
-  <div class="container">
-    <section class="section" id="tiers">
-      <div class="section-center">
-        <div class="pill-badge">ТАРИФЫ И ДОСТУП</div>
-        <h2 class="section-title">Наши тарифы</h2>
-        <p class="section-desc">Выбирай уровень участия в жизни студии — от базового игрока до закрытого круга Основателей.</p>
-        <div style="margin-top: 22px;">
-          <div class="duration-bar">
-            <button class="dur-btn active" onclick="setMult(1, this)">1 мес</button>
-            <button class="dur-btn" onclick="setMult(2.7, this)">3 мес (-10%)</button>
-            <button class="dur-btn" onclick="setMult(5, this)">6 мес (-17%)</button>
-            <button class="dur-btn" onclick="setMult(9, this)">12 мес (-25%)</button>
-          </div>
+    <section class="section" id="studio">
+      <h2 class="section-title">Как мы создаём игры</h2>
+      <div class="cards-3">
+        <div class="card frost-card">
+          <div class="card-ico">✦</div>
+          <h3>Собственные вселенные</h3>
+          <p>Не работаем по чужим шаблонам — придумываем миры, фракции и сюжетные линии с нуля, чтобы каждая история запоминалась.</p>
         </div>
-      </div>
-      <div class="tiers-grid">
-        <div class="tier-card">
-          <div>
-            <div style="font-size: 13px; color: var(--secondary); font-weight: 800;">СТАРТОВЫЙ</div>
-            <h3>Путник</h3>
-            <div class="tier-price" data-base="0">Бесплатно</div>
-            <ul class="tier-list">
-              <li><span>✓</span> Базовый доступ к открытым проектам студии</li>
-              <li><span>✓</span> Официальный лаунчер Novaria</li>
-              <li><span>✓</span> Участие в общих событиях</li>
-            </ul>
-          </div>
-          <a id="tierFreeBtn" class="btn-hero-ghost" style="text-align: center;" href="#">НАЧАТЬ БЕСПЛАТНО</a>
+        <div class="card frost-card">
+          <div class="card-ico">⚔</div>
+          <h3>События, меняющие мир</h3>
+          <p>Проводим масштабные ивенты, где действия и решения игроков напрямую влияют на судьбу целых земель.</p>
         </div>
-        <div class="tier-card featured">
-          <div>
-            <div style="font-size: 13px; color: var(--primary); font-weight: 800;">ПОПУЛЯРНЫЙ</div>
-            <h3>Страж</h3>
-            <div class="tier-price" data-base="299">299 ₽</div>
-            <ul class="tier-list">
-              <li><span>✓</span> Доступ к закрытым бета-тестам новых сборок</li>
-              <li><span>✓</span> Уникальный плащ Стража в лаунчере</li>
-              <li><span>✓</span> Приоритетный вход на серверы ивентов</li>
-              <li><span>✓</span> Ник в титрах и на Стене благодарностей</li>
-            </ul>
-          </div>
-          <button class="btn-hero-main" style="width: 100%; justify-content: center;" onclick="selectTier('Страж', 299)">ВЫБРАТЬ ТАРИФ</button>
-        </div>
-        <div class="tier-card">
-          <div>
-            <div style="font-size: 13px; color: var(--gold); font-weight: 800;">МАКСИМУМ</div>
-            <h3>Лорд Новарии</h3>
-            <div class="tier-price" data-base="999">999 ₽</div>
-            <ul class="tier-list">
-              <li><span>✓</span> Всё, что входит в тариф «Страж»</li>
-              <li><span>✓</span> Эксклюзивный плащ Основателя</li>
-              <li><span>✓</span> Прямое голосование за новые механики и лор</li>
-              <li><span>✓</span> Возможность назвать именного NPC в мире</li>
-            </ul>
-          </div>
-          <button class="btn-hero-ghost" style="width: 100%;" onclick="selectTier('Лорд Новарии', 999)">ВЫБРАТЬ ТАРИФ</button>
+        <div class="card frost-card">
+          <div class="card-ico">💎</div>
+          <h3>Внимание к деталям</h3>
+          <p>От атмосферы и звуков до удобства собственного лаунчера — делаем каждый элемент на максимальном уровне.</p>
         </div>
       </div>
     </section>
     <section class="section" id="team">
-      <div class="section-center">
-        <div class="pill-badge">КАРЬЕРА</div>
-        <h2 class="section-title">Вступить в команду</h2>
-        <p class="section-desc">Ищем увлечённых людей в команду Novaria Studio. Оставь заявку в один клик.</p>
-      </div>
-      <div class="jobs-grid">
-        <div class="job-card">
-          <div>
-            <h3>Тестировщик</h3>
-            <p>Проверка новых миров, поиск багов в боёвке и осадных механиках до официального выхода обновлений.</p>
-          </div>
-          <button class="btn-hero-ghost" style="width: 100%;" onclick="openApply('Тестировщик')">→ ОТКЛИКНУТЬСЯ</button>
+      <h2 class="section-title">Вступить в команду</h2>
+      <div class="cards-3">
+        <div class="card frost-card">
+          <h3>Тестировщик</h3>
+          <p style="margin-bottom: 18px;">Участие в закрытых проверках новых миров и механик до официального выхода.</p>
+          <button class="btn-ghost" style="width: 100%; padding: 11px; font-size: 14px;" onclick="openApply('Тестировщик')">Откликнуться →</button>
         </div>
-        <div class="job-card">
-          <div>
-            <h3>Модератор сообщества</h3>
-            <p>Поддержание порядка в будущих каналах Discord и YouTube, помощь новичкам и координация игроков на ивентах.</p>
-          </div>
-          <button class="btn-hero-ghost" style="width: 100%;" onclick="openApply('Модератор сообщества')">→ ОТКЛИКНУТЬСЯ</button>
+        <div class="card frost-card">
+          <h3>Модератор</h3>
+          <p style="margin-bottom: 18px;">Помощь игрокам, порядок в будущих каналах Discord и координация на событиях.</p>
+          <button class="btn-ghost" style="width: 100%; padding: 11px; font-size: 14px;" onclick="openApply('Модератор')">Откликнуться →</button>
         </div>
-        <div class="job-card">
-          <div>
-            <h3>Контент-мейкер / Художник</h3>
-            <p>Создание трейлеров, скриншотов, текстур и визуального стиля для вселенных Novaria Studio.</p>
-          </div>
-          <button class="btn-hero-ghost" style="width: 100%;" onclick="openApply('Контент-мейкер / Художник')">→ ОТКЛИКНУТЬСЯ</button>
+        <div class="card frost-card">
+          <h3>Контент / Арт</h3>
+          <p style="margin-bottom: 18px;">Создание трейлеров, визуала, текстур и оформление миров Novaria Studio.</p>
+          <button class="btn-ghost" style="width: 100%; padding: 11px; font-size: 14px;" onclick="openApply('Контент / Арт')">Откликнуться →</button>
         </div>
       </div>
     </section>
-    <section class="section" id="about">
-      <div class="panel about-grid">
-        <div>
-          <div class="pill-badge">О СТУДИИ</div>
-          <h2 class="section-title" style="margin-bottom: 14px;">О нашей студии</h2>
-          <p style="color: var(--muted); font-size: 15px;">Novaria Studio — независимая команда разработчиков, которая превращает смелые идеи в полноценные игровые миры. Мы не копируем шаблоны: строим собственные сюжеты, пишем авторские механики и развиваем живое комьюнити.</p>
-          <div class="nova-output" id="pulseText">[ЯДРО NOVARIA]: Нажми кнопку справа, чтобы перехватить шифровку из архива...</div>
+    <section class="section" id="media">
+      <h2 class="section-title">Сообщество и медиа</h2>
+      <div class="media-grid">
+        <div class="media-card frost-card">
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 4px;">Discord-сервер Novaria</h3>
+            <p style="font-size: 14px; color: var(--muted);">Главный штаб сообщества, анонсы и общение с разработчиками.</p>
+          </div>
+          <span class="tag-soon">Скоро</span>
         </div>
-        <div style="text-align: center;">
-          <div style="font-size: 42px; margin-bottom: 12px;">⚡</div>
-          <button class="btn-hero-main" style="width: 100%; justify-content: center;" onclick="triggerPulse()">ПЕРЕХВАТИТЬ СИГНАЛ</button>
-          <div style="font-size: 12px; color: var(--muted); margin-top: 10px;">Архив секретов и хроник</div>
+        <div class="media-card frost-card">
+          <div>
+            <h3 style="font-size: 18px; margin-bottom: 4px;">YouTube-канал студии</h3>
+            <p style="font-size: 14px; color: var(--muted);">Трейлеры вселенных, дневники разработки и записи крупных ивентов.</p>
+          </div>
+          <span class="tag-soon">Скоро</span>
         </div>
       </div>
     </section>
-    <section class="section" id="faq">
-      <div class="section-center">
-        <div class="pill-badge">ВОПРОСЫ</div>
-        <h2 class="section-title">Частые вопросы</h2>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как начать играть в проекты Novaria Studio?<span>▾</span></button>
-        <div class="faq-a">Скачай наш официальный лаунчер по кнопке вверху страницы, зарегистрируй аккаунт и выбери доступный проект.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли играть бесплатно без покупки тарифа?<span>▾</span></button>
-        <div class="faq-a">Да! Тариф «Путник» полностью бесплатный. Платные тарифы и донаты дают косметические бонусы, доступ к ранним тестам и помогают оплачивать серверы.</div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Когда откроются Discord и YouTube студии?<span>▾</span></button>
-        <div class="faq-a">Мы уже готовим официальные каналы к запуску. Ссылки появятся в шапке и подвале сайта сразу после открытия.</div>
-      </div>
-    </section>
+    <footer>
+      <div>© 2026 Novaria Studio. Создаём. Развиваем. Воплощаем.</div>
+      <div>novaria.dev.studio@gmail.com</div>
+    </footer>
   </div>
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="logo" style="margin-bottom: 12px;">
-            <div class="logo-badge">N</div>
-            <span>NOVARIA STUDIO</span>
-          </div>
-          <p style="font-size: 13px; color: var(--muted);">Создаём игровые вселенные, масштабные события и собственные технологии.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Навигация</h4>
-          <a href="#donate">Поддержать проект</a>
-          <a href="#tiers">Тарифы</a>
-          <a href="#faq">Частые вопросы</a>
-        </div>
-        <div class="footer-col">
-          <h4>Студия</h4>
-          <a href="#about">О нашей студии</a>
-          <a href="#team">Вступить в команду</a>
-          <a href="#pulseText">Архив Ядра</a>
-        </div>
-        <div class="footer-col">
-          <h4>Контакты и медиа</h4>
-          <a href="mailto:novaria.dev.studio@gmail.com">novaria.dev.studio@gmail.com</a>
-          <a href="#about" onclick="alert('Discord-сервер студии откроется совсем скоро!')">Discord (Скоро)</a>
-          <a href="#about" onclick="alert('YouTube-канал Novaria Studio в разработке!')">YouTube (Скоро)</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div>© 2026 Novaria Studio. Все права защищены.</div>
-        <div>Сделано командой Novaria Studio</div>
-      </div>
+  <div class="modal-bg" id="donateModal" onclick="if(event.target===this) closeModal('donateModal')">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModal('donateModal')">×</button>
+      <h3 style="font-size: 22px; margin-bottom: 10px;">Поддержать Novaria Studio</h3>
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Официальная касса студии. Перевод полностью анонимный, без раскрытия личных данных команды — все средства идут на развитие новых миров и серверов.</p>
+      <a class="btn-main" style="width: 100%; justify-content: center;" href="https://cloudtips.ru" target="_blank">♥ Перейти к поддержке →</a>
     </div>
-  </footer>
+  </div>
   <div class="modal-bg" id="applyModal" onclick="if(event.target===this) closeModal('applyModal')">
     <div class="modal-card">
       <button class="close-btn" onclick="closeModal('applyModal')">×</button>
       <h3 style="font-size: 22px; margin-bottom: 8px;">Заявка в команду</h3>
-      <p id="applyRole" style="color: var(--secondary); font-weight: 700; margin-bottom: 14px;"></p>
-      <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Отправь нам письмо с пометкой роли, расскажи о своём опыте и укажи свой ник в лаунчере:</p>
-      <a id="applyMailLink" class="btn-hero-main" style="width: 100%; justify-content: center;" href="mailto:novaria.dev.studio@gmail.com">✉ Написать на почту студии</a>
+      <p id="applyRole" style="color: var(--primary-light); font-weight: 700; margin-bottom: 12px;"></p>
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Напиши нам на почту студии, укажи свой ник в лаунчере и пару слов о своём опыте:</p>
+      <a id="applyMail" class="btn-main" style="width: 100%; justify-content: center;" href="mailto:novaria.dev.studio@gmail.com">✉ Отправить заявку</a>
     </div>
   </div>
   <div class="modal-bg" id="secretModal" onclick="if(event.target===this) closeModal('secretModal')">
     <div class="modal-card" style="text-align: center;">
       <button class="close-btn" onclick="closeModal('secretModal')">×</button>
-      <div style="font-size: 38px; margin-bottom: 10px;">👁‍🗨</div>
-      <h3 style="font-size: 22px; margin-bottom: 8px;">Архив Основателей Novaria</h3>
-      <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Ты нашёл скрытый узел студии! Секретный код для самых внимательных:</p>
-      <div style="padding: 14px; background: rgba(0,0,0,0.45); border: 1px dashed var(--primary); border-radius: 12px; font-family: Consolas, monospace; font-size: 18px; font-weight: bold; color: var(--secondary);">NOVARIA-CORE-2026</div>
+      <div style="font-size: 38px; margin-bottom: 10px;">🔮</div>
+      <h3 style="font-size: 22px; margin-bottom: 8px;">Секретный узел Novaria</h3>
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Ты нашёл скрытую комнату разработчиков! Здесь скоро появится особый бонус для самых внимательных:</p>
+      <div style="padding: 12px; background: rgba(0,0,0,0.45); border: 1px dashed var(--primary-light); border-radius: 12px; font-family: Consolas, monospace; font-size: 17px; font-weight: bold; color: var(--primary-light);">NOVARIA-SECRET-2026</div>
     </div>
   </div>
   <script>
     const repo = "novaria-studio/novaria-studio.github.io";
     const base = "https://github." + "com/" + repo + "/releases";
-    const dlUrl = base + "/latest/download/Novaria.Launcher.Setup.exe";
-    document.getElementById("navDownload").href = dlUrl;
-    document.getElementById("heroDownload").href = dlUrl;
-    document.getElementById("tierFreeBtn").href = dlUrl;
+    document.getElementById("downloadBtn").href = base + "/latest/download/Novaria.Launcher.Setup.exe";
     fetch("https://api.github." + "com/repos/" + repo + "/releases/latest")
       .then(r => r.ok ? r.json() : null)
       .then(data => {
@@ -516,30 +319,18 @@
         const mb = asset ? " • " + (asset.size / 1048576).toFixed(1) + " МБ" : "";
         document.getElementById("releaseInfo").textContent = "Лаунчер " + data.tag_name + mb + " • Windows 10/11 (64-bit)";
       }).catch(() => {});
-    const stars = document.getElementById("starfield");
-    for (let i = 0; i < 65; i++) {
-      const s = document.createElement("div");
-      s.className = "star";
-      const size = (1 + Math.random() * 2) + "px";
-      s.style.width = size; s.style.height = size;
-      s.style.left = Math.random() * 100 + "vw";
-      s.style.top = Math.random() * 100 + "vh";
-      s.style.animationDelay = (Math.random() * 3) + "s";
-      stars.appendChild(s);
-    }
     function detectSeason() {
-      const now = new Date();
-      const m = now.getMonth() + 1, d = now.getDate();
+      const now = new Date(), m = now.getMonth() + 1, d = now.getDate();
       if ((m === 10 && d >= 24) || (m === 11 && d <= 3)) return "halloween";
       if (m === 12 || m === 1 || m === 2) return "winter";
       if (m >= 6 && m <= 8) return "summer";
       return "default";
     }
     const seasonTitles = {
-      default: "✦ СТУДИЯ РАЗРАБОТКИ ИГРОВЫХ ВСЕЛЕННЫХ",
-      winter: "❄ ЗИМНИЙ СЕЗОН В NOVARIA STUDIO — С НОВЫМ ГОДОМ!",
-      halloween: "🎃 ХЭЛЛОУИН В NOVARIA STUDIO — ТЁМНЫЕ ВРАТА ОТКРЫТЫ",
-      summer: "☀ ЛЕТНИЙ СЕЗОН В NOVARIA STUDIO — ВРЕМЯ ПОХОДОВ"
+      default: "✦ NOVARIA STUDIO • ИГРОВАЯ СТУДИЯ",
+      winter: "❄ ЗИМНИЙ СЕЗОН В NOVARIA STUDIO",
+      halloween: "🎃 ХЭЛЛОУИН В NOVARIA STUDIO",
+      summer: "☀ ЛЕТНИЙ СЕЗОН В NOVARIA STUDIO"
     };
     const seasonParticles = { default: "✦", winter: "❄", halloween: "🎃", summer: "✨" };
     const active = detectSeason();
@@ -556,46 +347,23 @@
       el.style.fontSize = (11 + Math.random() * 9) + "px";
       box.appendChild(el);
     }
-    const donateInput = document.getElementById("donateSum");
-    const donateBtn = document.getElementById("donateSubmit");
-    function setAmount(val, btn) {
-      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      donateInput.value = val;
-      donateBtn.textContent = "♥ ПОДДЕРЖАТЬ НА " + val + " ₽";
-    }
-    donateInput.addEventListener("input", () => {
-      const v = Math.max(10, Number(donateInput.value) || 0);
-      donateBtn.textContent = "♥ ПОДДЕРЖАТЬ НА " + v + " ₽";
-    });
-    function goDonate() { window.open("https://cloudtips." + "ru", "_blank"); }
-    let currentMult = 1;
-    function setMult(mult, btn) {
-      currentMult = mult;
-      document.querySelectorAll(".dur-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.querySelectorAll(".tier-price").forEach(el => {
-        const basePrice = Number(el.dataset.base);
-        if (basePrice === 0) return;
-        el.textContent = Math.round(basePrice * mult) + " ₽";
-      });
-    }
-    function selectTier(name, basePrice) {
-      const finalSum = Math.round(basePrice * currentMult);
-      setAmount(finalSum, null);
-      document.getElementById("donate").scrollIntoView({ behavior: "smooth" });
-    }
-    const signals = [
-      "[ХРОНИКИ #01]: Короны падают не от времени, а от решений тех, кто их носит.",
-      "[АРХИВ СТУДИИ]: В закрытых черновиках уже готовится сценарий первого глобального события.",
-      "[ПАСХАЛКА]: Говорят, если нажать на герб Novaria 5 раз подряд, откроется закрытый узел...",
-      "[СИГНАЛ #07]: Каждая фракция помнит, кто предал союз, а кто удержал стены до рассвета.",
-      "[ШТАБ]: Скоро открытие официального Discord-сервера и набор первой волны тестеров."
+    const facts = [
+      "✦ Студия основана двумя энтузиастами, которые устали от однотипных проектов.",
+      "✦ В наших мирах сюжет двигают сами игроки своими союзами и решениями.",
+      "✦ Мы разрабатываем собственные инструменты и лаунчер с нуля под задачи студии.",
+      "✦ Совсем скоро откроем официальный Discord-сервер и объявим набор тестеров.",
+      "✦ Лучшие идеи для будущих обновлений рождаются во время ночных тестов команды."
     ];
-    function triggerPulse() { document.getElementById("pulseText").textContent = signals[Math.floor(Math.random() * signals.length)]; }
+    let lastIdx = -1;
+    function triggerPulse() {
+      let idx;
+      do { idx = Math.floor(Math.random() * facts.length); } while (idx === lastIdx);
+      lastIdx = idx;
+      document.getElementById("pulseText").textContent = facts[idx];
+    }
     function openApply(role) {
       document.getElementById("applyRole").textContent = "Направление: " + role;
-      document.getElementById("applyMailLink").href = "mailto:novaria.dev.studio@https://gmail.com" + encodeURIComponent("Заявка в Novaria Studio: " + role);
+      document.getElementById("applyMail").href = "mailto:novaria.dev.studio@https://gmail.com" + encodeURIComponent("Заявка в Novaria Studio: " + role);
       openModal("applyModal");
     }
     let clicks = 0;
