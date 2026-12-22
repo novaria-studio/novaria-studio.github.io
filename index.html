@@ -522,11 +522,22 @@ html[data-season=halloween] canvas#particles{z-index:11}
 [data-season=autumn] .primary{box-shadow:inset 0 0 0 2px #32122580,inset 0 0 0 3px var(--sw1),0 5px 25px rgba(var(--a),.28)}
 [data-season=easter] .primary{box-shadow:0 3px 22px rgba(var(--a),.33),inset 0 0 8px #faffea44}
 [data-season=easter] .primary:before{content:"";position:absolute;inset:2px;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 5px 3px,var(--sw1) 1.2px,transparent 1.5px) top left/13px 6px repeat-x,radial-gradient(circle at 10px 3px,var(--sw2) 1.2px,transparent 1.6px) bottom left/13px 6px repeat-x;opacity:.85}
-.eggHost{position:relative}
-.easterEgg{position:absolute;width:37px;height:38px;display:grid;place-items:center;z-index:4;border:none;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation;isolation:isolate;padding:0}
-.easterEgg svg{width:var(--size);height:auto;transform:rotate(var(--lean));filter:drop-shadow(0 3px 2px #130a2aab) saturate(.9);clip-path:inset(0 0 var(--peek) 0 round 2px);transition:transform .28s,filter .28s,clip-path .22s}
-.easterEgg:is(:hover,:focus-visible) svg{transform:translateY(-3px) rotate(0) scale(1.11);clip-path:inset(0);filter:drop-shadow(0 0 4px #ffedaa) drop-shadow(0 0 10px #ffc342bf)}
+.nestBase{position:relative;isolation:isolate}
+.nestCover{position:relative;z-index:0}
+html[data-season=easter] .card.nestCover,html[data-season=easter] .banner.nestCover{transform:none}
+.easterEgg{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:30px;height:30px;background:none;border:none;z-index:-1;cursor:pointer;touch-action:manipulation;padding:0;border-radius:50%;transition:filter .25s}
+.easterEgg span{display:grid;place-items:center;width:30px;height:30px;transform:translate(var(--dx),var(--dy));pointer-events:none}
+.easterEgg svg{display:block;width:auto;height:var(--size);transform:rotate(var(--lean));transition:transform .28s}
+.easterEgg[data-edge=top] span{clip-path:inset(0 0 50% 0)}
+.easterEgg[data-edge=bottom] span{clip-path:inset(50% 0 0 0)}
+.easterEgg[data-edge=left] span{clip-path:inset(0 50% 0 0)}
+.easterEgg[data-edge=right] span{clip-path:inset(0 0 0 50%)}
+.easterEgg:is(:hover,:focus-visible){filter:drop-shadow(0 0 3px #ffedaa) drop-shadow(0 0 8px #ffc342bf)}
+.easterEgg:is(:hover,:focus-visible) svg{transform:rotate(0) scale(1.09)}
 .easterEgg:disabled{opacity:0}
+.easterEgg:is([data-edge=right],[data-edge=left]){width:18px}
+.easterEgg span{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))}
+.easterEgg[data-edge=right] span{width:26px}
 .shell7{position:fixed;width:26px;height:34px;pointer-events:none;z-index:25;animation:split7 .6s ease-out both}
 @keyframes split7{45%{transform:translate(calc(var(--direction)*.55),-21px) rotate(var(--spin))}100%{opacity:0;transform:translate(var(--direction),35px) rotate(var(--spin))}}
 #huntCount{border-color:var(--sw0);color:var(--sw0);background:linear-gradient(125deg,#1c1635,#0e0a1e);box-shadow:0 6px 28px #0005,inset 0 0 20px rgba(var(--a),.1)}
@@ -537,7 +548,7 @@ html[data-season=halloween] canvas#particles{z-index:11}
 #variations .choice:before{content:"";display:block;width:32px;height:6px;border-radius:6px;background:var(--sample)}
 .contours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 #yearly{appearance:auto;width:17px;min-height:17px;height:17px;padding:0;accent-color:var(--accent)}
-@media(max-width:580px){.contours{grid-template-columns:repeat(2,minmax(0,1fr))}#variations .choice{font-size:.77rem}.easterEgg{width:34px}.easterEgg svg{max-width:22px}}
+@media(max-width:580px){.contours{grid-template-columns:repeat(2,minmax(0,1fr))}#variations .choice{font-size:.77rem}}
 
 
 @property --sw0{syntax:"<color>";inherits:true;initial-value:#c084fc}
@@ -548,10 +559,6 @@ html[data-season=halloween] canvas#particles{z-index:11}
 html[data-morph]{transition:--sw0 1.2s ease-in-out,--sw1 1.2s ease-in-out,--sw2 1.2s ease-in-out,--sw3 1.2s ease-in-out,--sw4 1.2s ease-in-out}
 html:not([data-season=stars]) .primary{color:white;text-shadow:0 1px 3px #160c2a77}
 #variations .choice[aria-pressed=true]{border-color:var(--sw0);background:rgba(var(--a),.16);box-shadow:inset 0 0 14px rgba(var(--a),.14)}
-.eggHost:is(.intro,.lineTitle) .easterEgg{top:-31px!important}
-footer .eggHost .easterEgg{top:-29px!important}
-.eggHost:is(.intro,.lineTitle) .easterEgg svg,footer .eggHost .easterEgg svg{clip-path:inset(0 0 var(--peek) 0)}
-html[data-season=easter] .easterEgg:is(:hover,:focus-visible) svg{clip-path:inset(0)}
 #huntCount{font-variant-numeric:tabular-nums}
 @media(max-width:680px){#huntCount{right:10px;bottom:12px;padding:8px 13px;gap:6px}}
 @media(prefers-reduced-motion:reduce){.shell7{display:none}.oldSeason,.rope{animation:none!important}}
@@ -567,6 +574,10 @@ html[data-season=easter] .easterEgg:is(:hover,:focus-visible) svg{clip-path:inse
 .annualMark{color:#ffdc81;background:linear-gradient(112deg,#30200e 28%,#664418 48%,#30200e 68%) 100% 0/250% 100%;box-shadow:0 0 12px #ffc85230}
 @media(prefers-reduced-motion:no-preference){.annualMark{animation:goldSweep 4s ease-in-out infinite}}
 @keyframes goldSweep{0%,20%{background-position:100% 0}65%,100%{background-position:0 0}45%{box-shadow:0 0 19px #ffc85266}}
+*{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+input,textarea,[data-copyable],[data-copyable] *{-webkit-user-select:text;user-select:text}
+#afterSum{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+#afterSum span{color:var(--lilac);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -651,7 +662,17 @@ $('#email').textContent=STUDIO.email;
 $('#copyright').textContent='© '+new Date().getFullYear()+' Novaria Studio';
 function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.innerHTML=icon(open?'x':'menu')}
 menu.onclick=()=>setMenu(!nav.classList.contains('open'));
-document.addEventListener('keydown',a=>{if(a.key==='Escape')setMenu(false)});
+// Ограничения интерфейса. Ввод, вставка и обычное копирование в полях остаются доступными.
+document.addEventListener('contextmenu',ev=>{
+ if(!ev.target.closest?.('input,textarea,[data-copyable]'))ev.preventDefault()
+},true);
+document.addEventListener('dragstart',ev=>ev.preventDefault(),true);
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape')setMenu(false);
+ const key=ev.code?.startsWith('Key')?ev.code.slice(3):ev.key.toUpperCase();
+ if(ev.key==='F12'||ev.code==='F12'||(ev.ctrlKey&&!ev.altKey&&!ev.metaKey&&
+    (ev.shiftKey?['I','J','C']:['U','S']).includes(key)))ev.preventDefault()
+},true);
 function modal(title,html){
  $('#inside').innerHTML=`<h2 id="modalTitle">${e(title)}</h2>${html}`;
  if(!dialog.open)dialog.showModal();
@@ -835,7 +856,7 @@ function support(){
  <small>Ник публикуется только после подтверждения перевода. Оставь поле пустым для анонимной поддержки.</small></form>
  <div class="stack"><section class="panel stack"><h2>${e(STUDIO.goalTitle)}</h2><div class="money">${rub(STUDIO.goal)}</div>
  <div class="progress" role="progressbar" aria-label="Сумма подтверждённых взносов" aria-valuemin="0" aria-valuemax="${STUDIO.goal}"><span id="paid"></span><span class="hint" id="forecast"></span></div>
- <p class="small" id="progressMsg">Загружаем данные сбора…</p><p id="afterSum"></p></section>
+ <p class="small" id="progressMsg">Загружаем данные сбора…</p><p id="afterSum" aria-live="polite" aria-atomic="true"></p></section>
  <section class="panel stack"><h3 class="heading">${icon('people')}Стена благодарностей</h3><div id="wall" class="chips"></div><p class="small" id="wallInfo">Здесь появятся имена тех, кто поддержал студию.</p></section></div></div>`);
 }
 function recalc(){
@@ -849,7 +870,13 @@ function recalc(){
  $('#forecast').style.width=Math.min(amount/goal*100,100-p)+'%';
  if(goalKnown)$('.progress').setAttribute('aria-valuenow',Math.min(total,goal));
  $('#progressMsg').textContent=goalKnown?'Собрано '+rub(total)+' из '+rub(goal):'Сумма подтверждённых взносов пока недоступна.';
- $('#afterSum').textContent=amount?(goalKnown?'С твоим вкладом — '+rub(total+amount):'Твой вклад — '+(amount/goal*100).toLocaleString('ru-RU',{maximumFractionDigits:3})+'% цели'):'';
+ const after=$('#afterSum');
+ after.replaceChildren();
+ if(amount){
+  const delta=document.createElement('span');
+  delta.textContent='+'+Number((amount*100/goal).toFixed(3))+'% к цели';
+  after.append(goalKnown?'С твоим вкладом — '+rub(total+amount):'Твой вклад — '+rub(amount),delta)
+ }
 }
 async function loadGoal(){
  const form=$('#supportForm');if(!form)return;$('#sum').oninput=recalc;form.onsubmit=checkout;recalc();
@@ -891,7 +918,7 @@ function account(){
  if(!authReady)return page('Личный кабинет','Проверяем сессию…','');
  if(!user)return authView();
  if(loading&&!profile)return page('Личный кабинет','Загрузка профиля…','');
- const tabs=Object.entries(acctTabs).map(([id,[ic,title]])=>`<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''}>${icon(ic)}${title}</a>`).join('');
+ const tabs=Object.entries(acctTabs).filter(([id])=>id!=='buy').map(([id,[ic,title]])=>`<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''}>${icon(ic)}${title}</a>`).join('');
  return page('Личный кабинет','',`<div class="account">
  <div class="panel tabs stack">${tabs}<button class="choice" data-act="logout">${icon('logout')}Выйти</button></div>
  <div class="stack">${accountError?'<div class="status">'+e(accountError)+' <button class="textlink" data-act="reload">Обновить</button></div>':''}
@@ -941,7 +968,7 @@ function tabContent(){
  <a class="textlink fit" href="#/account/key">У меня есть ключ</a>`;
  }
  if(section==='friends'){
- return `<p>Отправь ссылку другу. При регистрации по ней его аккаунт будет связан с твоим приглашением.</p>${invite?.code?`<label>Твоя реферальная ссылка<input id="invite" readonly value="${e(inviteURL(invite.code))}"></label>
+ return `<p>Отправь ссылку другу. При регистрации по ней его аккаунт будет связан с твоим приглашением.</p>${invite?.code?`<label data-copyable>Твоя реферальная ссылка<input id="invite" readonly value="${e(inviteURL(invite.code))}"></label>
  <button class="btn fit primary" data-act="copyInvite">${icon('copy')}Скопировать ссылку</button><p>Приглашений принято — <b>${fmt(invite.invited)}</b></p>`:'<div class="status">Приглашения пока недоступны. <button class="textlink" data-act="reload">Обновить</button></div>'}`;
  }
  if(section==='security'){
@@ -952,7 +979,7 @@ function tabContent(){
  const gift=section==='gift';
  return `<form id="${gift?'gift':'activate'}" class="stack"><p>${gift?'Неиспользованный ключ будет активирован на аккаунте друга. Твой текущий доступ сохранится.':'Введи ключ или промокод от студии. Дополнительные дни прибавятся к оставшемуся сроку.'}</p>
  ${gift?'<label>Ник или почта друга<input name="recipient" required maxlength="254" autocomplete="off"></label>':''}
- <label>${gift?'Ключ доступа':'Ключ или промокод'}<input name="code" required maxlength="128" minlength="6" placeholder="Введи код" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+ <label data-copyable>${gift?'Ключ доступа':'Ключ или промокод'}<input name="code" required maxlength="128" minlength="6" placeholder="Введи код" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
  ${gift?'<label class="check"><input type="checkbox" required>Я проверил получателя и хочу передать ключ</label>':''}
  ${statusBox}<button class="btn primary">${gift?'Подарить доступ':'Активировать'}</button></form>`;
 }
@@ -2022,15 +2049,20 @@ function selectEvent(id){
  if(!still)burst(W*.5,H*.33,palette,20);
 }
 // Случайная раскладка на время сеанса. В базе остаются устойчивые номера 1–10.
-const publicRoutes=['','projects','news','plans','support','team','faq'];
-let eggSlots=[],huntBusy=false;
+const huntPages=['','projects','news','plans','support','team','faq','account'];
+let eggSlots=[],huntBusy=false,eggWatch=null,eggFrame=0;
+function shuffleNests(list,random){
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ return list
+}
 function newHunt(){
- const random=rng(crypto.getRandomValues(new Uint32Array(1))[0]^(variant+1)*48271);
- const mix=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list};
- const routes=mix([...publicRoutes]),patterns=mix([0,1,2,3,4,5]);
- const layout=routes.map(page=>({page,lane:0}));
- for(let i=0;i<3;i++)layout.push({page:routes[i],lane:i===0?2:1});
- eggSlots=mix(layout).map((obj,i)=>({...obj,id:i+1,salt:random(),side:random(),lean:random()*56-28,pattern:patterns[i%6],size:21+Math.floor(random()*9)}))
+ const random=rng(crypto.getRandomValues(new Uint32Array(1))[0]);
+ const mix=a=>shuffleNests(a,random);
+ const pair=mix(['','plans','support','team','faq'])[0];
+ const footer=mix(huntPages.filter(k=>k!==pair&&k!=='account'&&k!=='news'))[0];
+ const patterns=mix([0,1,2,3,4,5]);
+ const layout=huntPages.map(page=>({page})).concat({page:pair},{page:footer,foot:true});
+ eggSlots=mix(layout).map((obj,i)=>({...obj,id:i+1,seed:Math.floor(random()*4294967296),lean:random()*34-17,pattern:patterns[i%6],size:22+Math.floor(random()*5)}))
 }
 function eggSVG(id,index){
  const motifs=[
@@ -2062,47 +2094,113 @@ function huntData(){
  if(remote)bits=(book6?.edition===edition6()?book6.shards:[])?.reduce((m,n)=>m|(1<<(n-1)),0)||0;
  return {key,bits,preview,remote,count:bits.toString(2).replaceAll('0','').length}
 }
-function eggPosition(slot){
- if(slot.lane===2)return [$('footer .wrap'),true];
- const selectors={
- '':['.hero','.lineTitle','#about .grid'],projects:['.intro','.banner','#feed'],news:['.intro','#feed .card'],support:['.intro','#supportForm','.split section'],team:['.intro','.grid .card'],plans:['.intro','.plan','.festivalLine'],faq:['.intro','.faq>.panel','.faqHelp']
- };
- const choices=selectors[route].flatMap(sel=>$$(sel)).filter((el,i,arr)=>arr.indexOf(el)===i&&!el.matches('a,button')&&!el.closest('a,button')&&el.getBoundingClientRect().height>4);
- if(route==='news'&&choices.length<2&&$('#feed'))choices.push($('#feed'));
- if(!choices.length)return [$('.page')||$('.hero'),false];
- const split=Math.ceil(choices.length/2),duo=eggSlots.some(x=>x.page===route&&x.lane===1);
- const group=slot.lane?choices.slice(split):duo?choices.slice(0,split):choices;
- return [group[Math.floor(slot.salt*group.length)]||choices.at(-1),false]
+// Вкладки SPA создаются по очереди. Запоминаем привязку, а не пиксели экрана.
+const shelters={
+ '':'#about .grid > .card,.hero .pulse,.hero .actions .btn',
+ projects:'.banner,#feed .card',news:'#feed .newsRow',plans:'.plan',
+ support:'.split .panel',team:'.grid .card',faq:'details,.faqHelp',
+ account:'.login,.account .tabs,.account > .stack > section.panel'
+};
+function clearNests(){
+ eggWatch?.disconnect();cancelAnimationFrame(eggFrame);
+ document.querySelectorAll('.easterEgg').forEach(b=>b.remove());
+ document.querySelectorAll('.nestBase,.nestCover').forEach(h=>h.classList.remove('nestBase','nestCover'))
+}
+function watchNests(){
+ if(!window.ResizeObserver)return;
+ const targets=[main,...main.querySelectorAll(shelters[route])];
+ let last=targets.map(el=>[el.offsetWidth,el.offsetHeight]).join('|');
+ eggWatch=new ResizeObserver(()=>{
+  const now=targets.map(el=>[el.offsetWidth,el.offsetHeight]).join('|');
+  if(now===last)return;
+  last=now;cancelAnimationFrame(eggFrame);eggFrame=requestAnimationFrame(hunt)
+ });
+ targets.forEach(el=>eggWatch.observe(el))
+}
+function nestPoints(slot,nodes){
+ const random=rng(slot.seed),mix=list=>shuffleNests(list,random),all=[];
+ for(const node of mix(slot.foot?[document.querySelector('footer')]:nodes.slice())){
+  const question=node.matches('details');
+  const cover=question?node.parentElement:node;
+  const base=slot.foot?cover:cover.parentElement;
+  const r=cover.getBoundingClientRect(),q=node.getBoundingClientRect();
+  if(q.width<40||q.height<22)continue;
+  const key=slot.foot?'footer':node.id||node.querySelector('h2,h3,summary')?.textContent.trim()||node.getAttribute('href')||node.className.split(' ')[0];
+  const edges=slot.foot?['top']:question?['left','right']:['top','bottom','left','right'];
+  for(const edge of mix(edges)){
+   const side=edge==='left'||edge==='right',n=side?q.height:r.width;
+   const inset=Math.min(.45,Math.max(28,parseFloat(getComputedStyle(cover).borderTopLeftRadius)+9)/n);
+   const positions=mix([random(),random(),random(),0,1,.5]);
+   for(const u of positions){
+    const t=inset+u*(1-inset*2);
+    const x=side?(edge==='left'?r.left:r.right):r.left+t*r.width;
+    const y=side?q.top+t*q.height:edge==='top'?r.top:r.bottom;
+    if(x<14||x>document.documentElement.clientWidth-14)continue;
+    const dx=edge==='left'?-1:edge==='right'?1:0,dy=edge==='top'?-1:edge==='bottom'?1:0;
+    if(!slot.foot&&nodes.some(other=>{
+     if(other===node||other.parentElement===cover||other.contains(node))return false;
+     const b=other.getBoundingClientRect();
+     return x+dx*14>b.left-1&&x+dx*14<b.right+1&&y+dy*14>b.top-1&&y+dy*14<b.bottom+1
+    }))continue;
+    const rank=(slot.key===key?4:0)+(slot.edge===edge?2:0)+(slot.u===u?1:0);
+    all.push({node,cover,base,key,edge,x,y,dx,dy,u,rank})
+   }
+  }
+ }
+ return all.sort((a,b)=>b.rank-a.rank)
+}
+function selectNests(slots,nodes){
+ const [first,second]=slots.map(s=>nestPoints(s,nodes));
+ if(!second)return first.slice(0,1);
+ let best=[],score=-1;
+ for(const a of first)for(const b of second){
+  if(a.cover===b.cover||Math.hypot(a.x-b.x,a.y-b.y)<424)continue;
+  const quality=(a.rank+b.rank)*10+Math.min(1,Math.abs(a.y-b.y)/innerHeight)*.75;
+  if(quality>score){best=[a,b];score=quality}
+ }
+ return best
+}
+function hideEgg(slot,p){
+ const {id}=slot,{cover,base,edge,dx,dy}=p;
+ base.classList.add('nestBase');
+ if(!slot.foot)cover.classList.add('nestCover');
+ const r=base.getBoundingClientRect();
+ const el=document.createElement('button');el.className='easterEgg';el.type='button';
+ el.dataset.egg=id;el.dataset.page=route;el.dataset.edge=edge;
+ el.setAttribute('aria-label','Собрать пасхальное яйцо');
+ el.innerHTML='<span>'+eggSVG(id,slot.pattern)+'</span>';
+ const x=p.x-r.left-base.clientLeft,y=p.y-r.top-base.clientTop;
+ el.style.cssText='left:'+(x+dx*6)+'px;top:'+(y+dy*10)+'px;--dx:'+(-dx*6)+'px;--dy:'+(-dy*10)+'px;--lean:'+slot.lean+'deg;--size:'+slot.size+'px';
+ el.onclick=a=>crackEgg(a,el,id);base.append(el)
 }
 function hunt(){
  if(active!=='easter')return;
+ clearNests();
  if(!eggSlots.length)newHunt();
  const {bits,count}=huntData();
  let meter=$('#huntCount');
  if(!meter){meter=document.createElement('button');meter.id='huntCount';meter.onclick=huntDetails;document.body.append(meter)}
- meter.innerHTML=icon('egg')+`<b>${count}/10</b>`;
+ meter.innerHTML=icon('egg')+'<b>'+count+'/10</b>';
  meter.title='Пасхальная охота';meter.setAttribute('aria-label','Пасхальная охота · '+count+' из 10');
- $$('.easterEgg').forEach(b=>{if(b.dataset.page!==route||bits&(1<<(b.dataset.egg-1)))b.remove()});
- for(const slot of eggSlots){
- const id=slot.id;
- if(slot.page!==route||bits&(1<<(id-1))||$('.easterEgg[data-egg="'+id+'"]'))continue;
- const [host,footer]=eggPosition(slot);if(!host)continue;
- const el=document.createElement('button');el.className='easterEgg';el.type='button';el.dataset.egg=id;el.dataset.page=route;
- el.setAttribute('aria-label','Собрать пасхальное яйцо');
- el.innerHTML=eggSVG(id,slot.pattern);
- const side=slot.side<.5?'left':'right',offset=slot.side*2%1;
- const top=footer?0:host.matches('.hero')?13+slot.salt*(W<680?22:47):host.matches('.intro,.lineTitle')?0:slot.salt<.38?1:slot.salt>.7?98:12+offset*76;
- const inset=host.matches('.hero')?2+offset*7:host.matches('.intro,.lineTitle')?4+offset*80:footer?5+slot.salt*74:0;
- el.style.cssText=`top:clamp(0px,calc(${top}% - 17px),max(0px,100% - 33px));${side}:calc(${inset}% - ${inset?0:8}px);--lean:${slot.lean}deg;--size:${slot.size}px;--peek:${Math.floor(10+slot.side*23)}%`;
- host.classList.add('eggHost');el.onclick=a=>crackEgg(a,el,id);host.append(el)
- }
+ if(route==='account'&&user&&section!=='profile')return;
+ const slots=eggSlots.filter(s=>s.page===route);
+ if(!slots.length||slots.every(s=>bits&(1<<(s.id-1))))return;
+ const nodes=[...main.querySelectorAll(shelters[route])];
+ if(!nodes.length)return;
+ const spots=selectNests(slots,nodes);
+ spots.forEach((p,i)=>{
+  const slot=slots[i];
+  Object.assign(slot,{key:p.key,u:p.u,edge:p.edge});
+  if(!(bits&(1<<(slot.id-1))))hideEgg(slot,p)
+ });
+ watchNests()
 }
 async function crackEgg(a,btn,id){
  a.preventDefault();a.stopPropagation();if(huntBusy)return;
  huntBusy=true;
  const state=huntData(),uid=user?.id;
  btn.disabled=true;
- const b=btn.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+ const b=btn.querySelector('svg').getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
  
  if(!still){
   burst(x,y,palette.slice(0,4),33,true);
@@ -2142,7 +2240,7 @@ function huntDetails(){
  const {count,remote,preview,bits}=huntData();
  const guest=Number(pref('gems6.'+edition6()+'.guest')||0)&1023;
  modal(count===10?'Все яйца найдены':'Пасхальная охота',`<div class="row">${icon('egg','big')}<b class="score">${count}/10</b></div><progress class="bar6" value="${count}" max="10"></progress>
- <p>${preview?'Предпросмотр. Находки не попадают в профиль.':count===10&&remote?'Открыто достижение «Мастер Пасхальной охоты». В коллекцию добавлена «Золотая писанка» этого года.':'Исследуй семь открытых разделов сайта. За десять расписных яиц получишь секретное достижение и сезонную награду.'}</p>
+ <p>${preview?'Предпросмотр. Находки не попадают в профиль.':count===10&&remote?'Открыто достижение «Мастер Пасхальной охоты». В коллекцию добавлена «Золотая писанка» этого года.':'Исследуй разделы сайта и загляни в личный кабинет. За десять расписных яиц получишь секретное достижение и сезонную награду.'}</p>
  ${remote&&(guest&~bits)?'<button class="btn primary" data-six="transfer">Добавить находки гостя в мой профиль</button>':''}
  ${!remote&&!preview?'<p>Находки сохранены в этом браузере. Войди до конца апреля и нажми на счётчик, чтобы перенести их в профиль.</p><a class="btn primary" href="#/account">Войти в кабинет</a>':''}
  ${count===10?'<button class="btn" data-six="bonus">Забрать обои 4K</button>':''}
@@ -2194,7 +2292,7 @@ function switchSeason(force=false){
  if(!force&&active===next&&variant===(customVariant??yearVariant()))return;
  fadeScene();active=next;applyTheme();silkScroll();
  $$('.rope,.snow,.easterEgg,#huntCount').forEach(el=>el.remove());
- $$('.eggHost').forEach(el=>el.classList.remove('eggHost'));
+ clearNests();
  eggSlots=[];garlands=[];sparks=[];waves=[];dust=[];fallouts=[];rockets=[];banks=new WeakMap();spawnSeason();decorate(document)
 }
 function loop(t){
