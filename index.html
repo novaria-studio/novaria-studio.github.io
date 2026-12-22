@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novaria Studio — Официальный сайт и лаунчер</title>
+  <style>
+    :root {
+      --bg: #0b0a12;
+      --surface: #141222;
+      --border: rgba(139, 92, 246, 0.22);
+      --primary: #8b5cf6;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% -10%, #241744 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+    .logo-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; transition: 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { text-align: center; padding: 72px 0 56px; }
+    .tag {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14); border: 1px solid var(--border);
+      color: #c4b5fd; font-size: 13px; font-weight: 600; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(34px, 5vw, 54px); font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+    .hero p { max-width: 640px; margin: 0 auto 36px; color: var(--muted); font-size: 18px; }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: linear-gradient(135deg, var(--primary), #6d28d9);
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 17px;
+      padding: 16px 34px; border-radius: 14px; border: none; cursor: pointer;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(139, 92, 246, 0.5); }
+    .meta-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .section { padding: 48px 0; }
+    .section-title { font-size: 26px; font-weight: 700; margin-bottom: 24px; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 36px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center;
+    }
+    .project-card h2 { font-size: 30px; margin-bottom: 12px; }
+    .project-card p { color: var(--muted); margin-bottom: 20px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; color: #d1d5db;
+    }
+    .features-box {
+      background: rgba(11, 10, 18, 0.6); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .features-box li { list-style: none; margin-bottom: 12px; font-size: 15px; display: flex; gap: 10px; }
+    .features-box li:last-child { margin-bottom: 0; }
+    .check { color: #a78bfa; font-weight: bold; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 8px; background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd; display: grid; place-items: center; font-weight: 700; margin-bottom: 14px;
+    }
+    .step-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: var(--muted); }
+    footer {
+      margin-top: 64px; padding: 32px 0; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: 14px;
+    }
+    @media (max-width: 768px) {
+      .project-card, .steps { grid-template-columns: 1fr; }
+      header { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">N</div>
+        <span>NOVARIA STUDIO</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#project">Crowns Will Break</a>
+        <a href="#start">Как начать</a>
+        <a id="releasesLink" href="#" target="_blank">Релизы</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="tag">Официальный лаунчер студии • Windows x64</div>
+      <h1>Единая платформа для игр<br>Novaria Studio</h1>
+      <p>Автоматическая установка сборок, умные обновления модов в один клик, встроенная защита и оптимизация производительности.</p>
+      <a id="downloadBtn" class="btn-download" href="#">
+        <span>⬇ Скачать Novaria Launcher</span>
+      </a>
+      <div class="meta-note">Версия 1.0.0 • Windows 10/11 (64-bit) • Бесплатно</div>
+    </section>
+
+    <section class="section" id="project">
+      <div class="section-title">Флагманский проект</div>
+      <div class="project-card">
+        <div>
+          <div class="tag" style="margin-bottom: 12px;">Minecraft 1.20.1 • Forge</div>
+          <h2>Crowns Will Break</h2>
+          <p>Поднимите неприступные города из живых подданных, сокрушите армии мятежных лордов и заставьте весь мир склониться перед вашей короной.</p>
+          <div class="pills">
+            <span class="pill">Осады и захват земель</span>
+            <span class="pill">Живые подданные и экономика</span>
+            <span class="pill">Тактический ИИ</span>
+            <span class="pill">Боевая система</span>
+          </div>
+        </div>
+        <div class="features-box">
+          <ul>
+            <li><span class="check">✓</span><span>Лаунчер сам скачает нужную Java и моды</span></li>
+            <li><span class="check">✓</span><span>Обновления сборки без переустановки клиента</span></li>
+            <li><span class="check">✓</span><span>Автонастройка выделенной памяти под ваш ПК</span></li>
+            <li><span class="check">✓</span><span>Встроенная защита от читов и подмены файлов</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="section-title">Как начать играть</div>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Скачайте установщик</h3>
+          <p>Запустите Novaria Launcher Setup.exe и выберите диск — программа сама создаст папку и загрузит ядро.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Войдите в аккаунт</h3>
+          <p>Зарегистрируйтесь или войдите в свой профиль Novaria Studio внутри лаунчера.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Нажмите «Установить»</h3>
+          <p>Выберите Crowns Will Break и дождитесь загрузки модов. После этого кнопка сменится на «Играть».</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Novaria Studio. Все права защищены.</div>
+      <div>novaria.dev.studio@gmail.com</div>
+    </footer>
+  </div>
+
+  <script>
+    const repo = "novaria-studio/novaria-studio.github.io";
+    const base = "https://github.com" + repo + "/releases";
+    document.getElementById("releasesLink").href = base;
+    document.getElementById("downloadBtn").href = base + "/latest/download/Novaria.Launcher.Setup.exe";
+  </script>
+</body>
+</html>
