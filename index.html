@@ -9,7 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 const SUPABASE_URL = "https://vdppgiexhfmwhrimqqwx.supabase.co";
-const SUPABASE_ANON_KEY = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZkcHBnaWV4aGZtd2hyaW1xcXd4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODIwNTYsImV4cCI6MjExMjM1ODA1Nn0.F_y2ThxPqyDyfyw_obK6zYS2LU34QjiMS6QZX01XWkg
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZkcHBnaWV4aGZtd2hyaW1xcXd4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODIwNTYsImV4cCI6MjExMjM1ODA1Nn0.F_y2ThxPqyDyfyw_obK6zYS2LU34QjiMS6QZX01XWkg";
 
 const HERO_BG_IMAGE = "";   // Например, "./game.webp" или https://... Снимок заменяет планету.
 const STUDIO_BIRTHDAY = "10-20"; // ММ-ДД — 20 октября, день рождения Novaria Studio.
@@ -21,7 +21,13 @@ function pref(k,value){
  try{if(value!=null)localStorage.setItem(key,String(value));else return preferences[key]??localStorage.getItem(key)}catch{}
  return preferences[key];
 }
-function calendar(d=new Date()){
+// События привязаны к московскому времени. В режиме просмотра оформление локальное.
+function today6(d=new Date()){
+ const parts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(d).split('-').map(Number);
+ return new Date(parts[0],parts[1]-1,parts[2],12);
+}
+function edition6(){const d=today6();return d.getFullYear()-(d.getMonth()===0?1:0)}
+function calendar(d=today6()){
  const m=d.getMonth()+1,day=d.getDate();
  if(String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0')===STUDIO_BIRTHDAY)return 'birthday';
  if(m===12||m===1)return 'winter';
@@ -33,7 +39,7 @@ function calendar(d=new Date()){
  return 'stars';
 }
 let previewEvent="auto";
-function season(d=new Date()){return previewEvent==='auto'?calendar(d):previewEvent}
+function season(d=today6()){return previewEvent==='auto'?calendar(d):previewEvent}
 document.documentElement.dataset.season=season();
 
 // Остальные настройки. Для приёма платежей понадобится персональная касса.
@@ -418,6 +424,87 @@ nav{height:auto;gap:3px}nav a{font-size:1rem}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
 
 
+/* 006 • Орбиты сезонов */
+html[data-season=lunar] .primary{border:1px solid #ffc867;box-shadow:inset 0 0 0 3px #8f183b,inset 0 0 0 4px #fbc068aa,0 6px 24px #e3113540;background:linear-gradient(112deg,#9f0e2e,#db3339 52%,#a21628);color:#fff3ca}
+html[data-season=lunar] .primary:after{content:"";position:absolute;inset:5px;border-radius:8px;pointer-events:none;background:repeating-radial-gradient(circle at 0 100%,transparent 0 5px,#ffe8968c 6px,transparent 7px 10px);mask-image:linear-gradient(90deg,black,transparent 18%,transparent 82%,black)}
+html[data-season=birthday]{--cta:linear-gradient(115deg,#8937f2,#cf368c,#732adc)}
+[data-season=birthday] .primary{overflow:hidden;box-shadow:0 6px 26px #e263cc55}
+[data-season=birthday] .primary:after,.gold:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(113deg,transparent 25%,#fff8,transparent 52%) -90% 0/250% 100% no-repeat;animation:glint6 4s infinite ease-in-out}
+[data-season=birthday] .primary:before{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse at 9% 12%,#ffd980 0 2px,transparent 3px),radial-gradient(circle at 72% 88%,#97fff5 0 2px,transparent 3px),radial-gradient(ellipse at 87% 14%,#ffadec 0 2px,transparent 3px);background-size:45px 100%}
+@keyframes glint6{0%,30%{background-position:140% 0}88%,100%{background-position:-85% 0}}
+html[data-season=hunt]{--a:73,240,206;--lilac:#92ffe5;--cta:linear-gradient(118deg,#116151,#3263a1 53%,#196652)}
+[data-season=hunt] .primary{border-color:#72ffde;box-shadow:inset 0 0 13px #72ffde70,0 0 20px #37e0b42d;clip-path:polygon(0 11px,12px 0,calc(100% - 12px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 11px))}
+[data-season=hunt] .primary:before{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 25deg at 10% 50%,#95ffed75,transparent 8% 41%,#93ffe56b 42%,transparent 61%),conic-gradient(from 190deg at 90% 35%,#9ff6ff77,transparent 14% 80%,#c9ffea44)}
+html[data-season=summer]{--a:255,193,90;--cta:linear-gradient(105deg,#af4b0d,#ce6818 65%,#a34807);--lilac:#ffdd96}
+[data-season=summer] .primary{border-color:#ffe995;box-shadow:inset 0 2px 9px #fff49f99,0 0 25px #ffc33d60}
+[data-season=autumn] .primary{border:1px solid #ffbd52;box-shadow:inset 0 0 0 3px #65200a, inset 0 0 0 4px #ffbd52aa,0 4px 18px #ee810d55;background:linear-gradient(119deg,#842b0c,#b85213,#903502)}
+[data-season=halloween] .primary{animation:ember6 1.65s infinite alternate;outline:1px solid #ff8e37aa}
+@keyframes ember6{0%,36%,44%,71%,100%{box-shadow:0 0 12px #fb481453,inset 0 0 10px #ffc23947}40%,68%,95%{box-shadow:0 -4px 22px #fc591a91,inset 0 0 18px #ffcf6996}}
+[data-season=winter] .primary{box-shadow:0 6px 24px #9066fa47,inset 0 1px 5px #dbffff94}
+[data-season=birthday] header .top{padding-top:12px}
+#huntCount,#achToast{position:fixed;right:18px;bottom:22px;z-index:24;display:flex;align-items:center;gap:12px;padding:12px 19px;border-radius:16px;background:#0d0b1df5;border:1px solid #7afde499;box-shadow:0 12px 36px #0009;color:#96ffe5}
+#huntCount .i{font-size:23px}
+#achToast{width:min(360px,92vw);color:#fff;z-index:29;overflow:hidden;border-color:#c684ff82;animation:toast6 3.8s ease both}
+#achToast b{display:block}
+#achToast small{color:#dab2ff}
+@keyframes toast6{0%,100%{transform:translateY(120%);opacity:0}10%,90%{transform:translateY(0);opacity:1}}
+.shardHost{position:relative}
+.gemstone{isolation:isolate}
+[data-season=hunt] footer{padding-bottom:74px}
+[data-season=hunt] #wallInfo{margin-bottom:20px}
+.priceRow,.filters6{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.priceRow s{color:#d8cfdf;font-size:1.04rem}
+.priceRow .money{flex-basis:100%}
+.rebate{color:#b4ffca;background:#0b422e;border:1px solid #4ee08b88;font-weight:800;border-radius:7px;padding:4px 10px}
+.festivalLine{display:flex;align-items:center;gap:12px;margin:0 0 24px;color:var(--lilac);font-weight:bold;flex-wrap:wrap}
+.account{max-width:1250px}
+.filters6 .choice{padding:9px 14px;font-size:.88rem;min-height:38px;flex:1}
+.bar6{display:block;appearance:none;width:100%;height:9px;border:0;overflow:hidden;background:#d3afff1e;border-radius:10px;color:var(--accent)}
+.bar6::-webkit-progress-bar{background:transparent}
+.bar6::-webkit-progress-value{background:var(--title);border-radius:8px}
+.bar6::-moz-progress-bar{background:var(--title)}
+.score{font:700 1.15rem Orbit,Body;color:var(--accent)}
+.tiles6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(223px,100%),1fr));gap:15px}
+.award6{position:relative;display:flex;flex-direction:column;isolation:isolate;gap:10px;padding:17px;border-radius:17px;overflow:hidden;border:1px solid var(--rim,#938aaa55);background:radial-gradient(ellipse at 0% 0%,var(--tint,#86809518),transparent 80%),#100e20;overflow-wrap:anywhere;--metal:#bbaed7}
+.award6 .row{gap:9px}
+.award6 .row>.i{font-size:15px;color:#c5bcdc}
+.award6.got .row>.i{color:#8bf7c9}
+.award6 p,.thread6 p{font-size:.92em;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.award6 p{flex:1}
+.award6 b{font-size:1.04rem}
+.award6 small{font-size:.8rem;color:var(--metal)}
+.award6:not(.got) .medal{filter:grayscale(.45);opacity:.68}
+.medal{display:grid;place-items:center;width:47px;height:47px;flex-shrink:0;border-radius:13px;border:1px solid var(--rim,#bd80ff80);color:var(--metal,#ddaaff);background:linear-gradient(140deg,var(--tint,#b176ff44),#130d22dd);box-shadow:inset 0 2px 4px #fff1;font-size:1.55rem}
+.gold,.souvenir{--metal:#ffdc94;--rim:#ffcc5999;--tint:#ffb4292e;box-shadow:0 0 18px #ffb42118,inset 0 0 14px #f3ae3811}
+.gold:before{border-radius:inherit;padding:2px;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;background-image:linear-gradient(113deg,#c9892844 25%,#fff0ae 37%,#ffc43277 54%);animation-duration:5.7s}
+.purple{--metal:#e2c2ff;--rim:#b577ffbb;--tint:#993cff2f}
+.blue{--metal:#a1d9ff;--rim:#609effaa;--tint:#337af52d}
+.symbols6{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.symbols6 label{position:relative;cursor:pointer}
+.symbols6 input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.symbols6 span{display:grid;place-items:center;padding:11px 0;border-radius:10px;color:#ddb9ff;background:#0b0818;border:1px solid #ffffff20;font-size:1.42rem}
+.symbols6 input:checked+span,.symbols6 input:focus-visible+span{background:#46286f;color:white;border-color:#d08eff}
+select,textarea{width:100%;font:inherit;background:#0d0a1c;color:white;border-radius:12px;padding:14px;border:1px solid var(--line);resize:vertical}
+hr{border:0;border-top:1px solid var(--line);width:100%}
+.faqHelp{margin-top:42px}
+.exit6{display:grid;place-items:center;width:66px;height:66px;border-radius:20px;background:#a269ff23;color:var(--lilac);font-size:2rem}
+main,dialog,dialog::backdrop{transition:opacity .26s ease}
+.signingOut main,.signingOut dialog,.signingOut dialog::backdrop{opacity:0;pointer-events:none}
+@media(max-width:680px){.filters6 .choice{flex:1 0 42%}.symbols6{grid-template-columns:repeat(4,1fr)}.account .tabs .choice{overflow-wrap:anywhere;font-size:.83rem}#huntCount{bottom:9px;right:10px;padding:8px 13px}.gemstone{scale:.86}.priceRow .money{flex-basis:auto}.priceRow{gap:15px}.award6{padding:14px}}
+
+[data-season=birthday] canvas#particles{z-index:11}
+[data-season=birthday] .top{padding-top:16px}
+[data-season=summer] footer{padding-bottom:45px}
+[data-season=halloween] .primary:after{content:'';position:absolute;inset:-9px 4px auto;pointer-events:none;height:15px;background:radial-gradient(circle at 5px 10px,#ffbb4c 0 1px,transparent 1.7px),radial-gradient(circle at 23px 4px,#ff8842 0 1px,transparent 1.8px);background-size:47px 16px;animation:flecks6 1.45s ease-out infinite}
+@keyframes flecks6{0%,100%{opacity:0}32%{opacity:.93}95%{transform:translate(5px,-11px);opacity:0}}
+[data-season=hunt] .intro.shardHost{padding-right:36px}
+[data-season=hunt] .faqHelp.shardHost{padding-top:47px}
+#achToast:hover{border-color:#f6cbff}
+[data-season=hunt] #achToast{bottom:94px}
+#rewardList6 form{padding:0 12px 20px}
+input[type=radio]{appearance:auto}
+@media(max-width:680px){[data-season=hunt] .banner.shardHost{padding-bottom:51px}.banner .gemstone{top:auto!important;bottom:2px!important}[data-season=hunt] #supportForm.shardHost{padding-top:53px}#supportForm>.gemstone{top:5px!important}.intro.shardHost h1{font-size:clamp(1.2rem,6.1vw,2.4rem)}}
+
 </style>
 </head>
 <body>
@@ -517,14 +604,14 @@ function notify(msg){const n=$('#note');n.textContent=msg;n.hidden=false;clearTi
 function feedback(target,msg,err=false){if(!target)return;target.textContent=msg;target.classList.toggle('error',err)}
 const statusBox='<div class="status" role="status"></div>';
 const facts=[
- 'Novaria началась с идеи двух друзей, Fontom и black_Kat, собрать собственный мир Minecraft. Из первых модов выросла студия.',
+ 'Novaria Studio разрабатывает Crowns Will Break для Minecraft 1.20.1. За развитие поселений отвечает Medieval Evolution.',
  'В Medieval Evolution сто исторических лет укладываются в 30 часов симуляции. Один год длится 18 минут.',
  'При выборе места для лагеря жители сравнивают рельеф, проходы и количество материалов на опоры.',
  'В Medieval Evolution знакомство имеет значение. Только после знакомства игрок видит имя и фамилию жителя.',
  'В Crowns Will Break мы объединяем авторские моды с работами других разработчиков. Один из наших модов отвечает за самостоятельную жизнь поселений.'
 ];
 let fact=-1;
-function pulse(){
+function pulse(){earn6('pulse');
  const prev=fact; do{fact=Math.floor(Math.random()*facts.length)}while(fact===prev);
  modal('Импульс Ядра',`<div class="secret">${emblem("gem")}</div><p>${facts[fact]}</p><button class="btn primary" data-act="pulse">${icon('pulse')}Ещё один факт</button>`);
  if($('#inside .primary'))$('#inside .primary').focus();
@@ -533,7 +620,7 @@ let logoClicks=[];
 $('#logo').onclick=event=>{
  const t=performance.now();if(t-(logoClicks.at(-1)??0)>600)logoClicks=[];logoClicks.push(t);
  if(logoClicks.length>=5){event.preventDefault();
-  logoClicks=[];modal('Секретный узел',`<div class="secret">${emblem("gem")}</div><h3>Связь с Ядром установлена</h3><p>Здесь хранятся первые имена Novaria — Fontom и black_Kat. Добро пожаловать за кулисы студии.</p><button data-act="magic" class="btn primary">${icon('gem')}Послать импульс</button>`);
+  logoClicks=[];earn6('node');modal('Секретный узел',`<div class="secret">${emblem("gem")}</div><h3>Связь с Ядром установлена</h3><p>Ты открыл скрытый узел Novaria. Отправь импульс, чтобы изменить движение звёзд.</p><button data-act="magic" class="btn primary">${icon('gem')}Послать импульс</button>`);
  }
 };
 const releaseBase='https://github.com/'+STUDIO.repo+'/releases';
@@ -578,7 +665,7 @@ const kinds={roadmap:'Разработка',announcement:'Объявление',
 const roles={player:'Игрок',tester:'Тестер',admin:'Администратор'};
 const channels={player:'Релиз',tester:'Тестовая сборка',admin:'Разработка'};
 const flagship=`<article class="panel banner stack">${emblem("crown")}<span class="badge">Minecraft · Сборка</span><h2>Crowns Will Break</h2><p>Средневековый мир, в котором жители сами создают поселения. Наблюдай за ростом городов, знакомься с их обитателями и решай, чью сторону занять.</p><div class="row"><button class="btn primary" data-act="cwb">${icon('castle')}О проекте</button><a class="btn" href="#/news">Новости</a></div></article>`;
-function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Флагманская сборка Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`)}
+function cwb(){earn6('project');modal('Crowns Will Break',`${emblem("crown")}<p>Флагманская сборка Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`)}
 let displayedNews=[],newsCount=6;
 function newsCards(list){
  displayedNews=list;
@@ -612,7 +699,7 @@ async function loadContent(){
 function projects(){return page('Проекты','',flagship+'<div class="stack spaced"><h2>Мои сборки</h2><div class="stack" id="feed">Загрузка…</div></div>')}
 function news(){return page('Новости','', '<div id="feed" class="stack">Загрузка…</div>')}
 function article(i){
- const n=displayedNews[i];if(!n)return;
+ const n=displayedNews[i];if(!n)return;earn6('story');
  modal(n.title,`<div class="row"><span class="badge">${e(kinds[n.kind]||'Новости')}</span>${n.stage?'<small>'+e(n.stage)+'</small>':''}</div><p class="newsText">${e(n.body)}</p><a href="#/${n.art===2?'team':'projects'}" class="btn">${n.art===2?'В команду':'К проектам'}</a>`);
 }
 
@@ -622,7 +709,7 @@ const jobs=[
  ['Контент / Арт','art','Рисуй концепты, делай модели или рассказывай о мире Novaria. Приложи ссылку на свои работы.']
 ];
 function team(){
- return page('Команда','Novaria началась с двух друзей — Fontom и black_Kat. Сейчас мы ищем людей, которым интересно создавать живые игровые миры вместе с нами.',`<div class="grid">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>`);
+ return page('Команда','Novaria Studio ищет специалистов по тестированию, модерации и визуальному оформлению игровых миров.',`<div class="grid">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>`);
 }
 function mail(subject,body){return 'mailto:'+STUDIO.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
 function apply(i){
@@ -645,20 +732,23 @@ const questions=[
  ['Что делать, если сборка не появилась?','Проверь почту аккаунта и срок в профиле. Обнови список сборок в лаунчере. Если проблема осталась, пришли ник, версию лаунчера и описание ошибки на '+STUDIO.email+'. Пароли и ключи присылать не нужно.']
 ];
 function faq(){
- return page('Частые вопросы','',`<div class="panel">${questions.map(([q,a])=>`<details name="faq"><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div><div class="row between spaced"><h3>Остались вопросы?</h3><a class="btn" href="mailto:${STUDIO.email}">${icon('mail')}Написать студии</a></div>`,'faq');
+ return page('Частые вопросы','',`<div class="panel">${questions.map(([q,a])=>`<details name="faq"><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div><div class="panel stack faqHelp"><div class="row between"><h3>Техподдержка</h3><a class="btn" href="mailto:${STUDIO.email}">${icon('mail')}Написать студии</a></div>${user?`<a href="#/account/help" class="btn primary fit">Создать обращение</a>`:help6()}</div>`,'faq');
 }
 let total=0,goalKnown=false,amount=300,selectedDays=30;
 const byDays=days=>STUDIO.plans.find(p=>p.days===Number(days))||STUDIO.plans[1];
 const duration=days=>days+' дней';
 function plans(){
- return page('Доступ к сборке','Выбери срок доступа к Crowns Will Break. Возможности игры одинаковы для всех сроков.',`<div class="grid">${STUDIO.plans.map(({name,days,price,icon:k})=>`
- <article class="card plan stack"><div class="row between">${icon(k,'big')}${days===7?'':`<span class="badge">${days===365?'Выгода 45%':'Основной вариант'}</span>`}</div><h2>${name}</h2><div class="money">${rub(price)}</div><p>${duration(days)} · ${(price/days).toLocaleString('ru-RU',{maximumFractionDigits:2})} ₽ в день</p><ul><li>${icon('check')}Полный доступ к сборке</li><li>${icon('check')}Запуск в Novaria Launcher</li><li>${icon('check')}Обновления на весь срок</li></ul>
- <a class="btn ${days===30?'primary':''}" href="#/account/buy/${days}">Выбрать на ${duration(days)}</a></article>`).join('')}</div>
+ const preview=previewEvent!=='auto',discount=offer(STUDIO.plans[0],preview).pct;
+ const festive=discount?EVENTS[active]+' · Скидка '+discount+'% на все сроки':'';
+
+ return page('Доступ к сборке','Выбери срок доступа к Crowns Will Break. Возможности игры одинаковы для всех сроков.',`${festive||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
+ <article class="card plan stack"><div class="row between">${icon(k,'big')}${days===7?'':`<span class="badge">${days===365?'Выгода 45%':'Основной вариант'}</span>`}</div><h2>${name}</h2>${cost(p,preview)}<p>${duration(days)} · ${(price/days).toLocaleString('ru-RU',{maximumFractionDigits:2})} ₽ в день</p><ul><li>${icon('check')}Полный доступ к сборке</li><li>${icon('check')}Запуск в Novaria Launcher</li><li>${icon('check')}Обновления на весь срок</li></ul>
+ <a class="btn ${days===30?'primary':''}" href="#/account/buy/${days}">Выбрать на ${duration(days)}</a></article>`}).join('')}</div>
  <div class="row between spaced"><p>Уже есть лицензионный ключ?</p><a class="btn" href="#/account/key">${icon('key')}Активировать ключ</a></div><p class="small spaced">Выгода за год округлена и рассчитана относительно 365 дней по цене 30-дневного доступа. Покупка Minecraft в стоимость не входит.</p>`);
 }
 function support(){
  amount=300;total=0;goalKnown=false;
- return page('Поддержать студию','Добровольные взносы помогают нам развивать проекты. Для покупки доступа к сборке открой тарифы.',`<div class="split">
+ return page('Поддержать студию','Добровольные взносы идут на развитие проектов Novaria Studio.',`<div class="split">
  <form id="supportForm" class="panel stack"><h2 class="heading">${icon('heart')}Сумма поддержки</h2>
  <div class="choices">${[100,300,500,1000].map(n=>`<button type="button" class="choice" data-amount="${n}" aria-pressed="${n===300}">${fmt(n)} ₽</button>`).join('')}</div>
  <label>Своя сумма, ₽<input name="amount" type="number" step="1" min="1" required max="1000000" inputmode="numeric" id="sum" value="300"></label>
@@ -691,7 +781,7 @@ async function loadGoal(){
  if(error||!data||!form.isConnected)return;
  total=Number(data.total);goalKnown=true;recalc();
  const donors=data.names||[];$('#wall').innerHTML=donors.map(d=>'<span class="badge">'+e(d)+'</span>').join('');
- if(donors.length)$('#wallInfo').textContent='Спасибо за поддержку Novaria Studio!';
+ if(donors.length){$('#wallInfo').textContent='Спасибо за поддержку Novaria Studio!';hunt()}
  }catch{}
 }
 function checkout(a){
@@ -702,7 +792,7 @@ function checkout(a){
  $('#copyMemo').onclick=()=>copyText(memo,$('#copyMemo'));
 }
 async function copyText(value,target){
- try{await navigator.clipboard.writeText(value);target.textContent='Скопировано'}catch{
+ try{await navigator.clipboard.writeText(value);target.textContent='Скопировано';if(target.dataset.act==='copyInvite')earn6('invite')}catch{
  const field=document.createElement('textarea');field.readOnly=true;field.value=value;field.setAttribute('aria-label','Скопируй выделенный текст');target.after(field);field.select();target.textContent='Скопируй выделенный текст';
  }
 }
@@ -713,7 +803,7 @@ const dest=new URL(location.href);
 const ref=dest.searchParams.get('ref');
 const baseURL=location.href.split(/[?#]/)[0];
 const inviteURL=token=>baseURL+'?ref='+encodeURIComponent(token)+'#/account/register';
-const acctTabs={profile:['user','Профиль и статус'],buy:['pad','Купить доступ'],key:['key','Активация ключа'],friends:['people','Пригласить друзей'],gift:['gift','Подарок другу'],security:['lock','Безопасность']};
+const acctTabs={profile:['user','Профиль и статус'],achievements:['trophy','Достижения'],help:['mail','Техподдержка'],buy:['pad','Купить доступ'],key:['key','Активация ключа'],friends:['people','Пригласить друзей'],gift:['gift','Подарок другу'],security:['lock','Безопасность']};
 const time=v=>new Date(v).toLocaleString('ru-RU',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const getPlan=()=>byDays(selectedDays);
 const currentOrder=()=>orders.find(o=>o.days===selectedDays&&o.status==='pending');
@@ -747,12 +837,15 @@ function authView(){
  </div></section>`
 }
 function tabContent(){
- if(section==="events"&&canPreview())return eventPanel();
+ if(section==="events"&&canPreview())return eventPanel()+editor6();
+ if(section==='achievements')return '<div id="badges6">'+badgeView()+'</div>';
+ if(section==='help')return help6();
+ if(section==='inbox'&&canPreview())return '<button class="textlink fit" data-six="tickets">Обновить</button><div class="stack" id="tickets6"></div>';
  if(section==='profile'){
  const licenses=access.map(v=>`<div class="info"><b>${e(prodTitle(v.slug))}</b><p class="small">${!v.expires_at?'Бессрочный доступ':(Date.parse(v.expires_at)>Date.now()?'Активен до ':'Истёк ')+e(time(v.expires_at))}</p></div>`).join('');
  return `<div class="row"><div class="avatar">${e((profile?.nickname||'?')[0].toUpperCase())}</div><div><h3>${e(profile?.nickname||'Профиль не загружен')}</h3><span class="accent">${e(roles[profile?.role]||'—')}</span></div></div>
  <div class="info"><small>Электронная почта</small><p>${e(user.email)}</p></div>${profile?.blocked?'<div class="status error">Аккаунт заблокирован. Свяжись со студией.</div>':''}
- <h3>Доступ к сборкам</h3>${licenses||(accountError?'':'<p>Активированных лицензий пока нет.</p>')}
+ <h3>Эксклюзивная коллекция</h3><div id="collection6">${collection6()}</div><h3>Доступ к сборкам</h3>${licenses||(accountError?'':'<p>Активированных лицензий пока нет.</p>')}
  <div class="row"><a class="btn primary" href="#/account/buy">Выбрать срок</a><a href="#/account/key" class="btn">Ввести ключ</a></div>
  ${orders.length?'<h3>Заказы</h3>'+orders.map(o=>`<div class="info"><b>${duration(o.days)} · ${rub(o.amount)}</b><p class="small">${e(time(o.created_at))} · ${e(({pending:'Ожидает оплаты',paid:'Оплачен',cancelled:'Отменён'})[o.status])}</p>${o.status==='pending'?'<a class="textlink" href="#/account/buy/'+o.days+'">Открыть заказ</a>':''}</div>`).join(''):''}
  <button class="textlink fit" data-act="reload">Обновить статус</button>`;
@@ -763,7 +856,7 @@ function tabContent(){
  if(o?.checkout_url){try{const u=new URL(o.checkout_url);if(u.protocol==='https:'&&!u.username&&!u.password)url=u.href}catch{}}
  const msg=o?mail('Заказ Crowns Will Break '+o.id,'Здравствуйте! Прошу прислать ссылку на оплату заказа '+o.id+' на '+duration(o.days)+'. Сумма '+rub(o.amount)+'.'):'';
  return `<h3>Crowns Will Break</h3><div class="choices">${STUDIO.plans.map(t=>`<a class="choice ${t.days===selectedDays?'active':''}" href="#/account/buy/${t.days}">${duration(t.days)}</a>`).join('')}</div>
- <div class="money">${rub(o?o.amount:p.price)}</div>
+ ${o?`<div class="money">${rub(o.amount)}</div>${o.amount!==offer(p).amount?"<p>Для этого заказа сохранена исходная сумма. Если нужна новая цена, обратись в поддержку до оплаты.</p>":""}`:cost(p)}
  ${o?`<p>Номер заказа</p><small>${e(o.id)}</small><p>Доступ начнётся после подтверждения оплаты студией. Если ты уже оплатил заказ, обнови статус в профиле.</p>
  ${url?`<a href="${e(url)}" class="btn primary" target="_blank" rel="noopener">Оплатить ${rub(o.amount)}</a>`:`<p>Ссылка на оплату ещё не выдана. Запроси её у студии по почте.</p><a class="btn primary" href="${e(msg)}">${icon('mail')}Запросить ссылку</a>`}
  <button class="textlink fit" data-act="reload">Обновить заказ</button>`:`<p>Заказ без автоматического списания. Ссылку на оплату выдаёт студия. После подтверждения платежа срок добавится к твоему доступу.</p><form class="stack" id="orderForm"><button class="btn primary">Оформить заказ на ${duration(p.days)}</button>${statusBox}</form>`}
@@ -839,7 +932,10 @@ async function handleSubmit(a){
  }else if(f.id==='security'){
  await request(db.auth.updateUser({password:v.password}));recovering=false;f.reset();feedback(node,'Пароль изменён.');
  }else if(f.id==='orderForm'){
- const uid=user.id,order=await request(db.rpc('studio_order',{term_days:selectedDays}));if(user?.id!==uid)return;
+ const uid=user.id,days=selectedDays;
+ const q=await rpc6('prices');if(user?.id!==uid||!f.isConnected)return;
+ if(q?.prices?.[days]!==offer(byDays(days)).amount){quote=q;render();notify('Цена изменилась. Проверь сумму перед оформлением.');return}
+ const order=await request(db.rpc('studio_order',{term_days:days}));if(user?.id!==uid)return;
  if(!order?.id)throw Error('order');orders=[order,...orders.filter(v=>v.id!==order.id)];render();
  }else{
  const gift=f.id==='gift',code=v.code.trim();
@@ -871,10 +967,10 @@ function setName(){$('#userName').textContent=profile?.nickname||'Кабинет
 async function sessionChanged(session,force=false){
  const next=session?.user||null;
  if(!force&&authReady&&(user?.id||null)===(next?.id||null))return;
- authReady=true;user=next;if(!user)recovering=false;profile=null;adminEvents();access=[];invite=null;orders=[];accountError='';loadId++;loading=!!user;setName();
+ clear6();authReady=true;user=next;if(!user)recovering=false;profile=null;adminEvents();access=[];invite=null;orders=[];accountError='';loadId++;loading=!!user;setName();
  if(user&&['#/account/register','#/account/login'].includes(location.hash))cleanAuthURL('#/account/profile');
- if(['account','projects','news'].includes(route))render();
- if(user)await loadProfile()
+ if(['account','projects','news','faq'].includes(route)||active==='hunt')render();
+ if(user){await loadProfile();if(route!=='account'){sync6();route6()}}
 }
 async function connect(){
  const loginHash=/(?:^#|&)(?:access_token|error|error_description)=/.test(location.hash);
@@ -899,7 +995,7 @@ async function connect(){
  if(errLink)authNotice='Ссылка больше не действует. Запроси новую.';
  cleanAuthURL(recovering?'#/account/security':'#/account/profile');route='account'
  }
- await sessionChanged(data.session,true);
+ prices6();await sessionChanged(data.session,true);
  if(route==='support')loadGoal();
  }catch{db=null;authReady=true;configError='Не удалось подключиться к сервису аккаунтов. Проверь настройки Supabase и подключение к сети.';if(returned){cleanAuthURL('#/account');route='account'}if(route==='account')render()}
 }
@@ -1024,17 +1120,99 @@ function burst(x,y,palette,count,confetti=false){
  }
  if(sparks.length>320)sparks.splice(0,sparks.length-320)
 }
+let soundedAt=0;
+function fxSound(type=active){
+ if(!audioEngine||!soundOn||audioEngine.state!=='running')return;
+ const ac=audioEngine,t=ac.currentTime;
+ if(t-soundedAt<.07&&type===active)return;soundedAt=t;
+ function play(freq,dur,vol,delay=0,kind='sine',end=freq){
+ const at=t+delay,o=ac.createOscillator(),v=ac.createGain();
+ o.type=kind;o.frequency.setValueAtTime(freq,at);o.frequency.exponentialRampToValueAtTime(end,at+dur);
+ v.gain.setValueAtTime(.0001,at);v.gain.exponentialRampToValueAtTime(vol,at+.008);v.gain.exponentialRampToValueAtTime(.0001,at+dur);
+ o.connect(v);v.connect(ac.destination);o.start(at);o.stop(at+dur+.02)
+ }
+ function rustle(freq,dur,vol){
+ const b=ac.createBuffer(1,Math.floor(ac.sampleRate*dur),ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2)*vol;
+ const o=ac.createBufferSource(),f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;o.buffer=b;o.connect(f);f.connect(ac.destination);o.start()
+ }
+ switch(type){
+ case 'winter':play(1319,.6,.035);play(1976,.36,.018,.036);break;
+ case 'lunar':[196,294,416,563,904].forEach((f,i)=>play(f,1.3-i*.19,.053/(1+i),i*.008));rustle(7400,.35,.052);break;
+ case 'pop':play(600,.095,.105,0,'sine',63);rustle(1450,.12,.19);break;
+ case 'birthday':play(659,.14,.037,0,'triangle',988);play(1318,.23,.024,.059);break;
+ case 'hunt':play(987,.34,.029);play(1480,.29,.035,.035);break;
+ case 'crystal':[880,1318,1760,2217].forEach((f,i)=>play(f,.74,.05,i*.062));break;
+ case 'summer':play(784,.21,.03,0,'sine',1110);play(988,.28,.02,.07,'sine',1318);break;
+ case 'autumn':rustle(3200,.24,.085);play(321,.18,.045,0,'triangle',163);break;
+ case 'halloween':play(294,.56,.05,0,'sine',115);play(416,.63,.03,.04,'triangle',190);rustle(450,.26,.055);break;
+ default:play(523,.16,.022,0,'sine',659);
+ }
+}
+const bat6=new Path2D('M0 4 Q-3 0-5 5 Q-8 0-14 3 Q-15-3-23-6 Q-9-10-3-3 L-2-7 L0-5 L2-7 L3-3 Q9-10 23-6 Q15-3 14 3 Q8 0 5 5 Q3 0 0 4');
+function decor6(c,t,s){
+ c.save();
+ if(s==='summer'){
+ const x=W*.76+pointer.ax*27;
+ c.translate(x,-25);c.rotate(Math.sin(t*.0003)*.07);
+ const light=c.createLinearGradient(0,0,0,H*.68);light.addColorStop(0,'#ffde8570');light.addColorStop(1,'#ffbf5600');c.fillStyle=light;
+ for(let i=0;i<11;i++){c.rotate(.143);c.beginPath();c.moveTo(0,0);c.lineTo(0,H*.7);c.lineTo(H*(i%2?.033:.096),H*.7);c.fill()}
+ c.restore();c.save();
+ for(let j=0;j<3;j++){
+ c.beginPath();c.moveTo(-2,H+3);
+ for(let i=0;i<=W+10;i+=8)c.lineTo(i,H-28+8*j+Math.sin(i/W*9+j+t*.00042)*8+Math.cos(i/W*15+j*2-t*.00021)*5);
+ c.lineTo(W+12,H+3);c.closePath();c.fillStyle=['#f6b34140','#f7a93288','#ffd37ab0'][j];c.fill();c.strokeStyle='#ffdd9666';c.stroke()
+ }
+ }else if(s==='birthday'){
+ const colors=['#ff87dd','#ffc660','#78eff5','#bd89ff'];
+ for(let i=0;i<10;i++){
+ const x=(i+.45)*W/10;const r=W<600?4:7;
+ c.lineWidth=r*.76;c.lineCap='round';
+ for(let j=0;j<26;j++){
+ const u=j*.38+t*.0015+i;
+ const y=j*(W<600?.76:1.04);
+ c.strokeStyle=colors[i%4];c.globalAlpha=.72+.27*Math.cos(u);
+ c.beginPath();c.moveTo(x+r*Math.sin(u),y);c.lineTo(x+r*Math.sin(u+.38),y+1.1);c.stroke()
+ }}
+ }else if(s==='halloween'){
+ for(let i=0;i<6;i++){
+ c.save();const side=i%2?1:-1;const x=(side===1?W:0)-side*(20+(i%3)*41+20*Math.sin(i+t*.001));
+ c.translate(x,98+i%3*16+13*Math.cos(t*.0016+i*7));c.rotate(side*.27);
+ c.scale((W<550?.46:.8),.64+.42*Math.cos(t*.009+i));c.fillStyle='#160c1e';c.lineWidth=.85;c.strokeStyle='#ff9f4566';c.fill(bat6);c.stroke(bat6);c.restore()
+ }
+ }else if(s==='hunt'){
+ for(let i=0;i<18;i++){
+ const x=(i%2?W-1:0)+(i%2?-1:1)*(9+Math.cos(i)*8),y=H*((i*.179+t*.000017)%1);
+ c.save();c.translate(x,y);c.rotate(.28*Math.cos(i+t*.001));c.fillStyle='#64ffda4a';c.beginPath();c.moveTo(0,-8);c.lineTo(4,0);c.lineTo(0,8);c.lineTo(-4,0);c.fill();c.restore()
+ }}
+ c.restore()
+}
+function pumpkin6(p,dt,t){
+ if(p.dead>0){p.dead=Math.max(0,p.dead-dt);if(!p.dead){p.enter=0;p.age=0;p.y=rnd(118,Math.max(138,H-60));p.vy=0;p.vx=0}return false}
+ p.age+=dt;
+ if(!still||p.enter<1)p.enter=clamp(p.enter+dt*.63,0,1);
+ const k=p.enter*p.enter*(3-2*p.enter),edge=(p.left?-1:1)*p.size*2.7;
+ const x0=p.left?edge:W+edge;
+ const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.hypot(dx,dy)||1;
+ if(!still&&d<95){p.vy+=dy/d*(95-d)*dt*3.1;p.vx+=dx/d*(95-d)*dt*2}
+ p.vx*=Math.exp(-dt*3.3);p.vy*=Math.exp(-dt*2.6);
+ p.x=x0+(p.anchor-x0)*k+clamp(Math.sin(t*.001+p.phase)*5+p.vx*.12,-8,8)*k;
+ p.y=clamp(p.y+dt*(p.vy+Math.sin(t*.0013+p.phase)*13),110,Math.max(125,H-40));
+ return true
+}
+
+
 function impulse(x,y){
  if(still)return;
  waves.push({x,y,r:2,power:1});if(waves.length>6)waves.shift();
  if(active==='lunar')burst(x,y,['#fee783','#ff6343','#fff8c4'],36);
- else burst(x,y,active==='halloween'?['#ff7925','#ffd489']:['#cd93ff','#ffffff','#a48aff'],12)
+ else if(active==='birthday')burst(x,y,['#ff80bb','#ffdb71','#7dfaff'],21,true);else if(active==='hunt')burst(x,y,['#91ffd5','#c6ffef'],20);else if(active==='summer'||active==='autumn')burst(x,y,['#ffdb85','#ff8236'],14);else burst(x,y,active==='halloween'?['#ff7925','#ffd489']:['#cd93ff','#ffffff','#a48aff'],12)
 }
 function popSprite(p){
  if(p.dead)return;
  const balloon=active==='birthday';
  burst(p.x,p.y,balloon?['#ff87d8','#a08cff','#fff260','#7ff7eb','#ffffff']:['#ff671a','#ffac3a','#fff3ad'],balloon?64:43,balloon);
- p.dead=1.9;chime(Math.floor(p.phase*2));
+ p.dead=1.9;fxSound(balloon?'pop':'halloween');
 }
 function movePointer(a){
  const x=a.clientX,y=a.clientY,t=performance.now(),d=Math.hypot(x-pointer.x,y-pointer.y);
@@ -1101,7 +1279,7 @@ function starField(t,dt){
 
 let audioEngine=null,soundOn=pref('chimes')!=='off',lastRing=0;
 function armAudio(){
- if(!soundOn||!['winter','lunar','birthday','halloween','hunt'].includes(active))return;
+ if(!soundOn)return;
  try{const A=window.AudioContext||window.webkitAudioContext;if(A&&!audioEngine)audioEngine=new A();if(audioEngine?.state==='suspended')audioEngine.resume().catch(()=>{})}catch{}
 }
 function chime(i){
@@ -1117,7 +1295,7 @@ function chime(i){
 function soundIcon(){
  const b=$('#sound');b.innerHTML=icon(soundOn?'sound':'mute');b.title=soundOn?'Выключить звуки':'Включить звуки';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(soundOn));
 }
-$('#sound').onclick=()=>{soundOn=!soundOn;pref('chimes',soundOn?'on':'off');soundIcon();if(soundOn){armAudio();chime(2)}};
+$('#sound').onclick=()=>{soundOn=!soundOn;pref('chimes',soundOn?'on':'off');soundIcon();if(soundOn){armAudio();fxSound()}else audioEngine?.suspend().catch(()=>{})};
 function addRope(el){
  if(el.querySelector(':scope > .rope'))return;
  const canvas=document.createElement('canvas'),head=el.tagName==='HEADER',flags=active==='autumn';
@@ -1226,7 +1404,7 @@ function spawnSeason(){
  const l=i%2===0,edge=gutter*(i%4<2?.37:.64);
  const x=props?(l?edge:W-edge):rnd(0,W);
  const y0=95+(Math.floor(i/2)+rnd(.25,.74))*Math.max(70,H-132)/Math.ceil(count/2);
- return {x,anchor:x,gutter,left:l,y:props?y0:rnd(0,H),size:props?Math.min(rnd(15,27),Math.max(10,gutter*.28)):active==='autumn'?rnd(7,15):rnd(.45,2.35),phase:rnd(0,TAU),v:rnd(.45,1.4),vx:0,vy:0,dead:0,id:i}
+ return {x:active==='halloween'&&!still?(l?-90:W+90):x,enter:still?1:0,age:0,spin:0,anchor:x,gutter,left:l,y:props?y0:rnd(0,H),size:props?Math.min(rnd(15,27),Math.max(10,gutter*.28)):active==='autumn'?rnd(7,15):rnd(.45,2.35),phase:rnd(0,TAU),v:rnd(.45,1.4),vx:0,vy:0,dead:0,id:i}
  });
 }
 function webCorner(c,x,flip){
@@ -1238,7 +1416,7 @@ function webCorner(c,x,flip){
  }c.stroke();c.restore()
 }
 function seasonFrame(c,t,dt){
- c.clearRect(0,0,W,H);const s=active;
+ c.clearRect(0,0,W,H);const s=active;decor6(c,t,s);
  const winter=s==='winter',summer=s==='summer',pumpkin=s==='halloween',leaf=s==='autumn',up=s==='lunar'||s==='birthday';
  if(summer){
  const x=W*.83+pointer.ax*18,y=H*.21+pointer.ay*18;
@@ -1247,20 +1425,25 @@ function seasonFrame(c,t,dt){
  }
  if(pumpkin){webCorner(c,0,false);webCorner(c,W,true);cloud(c,W*.93,H*.26,W*.36,'#ff6d141f')}
  for(const p of floaters){
- if(p.dead){p.dead=Math.max(0,p.dead-dt);if(!p.dead){p.x=p.anchor;p.y=up&&!still?H+22:rnd(160,H-60)}continue}
- if(!still){
+ if(pumpkin){if(!pumpkin6(p,dt,t))continue}
+ else if(p.dead){p.dead=Math.max(0,p.dead-dt);if(!p.dead){p.x=p.anchor;p.y=up&&!still?H+22:rnd(160,H-60)}continue}
+ if(!still&&!pumpkin){
  const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.max(.5,Math.hypot(dx,dy));
- if(winter||summer||leaf){field(p,dt,winter?1.32:1);if(d<115)p.vx+=Math.sign(dx||1)*(115-d)*dt*6.2}
- else if(pumpkin&&d<125){p.vx+=dx/d*(125-d)*dt*3.8;p.vy+=dy/d*(125-d)*dt*3.8}
+ if(winter){field(p,dt,1.32);if(d<115)p.vx+=Math.sign(dx||1)*(115-d)*dt*6.2}
+ else if(summer&&d<260){
+ const pull=(1-d/260)*dt*6.4;p.vx+=(-dx-.58*dy)*pull;p.vy+=(-dy+.58*dx)*pull;
+ }else if(leaf&&d<180){
+ const swirl=(180-d)*dt*8;p.vx+=(-dy+.4*dx)*swirl/d;p.vy+=(dx+.4*dy)*swirl/d;p.spin+=swirl*.022
+ }
  else if(s==='lunar'&&d<135){p.vx+=dx/d*(135-d)*dt*4.8;p.vy-=200*dt}
- if(up||pumpkin)p.vx+=(p.anchor-p.x)*dt*3;
+ if(up)p.vx+=(p.anchor-p.x)*dt*3;
  p.vx*=Math.exp(-dt*2.7);p.vy*=Math.exp(-dt*2.6);
  p.x+=dt*(Math.sin(p.phase+t*.001)*17+p.vx+(winter?7:leaf?16:0));
- p.y+=dt*(p.vy+(up?-19:pumpkin?Math.cos(p.phase+t*.0011)*16:winter?37:leaf?35:-12)*p.v);
+ p.y+=dt*(p.vy+(up?-19:winter?37:leaf?35:-12)*p.v);
  if(p.y>H+55)p.y=-35;if(p.y< -55)p.y=H+32;
- if(pumpkin||up){const lim=Math.max(p.size, p.gutter-p.size-2);
+ if(up){const lim=Math.max(p.size, p.gutter-p.size-2);
  p.x=p.left?clamp(p.x,p.size,lim):clamp(p.x,W-lim,W-p.size);
- if(pumpkin)p.y=clamp(p.y,94,H-32)}
+ }
  else{if(p.x< -37)p.x=W+35;if(p.x>W+37)p.x=-32}
  }
  c.save();const r=p.size;
@@ -1269,7 +1452,7 @@ function seasonFrame(c,t,dt){
  if(r>1.8||summer)cloud(c,p.x,p.y,r*3.15,winter?'#dceaff55':'#ffb8339a');
  dot(c,p.x,p.y,r,winter?'#ecf5ff':'#ffde78')
  }else{
- c.translate(p.x,p.y);c.rotate(leaf?p.phase+t*.0014:Math.sin(p.phase+t*.0014)*.14);
+ c.translate(p.x,p.y);c.rotate(leaf?p.phase+p.spin+t*.0014:Math.sin(p.phase+t*.0014)*.14);
  c.globalAlpha=leaf?.77:(p.gutter<34?.71:.95)*clamp((p.y-76)/35,0,1);
  if(leaf)c.scale(.34+.68*Math.abs(Math.cos(t*.001+p.phase)),1);
  c.drawImage(seasonalSprite(s,p.id%5),-r*2.5,-r*2.5,r*5,r*6.2)
@@ -1294,10 +1477,10 @@ function eventPanel(){
 }
 function adminEvents(){
  const wanted=canPreview();
- if(wanted)acctTabs.events=['spark','Сезонные события'];else{
+ if(wanted){acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков']}else{delete acctTabs.inbox;
  delete acctTabs.events;
  if(previewEvent!=='auto'){previewEvent='auto';switchSeason()}
- if(section==='events')section='profile'
+ if(['events','inbox'].includes(section))section='profile'
  }
 }
 function selectEvent(id){
@@ -1307,26 +1490,87 @@ function selectEvent(id){
  if($('#previewStatus'))$('#previewStatus').textContent='На сайте — '+EVENTS[active];
  if(!still)burst(W*.5,H*.33,['#c588ff','#f4e3ff','#7fe3ff'],20);
 }
-function getHunt(){const key='hunt.'+new Date().getFullYear()+(previewEvent==='hunt'?'.preview':'');return [key,Number(pref(key)||0)&7]}
+// Каждый кристалл имеет стабильный номер в пределах апрельского события.
+const huntMap={
+ '':[[1,'.hero',82,29],[2,'#about .lineTitle',94,25]],
+ projects:[[3,'.banner',91,80]],
+ news:[[4,'.intro',83,41]],
+ support:[[5,'#supportForm',88,7],[6,'.split section:last-child',92,82]],
+ plans:[[7,'.intro',94,6]],
+ team:[[8,'.grid',67,0]],
+ faq:[[9,'.intro',90,35],[10,'.faqHelp',92,2]]
+};
+let huntBusy=false;
+function huntData(){
+ const preview=previewEvent!=='auto',key='gems6.'+edition6()+'.'+(preview?'preview':'guest');
+ const remote=user&&!preview;
+ let bits=Number(pref(key)||0)&1023;
+ if(remote)bits=(book6?.edition===edition6()?book6.shards:[])?.reduce((m,n)=>m|(1<<(n-1)),0)||0;
+ return {key,bits,preview,remote,count:bits.toString(2).replaceAll('0','').length}
+}
 function hunt(){
  if(active!=='hunt')return;
- const ix=['','projects','team'].indexOf(route);if(ix<0)return;
- const [key,bits]=getHunt(),host=$(route?'.page':'.hero');
- if(!host||host.querySelector('.gemstone')||$('[data-reward]'))return;
- if(bits===7){
- if(!route){const b=document.createElement('button');b.className='textlink small';b.textContent='Бонус весенней охоты';b.onclick=reward;b.dataset.reward='1';$('#about .wrap').append(b)}
- return
- }
- if(bits&(1<<ix))return;
- const btn=document.createElement('button');btn.className='gemstone'+(ix===2?' last':'');btn.setAttribute('aria-label','Подобрать кристалл');
+ const {bits,count,preview,remote}=huntData();
+ let meter=$('#huntCount');
+ if(!meter){meter=document.createElement('button');meter.id='huntCount';meter.onclick=()=>huntDetails();document.body.append(meter)}
+ meter.innerHTML=icon('gem')+`<b>${count}/10</b>`;
+ meter.title='Весенняя охота';meter.setAttribute('aria-label','Весенняя охота · '+count+' из 10');
+ $$('.gemstone').forEach(b=>{if(bits&(1<<(b.dataset.shard-1)))b.remove()});
+ for(const [id,sel,x,y] of huntMap[route]||[]){
+ const host=$(sel);if(!host||bits&(1<<(id-1))||host.querySelector('.gemstone'))continue;
+ const btn=document.createElement('button');btn.type='button';btn.className='gemstone';btn.dataset.shard=id;
+ btn.setAttribute('aria-label','Подобрать кристалл');host.classList.add('shardHost');
+ btn.style.cssText='left:calc('+x+'% - 19px);top:calc('+y+'% - 17px);right:auto;bottom:auto';
  btn.innerHTML='<svg viewBox="0 0 24 38" aria-hidden="true"><path fill="#4aedd7" stroke="#dcfff8" d="M12 1 22 11l-2 17-8 9-9-9L2 11Z"/><path fill="#169ea9" d="m2 11 8 3 2 23-9-9Zm20 0-5 5-5 21 8-9z"/><path fill="#dcfffc" d="M12 1 10 14 2 11Zm0 36-2-23 7 2Z"/></svg>';
- btn.onclick=()=>{const [,now]=getHunt(),v=now|(1<<ix);pref(key,v);btn.remove();chime(ix+2);
- if(v===7)reward();else notify('Кристаллы — '+v.toString(2).replaceAll('0','').length+' из 3')};
+ btn.onclick=async a=>{
+ a.preventDefault();a.stopPropagation();
+ if(huntBusy)return;
+ huntBusy=true;
+ const state=huntData(),uid=user?.id;
+ try{
+ if(state.remote){
+ const n=await rpc6('crystal',{shard_id:id});
+ if(uid!==user?.id||active!=='hunt'||previewEvent!=='auto')return;
+ if(book6&&!book6.shards.includes(id))book6.shards.push(id);
+ await sync6();if(huntData().count!==n&&!book6)throw Error('retry')
+ }else pref(state.key,state.bits|(1<<(id-1)));
+ if(uid!==user?.id||active!=='hunt')return;
+ if(!still)burst(a.clientX,a.clientY,['#9effed','#d3fffb','#9d8aff'],34);
+ btn.remove();hunt();fxSound('crystal');
+ if(huntData().count===10)huntDetails()
+ }catch{notify('Кристалл не подтверждён. Проверь подключение и повтори попытку.')}
+ finally{huntBusy=false}
+ };
  host.append(btn)
+ }
 }
+function huntDetails(){
+ const {count,remote,preview,bits}=huntData();
+ const guest=Number(pref('gems6.'+edition6()+'.guest')||0)&1023;
+ modal(count===10?'Кристаллы собраны':'Весенняя охота',`<div class="row">${icon('gem','big')}<b class="score">${count}/10</b></div><progress class="bar6" value="${count}" max="10"></progress>
+ <p>${preview?'Предпросмотр. Находки не попадают в профиль.':count===10&&remote?'В профиле открылись секретное достижение и лимитная «Призма весны».':'Исследуй семь открытых разделов сайта. За десять кристаллов получишь секретное достижение и сезонную награду.'}</p>
+ ${remote&&(guest&~bits)?'<button class="btn primary" data-six="transfer">Добавить находки гостя в мой профиль</button>':''}
+ ${!remote&&!preview?'<p>Находки сохранены в этом браузере. Войди до конца апреля и нажми на счётчик, чтобы перенести их в профиль.</p><a class="btn primary" href="#/account">Войти в кабинет</a>':''}
+ ${count===10?'<button class="btn" data-six="bonus">Забрать обои 4K</button>':''}
+ ${remote?'<a class="textlink" href="#/account/profile">Открыть коллекцию</a>':''}${statusBox}`);
+}
+async function importGuest6(btn){
+ const s=huntData(),uid=user?.id;if(!s.remote||huntBusy)return;
+ btn.disabled=true;huntBusy=true;
+ try{
+ let pending=Number(pref(s.key))&1023;
+ for(let n=1;n<=10;n++){
+ if(user?.id!==uid||active!=='hunt'||previewEvent!=='auto')return;
+ if(pending&(1<<(n-1))){await rpc6('crystal',{shard_id:n});pending&=~(1<<(n-1));pref(s.key,pending)}
+ }
+ await sync6();if(user?.id===uid&&active==='hunt'&&dialog.open)huntDetails()
+ }catch{feedback($('#inside .status'),'Не все находки перенесены. Попробуй ещё раз.',true);btn.disabled=false}
+ finally{huntBusy=false}
+}
+
 function reward(){
- if(active!=='hunt'||getHunt()[1]!==7)return;
- modal('Кристаллы собраны',`${emblem('gem')}<p>Ты нашёл все три кристалла. Твой подарок — обои Novaria «Аметистовая орбита» для рабочего стола в 4K.</p><button id="wallpaper" class="btn primary">${icon('down')}Скачать обои</button>`);
+ if(active!=='hunt'||huntData().count!==10)return;
+ modal('Кристаллы собраны',`${emblem('gem')}<p>Ты нашёл все десять кристаллов. Твой подарок — обои Novaria «Аметистовая орбита» для рабочего стола в 4K.</p><button id="wallpaper" class="btn primary">${icon('down')}Скачать обои</button>`);
  $('#wallpaper').onclick=async ev=>{
   const b=ev.currentTarget;b.disabled=true;
   try{
@@ -1355,7 +1599,7 @@ function decorate(node){
 function switchSeason(force=false){
  const next=season();if($('#eventCalendar'))$('#eventCalendar').textContent=EVENTS[calendar()];if(!force&&active===next)return;
  active=next;document.documentElement.dataset.season=active;
- $$('.rope,.snow,.gemstone,[data-reward]').forEach(el=>el.remove());
+ $$('.rope,.snow,.gemstone,#huntCount').forEach(el=>el.remove());
  garlands=[];sparks=[];waves=[];spawnSeason();decorate(document);
  if($('#previewStatus'))$('#previewStatus').textContent='На сайте — '+EVENTS[active]
 }
@@ -1364,7 +1608,7 @@ function loop(t){
  frameId=requestAnimationFrame(loop);
  if(t-lastT<(still?65:24)&&!sceneDirty)return;
  const dt=clamp((t-lastT)*.001,.001,.05);lastT=t;
- if(still&&!sceneDirty&&!sparks.length&&!floaters.some(p=>p.dead))return;
+ if(still&&!sceneDirty&&!sparks.length&&!floaters.some(p=>p.dead||(active==='halloween'&&p.enter<1)))return;
  sceneDirty=false;
  pointer.ax+=(pointer.nx-pointer.ax)*dt*3.1;pointer.ay+=(pointer.ny-pointer.ay)*dt*3.1;
  paintOrbit(still?0:t);starField(still?0:t,dt);seasonFrame(front,still?0:t,dt);
@@ -1384,7 +1628,7 @@ function atmosphere(){
  document.addEventListener('pointerup',a=>{if(a.pointerType==='touch')leave()});
  document.addEventListener('keydown',armAudio);
  document.addEventListener('click',a=>{
-  if(a.detail===0||dialog.open)return;
+  if(!a.target.closest('#sound,.gemstone,input,textarea,select'))fxSound();if(a.detail===0||dialog.open)return;
   impulse(a.clientX,a.clientY);
   if(a.target.closest('button,a,input,select,textarea,summary,label'))return;
   if(active==='halloween'||active==='birthday')for(const p of floaters){
@@ -1397,9 +1641,213 @@ function atmosphere(){
  },100)});
  addEventListener('scroll',()=>{sceneDirty=true;resetTilt()},{passive:true});
  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frameId);if(!document.hidden){switchSeason();sceneDirty=true;frameId=requestAnimationFrame(loop)}});
- setInterval(()=>switchSeason(),30000);
+ let stamp=calendar();
+ setInterval(()=>{if(stamp===calendar())return;stamp=calendar();switchSeason();prices6();sync6();if(route==='plans'||route==='account'&&['buy','events'].includes(section))render()},30000);
  frameId=requestAnimationFrame(loop)
 }
+
+
+const rates={winter:20,lunar:10,birthday:20,hunt:10,summer:10,autumn:10,halloween:20};
+let quote=null,quoteRequest=0;
+function offer(p,preview=false){
+ const ev=preview?active:calendar(),live=!preview&&quote?.event===ev&&quote.edition===edition6();
+ const pct=live?quote.pct:rates[ev]||0;
+ return {amount:live?quote.prices[p.days]:Math.round(p.price*(100-pct)/100),pct};
+}
+function cost(p,preview=false){
+ const {amount,pct}=offer(p,preview);
+ return `<div class="priceRow">${pct?`<span class="rebate">−${pct}%</span><s>${rub(p.price)}</s>`:''}<strong class="money">${rub(amount)}</strong></div>`
+}
+async function prices6(){
+ if(!db)return;
+ const token=++quoteRequest;
+ try{
+ const data=await request(db.rpc('studio_prices'));
+ if(token!==quoteRequest||!data?.prices||data.event!==calendar())return;
+ const change=STUDIO.plans.some(p=>offer(p).amount!==data.prices[p.days]);
+ quote=data;
+ if(change&&(route==='plans'||(route==='account'&&section==='buy')))render()
+ }catch{}
+}
+Object.assign(paths,{
+ trophy:'<path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 3v5m-5 1h10"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ cycle:'<path d="M4 10A8.3 8.3 0 0 1 19 7l2 3m0-6v6h-6M3 20v-6h6m-6 0 2 3a8.3 8.3 0 0 0 15-3"/>',
+ book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>',
+ gear:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+ coin:'<circle cx="12" cy="12" r="10"/><path d="m12 6-5 6 5 6 5-6Z"/>',
+ camp:'<path d="M10 3 21 20H3L14 3M8 20l4-7 4 7"/>',
+ moon:'<path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Zm-3-12v6m-3-3h6"/>',
+ sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+ snow:'<path d="M12 1v22M3 6l18 12M3 18 21 6M9 4l3 3 3-3m-6 16 3-3 3 3M3 10l4-1-1-4m15 9-4 1 1 4M3 14l4 1-1 4m15-9-4-1 1-4"/>'
+});
+const icons6={trophy:'Кубок',gem:'Кристалл',crown:'Корона',spark:'Звезда',moon:'Луна',sun:'Солнце',snow:'Снежинка',camp:'Лагерь',castle:'Замок',gift:'Подарок',shield:'Щит',heart:'Сердце'};
+const method6={sale:'Покупка по акции',hunt:'Сбор 10 кристаллов',manual:'Выдача по нику'};
+const categories={all:'Все',web:'Сайт',launcher:'Лаунчер',game:'Игра'};
+let book6=null,statsError=false,serial6=0,filter6='all',pending6=new Set(),toasts=[],toastClock,toastActive=false;
+const rpc6=(n,args={})=>request(db.rpc('studio_'+n,args));
+function clear6(){
+ book6=null;statsError=false;serial6++;filter6='all';pending6=new Set();toasts=[];clearTimeout(toastClock);toastActive=false;$('#achToast')?.remove();$('#huntCount')?.remove();
+}
+function toast6(item,title='Достижение получено'){
+ toasts.push([item,title]);showToast6()
+}
+function showToast6(){
+ if(!toasts.length||toastActive||dialog.open)return;
+ toastActive=true;const [b,t]=toasts.shift(),el=document.createElement('a');
+ el.id='achToast';el.href=b.code?'#/account/achievements':'#/account/profile';el.setAttribute('role','status');
+ el.innerHTML=`<span class="medal">${icon(b.icon)}</span><span><small>${e(t)}</small><b>${e(b.title)}</b></span>`;
+ document.body.append(el);
+ toastClock=setTimeout(()=>{el.remove();toastActive=false;showToast6()},3800)
+}
+dialog.addEventListener('close',showToast6);
+function remember6(b){
+ const k='seen6.'+user.id+'.'+(b.code||b.id);
+ if(pref(k))return;
+ pref(k,'1');
+ if(Date.now()-Date.parse(b.earned)<86400000)toast6(b,b.code?'Достижение получено':'Пополнение коллекции')
+}
+async function sync6(){
+ if(!user||!profile||profile.blocked||!db){if(profile?.blocked||accountError){statsError=true;refresh6()}return}
+ const seq=++serial6;
+ try{
+ const b=await rpc6('achievements');
+ if(seq!==serial6)return;
+ if(!b||b.badges?.length!==30)throw Error('catalog');
+ book6=b;statsError=false;
+ b.badges.filter(x=>x.earned).forEach(remember6);b.collection.forEach(remember6)
+ }catch{if(seq!==serial6)return;statsError=true}
+ refresh6()
+}
+function earn6(code){
+ if(!db||!user||!profile||profile.blocked||pending6.has(code)||book6?.badges.some(b=>b.code===code&&b.earned))return;
+ const queue=pending6;queue.add(code);
+ rpc6('web_badge',{badge_code:code}).then(fresh=>{if(queue===pending6&&(fresh||!book6))sync6()}).catch(()=>{if(queue===pending6){statsError=true;refresh6()}}).finally(()=>queue.delete(code))
+}
+function refresh6(){
+ if($('#badges6'))$('#badges6').innerHTML=badgeView();
+ if($('#collection6'))$('#collection6').innerHTML=collection6();
+ if($('#rewardList6'))$('#rewardList6').innerHTML=adminList();
+ if(active==='hunt')hunt();
+}
+function unavailable6(){
+ return statsError?'<p class="status">Не удалось загрузить данные. <button data-six="refresh" class="textlink">Повторить</button></p>':'<p role="status">Загружаем данные…</p>'
+}
+function badgeView(){
+ if(!book6)return unavailable6();
+ const all=book6.badges,unlocked=all.filter(b=>b.earned).length;
+ return `<div class="stack"><div class="row between"><b>Общий прогресс</b><strong class="score">${unlocked} / 30</strong></div>
+ <progress class="bar6" value="${unlocked}" max="30" aria-label="Открытые достижения"></progress>
+ <div class="filters6">${Object.entries(categories).map(([v,n])=>`<button class="choice" data-filter="${v}" aria-pressed="${v===filter6}">${n} · ${v==='all'?30:10}</button>`).join('')}</div>
+ ${statsError?unavailable6():''}
+ <div class="tiles6">${all.filter(b=>filter6==='all'||filter6===b.area).map(b=>{
+ const pct=book6.users>0?100*b.owners/book6.users:null,rare=pct===null?'':pct<5?'gold':pct<15?'purple':pct<=50?'blue':'';
+ const hidden=!b.earned&&['crystals','node'].includes(b.code);
+ const note=pct===null?'Статистика недоступна':`Есть у ${pct>0&&pct<.01?'&lt;0,01':pct.toLocaleString('ru-RU',{maximumFractionDigits:2})}% игроков`;
+ return `<article class="award6 ${rare} ${b.earned?'got':''}"><div class="row between"><span class="medal">${icon(hidden?'lock':b.icon)}</span><small>${categories[b.area]}</small>${icon(b.earned?'check':'lock')}</div>
+ <b>${hidden?'Секретное достижение':e(b.title)}</b><p>${hidden?'Условие откроется после получения.':e(b.hint)}</p>
+ <small>${note}</small>${b.earned?`<small>Открыто ${new Date(b.earned).toLocaleDateString('ru-RU')}</small>`:''}</article>`
+ }).join('')}</div><button data-six="refresh" class="textlink fit">Обновить статистику</button></div>`
+}
+function item6(r){
+ return `<article class="award6 got souvenir"><div class="row"><span class="medal">${icon(r.icon)}</span><small>${e(EVENTS[r.event])} · ${r.edition}</small></div><b>${e(r.title)}</b><p>${e(r.details)}</p><small>${e(method6[r.method])}${r.earned?' · '+new Date(r.earned).toLocaleDateString('ru-RU'):''}</small></article>`
+}
+function collection6(){
+ if(!book6)return unavailable6();
+ const owned=book6.collection,available=book6.items.filter(r=>r.method!=='manual'&&!owned.some(x=>x.id===r.id));
+ return `<div class="stack">${owned.length?`<div class="tiles6">${owned.map(item6).join('')}</div>`:'<p>Здесь появятся твои сезонные награды.</p>'}
+ ${available.length?`<b>Можно получить сейчас</b><div class="tiles6">${available.map(item6).join('')}</div>`:''}
+ <a class="textlink fit" href="#/account/achievements">Мои достижения →</a></div>`
+}
+function adminList(){
+ if(!canPreview())return '';
+ if(!book6)return unavailable6();
+ return book6.items.length?book6.items.map(r=>item6(r)+(r.method==='manual'?`<form class="stack" data-form6="give"><input type="hidden" name="reward_id" value="${e(r.id)}"><label>Ник получателя<input required pattern="[A-Za-z0-9_]{3,16}" name="player_nick" maxlength="16"></label><button class="btn fit">Выдать награду</button>${statusBox}</form>`:'')).join(''):'<p>Для этого праздника наград пока нет.</p>'
+}
+function editor6(){
+ const s=calendar();
+ return `<hr><h3>Лимитные награды</h3><p>${e(EVENTS[s])} · ${edition6()} по Москве. Предпросмотр не меняет сезон выдачи.</p>${s==='stars'?'<p>Создание наград откроется в день следующего события.</p>':`
+ <form class="stack" data-form6="make">
+ <input type="hidden" name="intended_event" value="${s}">
+ <label>Уникальное название<input name="reward_name" required minlength="2" maxlength="64" placeholder="Например, Северное сияние · ${edition6()}"></label>
+ <div class="symbols6">${Object.entries(icons6).map(([k,t],i)=>`<label title="${t}"><input type="radio" name="symbol" value="${k}" aria-label="${t}" ${!i?'checked':''}><span>${icon(k)}</span></label>`).join('')}</div>
+ <label>Описание<textarea name="description_text" minlength="3" maxlength="320" required rows="3"></textarea></label>
+ <label>Как получить<select name="mode_name">${Object.entries(method6).filter(([k])=>k!=='hunt'||s==='hunt').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+ <small>При создании награду также получат участники, уже выполнившие условие в этом сезоне.</small>
+ <button class="btn primary">Создать награду</button>${statusBox}</form>
+ <div class="stack" id="rewardList6">${adminList()}</div>`}`
+}
+
+function help6(){
+ return `<form class="stack" data-form6="help"><p>Укажи версию сборки, что произошло и как повторить ошибку. Не отправляй пароли, ключи или коды входа.</p>
+ <label>Тема<input name="topic" required minlength="3" maxlength="100"></label>
+ <label>Сообщение<textarea rows="5" required name="message_text" minlength="12" maxlength="2500"></textarea></label>
+ <button class="btn primary">${user?'Отправить обращение':'Подготовить письмо'}</button>${statusBox}</form>
+ ${user?`<div class="row between"><b>Мои обращения</b><button class="textlink" data-six="tickets">Обновить</button></div><div class="stack" id="tickets6"></div>`:'<small>Откроется почтовое приложение. Отправь письмо в нём или войди в аккаунт для отслеживания ответа на сайте.</small>'}`
+}
+async function tickets6(){
+ const box=$('#tickets6');if(!box||!user)return;
+ const inbox=section==='inbox'&&canPreview();box.textContent='Загружаем обращения…';
+ try{
+ const list=await rpc6('tickets',{inbox});if(!box.isConnected)return;
+ box.innerHTML=list.map(t=>`<article class="info stack thread6"><small>${e(t.nickname)} · ${e(time(t.created))}</small><b>${e(t.subject)}</b><p>${e(t.body)}</p>${t.answer?`<b>Ответ студии</b><p>${e(t.answer)}</p>`:inbox?`<form class="stack" data-form6="reply"><input type="hidden" name="ticket_id" value="${e(t.id)}"><label>Ответ<textarea name="reply_text" required minlength="2" maxlength="2500"></textarea></label><button class="btn">Ответить</button>${statusBox}</form>`:'<small>Ждёт ответа</small>'}</article>`).join('')||'<p>Обращений пока нет.</p>'
+ }catch{box.textContent='Не удалось загрузить обращения. Свяжись со студией по почте '+STUDIO.email}
+}
+document.addEventListener('submit',async ev=>{
+ const f=ev.target,op=f.dataset.form6;if(!op)return;
+ ev.preventDefault();const node=f.querySelector('.status'),btn=f.querySelector('button'),v=Object.fromEntries(new FormData(f));
+ if(btn.disabled)return;
+ if(op==='help'&&!user){const href=mail(v.topic,v.message_text);node.innerHTML=`<a class="textlink" href="${e(href)}">Написать на ${STUDIO.email}</a>`;location.href=href;return}
+ if(!user||(!canPreview()&&op!=='help'))return;
+ btn.disabled=true;feedback(node,'Отправляем…');
+ try{
+ const out=await rpc6(({give:'present',make:'make_reward',reply:'reply',help:'help'})[op],v);
+ if(!f.isConnected)return;
+ f.reset();const msg=({give:out?'Награда выдана.':'У игрока уже есть эта награда.',make:'Награда создана.',help:'Обращение принято. Ответ появится в кабинете.',reply:out?'Ответ отправлен.':'Ответ уже был отправлен.'})[op];
+ feedback(node,msg);notify(msg);
+ if(op==='make'||op==='give')await sync6();else await tickets6()
+ }catch(err){
+ const msg=String(err.message);
+ feedback(node,/23505/.test(err.code)||/Reserved title/.test(msg)?'Название занято. Выбери другое.':/Unknown player/.test(msg)?'Игрок не найден.':/Ticket limit/.test(msg)?'Лимит обращений исчерпан. Попробуй через час.':/Event unavailable/.test(msg)?'Событие закончилось. Обнови страницу.':op==='help'?'Не удалось отправить. Напиши на '+STUDIO.email+'.':'Действие не выполнено. Проверь данные и подключение.',true)
+ }finally{btn.disabled=false}
+});
+function leave6(){
+ modal('Выйти из аккаунта?',`<div class="exit6">${icon('logout')}</div><p>Сессия на этом устройстве завершится. Достижения и коллекция останутся в профиле.</p><div class="row"><button class="btn" data-six="stay">Остаться</button><button class="btn primary" data-six="leave">Выйти</button></div>${statusBox}`);
+ $('[data-six="stay"]').focus()
+}
+async function logout6(b){
+ b.disabled=true;
+ try{
+ document.body.classList.add('signingOut');
+ if(!reduce.matches)await new Promise(r=>setTimeout(r,270));
+ const {error}=await db.auth.signOut({scope:'local'});if(error)throw error;
+ authMode='login';authNotice='';await sessionChanged(null);location.hash='/account';dialog.close()
+ }catch{feedback($('#inside .status'),'Не удалось выйти. Проверь соединение и повтори попытку.',true);b.disabled=false}
+ finally{document.body.classList.remove('signingOut')}
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button,a');if(!b)return;
+ if(b.dataset.filter&&Object.hasOwn(categories,b.dataset.filter)){filter6=b.dataset.filter;$('#badges6').innerHTML=badgeView();return}
+ switch(b.dataset.six){
+ case 'refresh':sync6();break;
+ case 'tickets':tickets6();break;
+ case 'leave':logout6(b);break;
+ case 'stay':dialog.close();break;
+ case 'bonus':reward();break;
+ case 'transfer':importGuest6(b);break;
+ }
+});
+document.addEventListener('toggle',a=>{if(a.target.matches?.('details[open]')&&route==='faq')earn6('faq')},true);
+function route6(){
+ if(route==='account'&&user&&profile&&!profile.blocked){
+ if(section==='profile')earn6('profile');
+ if(['profile','achievements','events'].includes(section))sync6();
+ if(['inbox','help'].includes(section))tickets6()
+ }
+ if(['team','plans'].includes(route))earn6(route)
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){prices6();sync6()}});
+setInterval(()=>{if(!document.hidden&&user&&route==='account'&&['profile','achievements'].includes(section))sync6()},60000);
 
 
 let lastPath='';
@@ -1415,7 +1863,7 @@ function render(){
  main.innerHTML=({'':home,projects,news,support,plans,team,faq,account})[route]();
  decorate(main);
  if(route==='news'||route==='projects')loadContent();
- if(route==='support')loadGoal();
+ if(route==='support')loadGoal();route6();
 }
 document.addEventListener('click',a=>{
  const t=a.target.closest('button,a');if(!t){if(!a.target.closest('header'))setMenu(false);return}
@@ -1436,7 +1884,7 @@ document.addEventListener('click',a=>{
  case 'more':newsCount+=6;$('#feed').innerHTML=newsCards(displayedNews);decorate($('#feed'));break;
  case 'copyInvite':copyText($('#invite').value,t);break;
  case 'reload':t.disabled=true;loadProfile().finally(()=>t.disabled=false);break;
- case 'logout':t.disabled=true;db.auth.signOut({scope:'local'}).then(({error})=>{if(error)throw error;authMode='login';authNotice='';sessionChanged(null);location.hash='/account'}).catch(()=>notify('Не удалось выйти. Повтори попытку.')).finally(()=>t.disabled=false);break
+ case 'logout':leave6();break
  }
 });
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
