@@ -592,7 +592,18 @@ html #planet{filter:none}
 .roleTag .i{height:17px;width:17px}
 #roster7 .panel{padding:18px 22px;gap:12px;flex-wrap:wrap}
 .tabs .choice{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
-#memberResult .choice{flex:1 1 150px;white-space:normal}
+#memberSearch input{flex:1 1 175px}
+.member10{gap:10px;padding:4px 0 20px;overflow-wrap:anywhere}
+.memberActions,.protected10{gap:8px}
+.memberActions .choice{padding:9px 13px;font-size:.88rem}
+.memberActions .danger10{color:#ffbfd1;border-color:#f47da447}
+.protected10{color:var(--lilac)}
+.protected10 .i{width:16px;height:16px}
+#memberAction select{padding:12px;border-radius:11px;background:#100b20;border:1px solid #af90e74c;width:100%}
+#nicknameForm{gap:12px;padding:6px 0 22px}
+#nicknameForm button:disabled,#memberResult button:disabled{cursor:not-allowed}
+#profileNick{overflow-wrap:anywhere}
+@media(max-width:540px){.memberActions .choice{flex:1 1 110px;padding-inline:8px}#memberSearch button{flex:auto}}
 @media(max-width:700px){.grid.jobs7{grid-template-columns:1fr}}
 </style>
 </head>
@@ -760,7 +771,8 @@ const fallbackNews=[
  {title:'Присоединяйся к Novaria Studio',kind:'announcement',body:'Ищем тестировщиков, модераторов и художников. Если тебе близка идея живого средневекового мира, расскажи о себе и о том, чем хотел бы заняться. На странице команды можно подготовить письмо.',art:2}
 ];
 const kinds={roadmap:'Разработка',announcement:'Объявление',news:'Новости',patch:'Обновление',maintenance:'Технические работы'};
-const roles={player:'Игрок',tester:'Тестер',admin:'Администратор'};
+const roleWeight=Object.freeze({owner:100,admin:80,moderator:50,art:30,media:30,tester:20,player:10});
+const roles={player:'Игрок',tester:'Тестировщик',art:'Контент / 3D и Арт',media:'Медиа-партнёр',moderator:'Модератор',admin:'Администратор',owner:'Создатель'};
 const channels={player:'Релиз',tester:'Тестовая сборка',admin:'Разработка'};
 const flagship=`<article class="panel banner stack">${emblem("crown")}<span class="badge">Minecraft · Сборка</span><h2>Crowns Will Break</h2><p>Средневековый мир, в котором жители сами создают поселения. Наблюдай за ростом городов, знакомься с их обитателями и решай, чью сторону занять.</p><div class="row"><button class="btn primary" data-act="cwb">${icon('castle')}О проекте</button><a class="btn" href="#/news">Новости</a></div></article>`;
 function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Флагманская сборка Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`)}
@@ -807,9 +819,8 @@ const jobs=[
  ['Контент / 3D и Арт','art','Создавай 3D-модели в Blockbench, текстуры, арты или оформляй визуал для вселенных Novaria Studio. Приложи портфолио или примеры работ в стилистике тёмного фэнтези и космоса.'],
  ['Медиа-партнёр / Стример','pad','Снимай ролики или веди стримы по проектам Novaria Studio на YouTube, Twitch или TikTok. Рассматриваем каналы с живой аудиторией и стабильным онлайном (начинающие каналы без аудитории не рассматриваются).']
 ];
-const teamRoles={tester:'Тестировщик',moderator:'Модератор',art:'Контент / 3D и Арт',media:'Медиа-партнёр',admin:'Админ'};
 function roleTag(role){
- return `<span class="badge roleTag">${icon(({admin:'crown',tester:'shield',moderator:'people',media:'pad',art:'art'})[role]||'user')}${e(teamRoles[role]||'Игрок')}</span>`
+ return `<span class="badge roleTag">${icon(({owner:'crown',admin:'crown',tester:'shield',moderator:'people',media:'pad',art:'art'})[role]||'user')}${e(roles[role]||'Игрок')}</span>`
 }
 function team(){
  return page('Команда','Выбери направление и расскажи о своём опыте.',`<div class="grid jobs7">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>
@@ -826,43 +837,122 @@ async function roster7(){
  }catch{el.textContent='Состав временно недоступен.'}
 }
 function teamAdmin(){
- return `<form id="memberSearch" class="stack"><label>Ник или почта игрока<input type="search" name="term" placeholder="Точный ник или email" maxlength="254" required></label><button class="btn primary fit">${icon('people')}Найти игрока</button></form><div id="memberResult" aria-live="polite" class="stack"></div>`
+ return `<form id="memberSearch" class="row"><input type="search" name="term" placeholder="Ник или почта" aria-label="Ник или почта игрока" maxlength="254"><button class="btn primary">Найти</button></form>
+ <div id="memberResult" class="stack" aria-live="polite"></div>`
+}
+function canManage(m){
+ return Boolean(canPreview()&&m?.id&&m.id!==user.id&&m.role!=='owner'&&
+  Object.hasOwn(roleWeight,m.role)&&roleWeight[m.role]<roleWeight[profile.role])
+}
+function assignable(role){
+ return canPreview()&&Object.hasOwn(roleWeight,role)&&roleWeight[role]<roleWeight[profile.role]
+}
+function memberRow(m,i){
+ const status=m.access_until?(Date.parse(m.access_until)>Date.now()?'До ':'Истёк ')+time(m.access_until):'Нет подписки';
+ const controls=canManage(m)?`<div class="row memberActions">
+ <button class="choice" data-op="extend">Продлить</button>
+ <button class="choice danger10" data-op="revoke">Снять доступ</button>
+ <button class="choice" data-op="role">Изменить роль</button>
+ ${m.role!=='player'?'<button class="choice" data-op="remove">Снять роль</button>':''}
+ <button class="choice ${m.blocked?'':'danger10'}" data-op="${m.blocked?'unban':'ban'}">${m.blocked?'Разблокировать':'Заблокировать'}</button>
+ </div>`:`<small class="row protected10">${icon('lock')}Защищено иерархией</small>`;
+ return `<article class="info stack member10" data-row="${i}"><div class="row between"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>
+ <small>Crowns Will Break · ${e(status)}${m.granted?' · Индивидуальный доступ':''}${m.blocked?' · Заблокирован':''}</small>${controls}</article>`
 }
 function bindTeam(){
  const form=$('#memberSearch'),out=$('#memberResult');
  if(!form||!canPreview())return;
- const search=form.elements.term;
- let token=0;
- search.oninput=()=>{token++;out.replaceChildren()};
- form.onsubmit=async ev=>{
- ev.preventDefault();const term=search.value.trim();if(!term)return;
- const seq=++token;out.textContent='Ищем игрока…';
- try{
- const m=await rpc6('find_member',{term});
- if(!out.isConnected||seq!==token||!canPreview())return;
- if(!m){out.textContent='Игрок не найден.';return}
- function display(){
- out.innerHTML=`<div class="row between"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>`;
- if(m.id===user.id){out.append('Свою роль изменить нельзя.');return}
- if(m.blocked)out.append('Аккаунт заблокирован.');
- else out.insertAdjacentHTML('beforeend',`<p class="small">Новая роль заменит текущую. Админ получает полный доступ к управлению студией.</p><div class="choices">${Object.entries(teamRoles).map(([k,v])=>`<button type="button" class="choice" data-grant="${k}" ${m.role===k?'disabled aria-pressed="true"':''}>${v}</button>`).join('')}</div>`);
- if(m.role!=='player')out.insertAdjacentHTML('beforeend','<button class="btn fit" type="button" data-grant="player">Забрать роль</button>');
- out.querySelectorAll('[data-grant]').forEach(btn=>btn.onclick=async()=>{
- if(!canPreview()||seq!==token||search.disabled)return;
- const desired=btn.dataset.grant;
- search.disabled=true;form.querySelector('button').disabled=true;
- out.querySelectorAll('button').forEach(b=>b.disabled=true);
- try{
- const ok=await rpc6('set_member',{target:m.id,expected:m.role,desired});
- if(!ok)throw Error('stale');
- m.role=desired;display();notify('Роль обновлена')
- }catch{out.textContent='Изменение не подтверждено. Повтори поиск и проверь права.'}
- finally{search.disabled=false;form.querySelector('button').disabled=false}
- })
+ const actor=user.id,limit=10;
+ let page=0,seq=0,rows=[],term='';
+ const live=()=>out.isConnected&&canPreview()&&user.id===actor;
+ async function load(){
+  const stamp=++seq;
+  rows=[];out.textContent='Загружаем игроков…';
+  try{
+   let query=db.from('admin_players').select('id,nickname,role,access_until,banned');
+   if(term)query=query.ilike(term.includes('@')?'email':'nickname','%'+term.replace(/[\\%_*]/g,'\\$&')+'%');
+   const data=await request(query.order('created_at',{ascending:false}).order('id').range(page*limit,(page+1)*limit));
+   if(!live()||seq!==stamp)return;
+   if(!data.length&&page){page--;return load()}
+   if(!data.length){out.textContent='Игроки не найдены.';return}
+   const list=data.slice(0,limit),ids=list.map(m=>m.id);
+   const [flags,grants]=await Promise.all([
+    request(db.from('profiles').select('id,blocked').in('id',ids)),
+    db.from('user_builds').select('user_id').eq('slug','crowns-will-break').in('user_id',ids)
+   ]);
+   if(!live()||seq!==stamp)return;
+   rows=list.map(m=>({...m,blocked:Boolean(m.banned||flags.find(f=>f.id===m.id)?.blocked),
+    granted:grants.data?.some(g=>g.user_id===m.id)}));
+   out.innerHTML=(grants.error?'<small>Данные об индивидуальном доступе недоступны.</small>':'')+rows.map(memberRow).join('')+
+    (page||data.length>limit?`<div class="row between"><button class="choice" data-page="-1" ${page?'':'disabled'}>Назад</button><small>Страница ${page+1}</small><button class="choice" data-page="1" ${data.length>limit?'':'disabled'}>Далее</button></div>`:'');
+   findSurfaces()
+  }catch{if(live()&&seq===stamp)out.innerHTML='Не удалось загрузить игроков. <button class="textlink fit" data-page="0">Повторить</button>'}
  }
- display()
- }catch{if(seq===token)out.textContent='Поиск недоступен. Проверь подключение и права администратора.'}
- }
+ form.onsubmit=ev=>{ev.preventDefault();term=form.elements.term.value.trim();page=0;load()};
+ form.elements.term.oninput=()=>{if(term&&!form.elements.term.value){term='';page=0;load()}};
+ out.onclick=ev=>{
+  const btn=ev.target.closest('button');
+  if(!btn||btn.disabled||!live())return;
+  if(btn.dataset.page!==undefined){page+=Number(btn.dataset.page);load();return}
+  const m=rows[btn.closest('[data-row]')?.dataset.row];
+  if(!canManage(m))return;
+  const op=btn.dataset.op,stamp=seq;
+  const title={extend:'Продлить доступ',revoke:'Снять доступ',role:'Изменить роль',remove:'Снять роль',ban:'Заблокировать',unban:'Разблокировать'}[op];
+  if(!title)return;
+  const fields={
+   extend:'<label>Срок продления в днях<input type="number" name="days" value="30" min="1" max="3650" required></label>',
+   revoke:'<p>Срок подписки обнулится, индивидуальный доступ к Crowns Will Break будет удалён. Роль и внешние лицензии сохранятся.</p>'+(m.role==='admin'?'<p>Игрок сохранит доступ по роли администратора.</p>':''),
+   role:`<label>Новая роль<select name="role" required><option value="" selected disabled>Выбери роль</option>${Object.entries(roles).filter(([k])=>k!==m.role&&assignable(k)).map(([k,v])=>`<option value="${k}">${e(v)}</option>`).join('')}</select></label>`,
+   remove:'<p>Игрок получит роль «Игрок» и потеряет права текущей роли.</p>',
+   ban:'<p>Аккаунт и связанное устройство попадут в чёрный список студии.</p><label>Причина блокировки<textarea name="reason" minlength="3" maxlength="300" required></textarea></label>',
+   unban:'<p>Аккаунт будет удалён из чёрного списка студии.</p>'
+  };
+  modal(title,`<form class="stack" id="memberAction"><div class="row"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>
+   ${op==='extend'?'<p>Crowns Will Break</p>':''}${fields[op]}${statusBox}
+   <div class="row"><button type="submit" class="btn primary">${title}</button><button type="button" class="btn" data-six="stay">Отмена</button></div></form>`);
+  const action=$('#memberAction'),submit=action.querySelector('[type=submit]'),msg=action.querySelector('.status');
+  action.onsubmit=async ev=>{
+   ev.preventDefault();
+   if(submit.disabled||!live()||seq!==stamp||!canManage(m))return;
+   const args={p_user:m.id},v=Object.fromEntries(new FormData(action));
+   let fn,done;
+   switch(op){
+    case 'extend':
+     args.p_days=Number(v.days);
+     if(!Number.isInteger(args.p_days)||args.p_days<1||args.p_days>3650)return feedback(msg,'Укажи от 1 до 3650 дней.',true);
+     fn='admin_grant_access';done='Доступ продлён';break;
+    case 'revoke':fn='admin_revoke_access';done='Подписка и индивидуальный доступ сняты';break;
+    case 'remove':case 'role':
+     args.p_role=op==='remove'?'player':v.role;
+     if(!assignable(args.p_role)||args.p_role===m.role)return feedback(msg,'Эта роль недоступна.',true);
+     fn='admin_set_role';done='Роль обновлена';break;
+    case 'ban':
+     args.p_reason=v.reason.trim();
+     if(args.p_reason.length<3||args.p_reason.length>300)return feedback(msg,'Укажи причину от 3 до 300 символов.',true);
+     fn='admin_set_blacklist';done='Игрок заблокирован';break;
+    case 'unban':fn='admin_lift_blacklist';done='Блокировка снята';break;
+    default:return
+   }
+   submit.disabled=true;out.inert=true;
+   try{
+    await request(db.rpc(fn,args));
+    if(!live())return;
+    if(action.isConnected)dialog.close();
+    notify(done);await load()
+   }catch(err){
+    if(!live())return;
+    if(err?.code==='42501'){
+     if(action.isConnected)dialog.close();
+     notify(err.message?.includes('Устройство')?'Устройство связано с защищённым аккаунтом':'Действие запрещено иерархией');
+     await load()
+    }else{
+     const message='Сервер не подтвердил действие. Проверь статус игрока перед повторной попыткой.';
+     if(action.isConnected)feedback(msg,message,true);else notify(message)
+    }
+   }finally{submit.disabled=false;out.inert=false}
+  }
+ };
+ load()
 }
 
 function mail(subject,body){return 'mailto:'+STUDIO.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
@@ -1014,6 +1104,87 @@ function authView(){
  </form>${reg?'':`<button data-mode="${reset?'login':'reset'}" class="textlink">${reset?'Вернуться ко входу':'Забыли пароль?'}</button>`}
  </div></section>`
 }
+const nickInterval=168*60*60*1000;
+let nickTimer,nickSavingFor=null;
+function nicknameForm(){
+ if(!profile||profile.blocked)return '';
+ return `<form id="nicknameForm" class="info stack" novalidate>
+ <h3>Смена никнейма</h3>
+ <label>Новый никнейм<input name="new_nick" autocomplete="nickname" autocapitalize="off" spellcheck="false" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="${e(profile.nickname)}" aria-describedby="nickHelp nickLimit" required>
+ <small id="nickHelp">3–16 символов. Латинские буквы, цифры и знак _.</small></label>
+ <small id="nickLimit"></small>${statusBox}<button class="btn fit">Сменить никнейм</button>
+ </form>`
+}
+function updateNickLimit(){
+ clearTimeout(nickTimer);
+ const form=$('#nicknameForm');if(!form||!profile||!user)return;
+ const left=Date.parse(profile.nickname_changed_at)+nickInterval-Date.now();
+ const wait=!canPreview()&&left>0;
+ $('#nickLimit').textContent=canPreview()?'Для твоей роли нет ограничений по времени.':
+  wait?'Следующая смена доступна '+new Date(Date.parse(profile.nickname_changed_at)+nickInterval).toLocaleString('ru-RU')+' по местному времени.':'Никнейм можно менять раз в 7 дней.';
+ form.querySelector('button').disabled=form.elements.new_nick.disabled=wait||nickSavingFor===user.id;
+ if(wait)nickTimer=setTimeout(updateNickLimit,Math.min(left+50,nickInterval))
+}
+async function saveNickname(form){
+ const input=form.elements.new_nick,node=form.querySelector('.status'),new_nick=input.value;
+ if(!user||!profile||profile.blocked||input.disabled||nickSavingFor===user.id)return;
+ if(!/^[A-Za-z0-9_]{3,16}$/.test(new_nick))return feedback(node,'Введи от 3 до 16 символов. Допустимы латинские буквы, цифры и _.',true);
+ if(new_nick===profile.nickname)return feedback(node,'Это уже твой никнейм.',true);
+ const uid=user.id;
+ nickSavingFor=uid;updateNickLimit();feedback(node,'Сохраняем…');
+ try{
+  const saved=await request(db.rpc('change_nickname',{new_nick}));
+  if(user?.id!==uid||!profile)return;
+  if(typeof saved!=='string'||saved!==new_nick)throw Error('response');
+  profile.nickname=saved;profile.nickname_changed_at=new Date().toISOString();
+  setName();
+  if($('#profileNick'))$('#profileNick').textContent=saved;
+  if($('#profileInitial'))$('#profileInitial').textContent=saved[0].toUpperCase();
+  const current=$('#nicknameForm');
+  if(current){
+   current.reset();current.elements.new_nick.placeholder=saved;
+   feedback(current.querySelector('.status'),'Никнейм изменён на '+saved+'.')
+  }else notify('Никнейм изменён на '+saved);
+  updateNickLimit();
+  await syncNickTime(uid)
+ }catch(err){
+  if(user?.id!==uid)return;
+  const cooldown=err?.message?.includes('раз в 7 дней');
+  const message=err?.code==='23505'?'Этот никнейм уже занят.':cooldown?err.message:
+   err?.code==='42501'?'Смена никнейма недоступна для этого аккаунта.':
+   err?.code==='22023'?'Проверь длину и символы никнейма.':'Не удалось подтвердить смену никнейма. Обнови профиль.';
+  if(form.isConnected)feedback(node,message,true);else notify(message);
+  if(cooldown)await syncNickTime(uid)
+ }finally{
+  if(nickSavingFor===uid)nickSavingFor=null;
+  updateNickLimit()
+ }
+}
+async function syncNickTime(uid){
+ try{
+  const row=await request(db.from('profiles').select('nickname_changed_at').eq('id',uid).maybeSingle());
+  if(user?.id===uid&&profile&&row?.nickname_changed_at)profile.nickname_changed_at=row.nickname_changed_at
+ }catch{} // При сбое чтения оставляем локальную оценку срока. Ограничение проверяет RPC.
+}
+async function readProfile(uid){
+ const fields='nickname,nickname_changed_at,role,blocked,access_until';
+ const query=cols=>db.from('profiles').select(cols).eq('id',uid).maybeSingle();
+ const res=await query(fields+',studio_job');
+ return res.error?.code==='42703'?query(fields):res
+}
+async function readBuilds(uid){
+ const query=cols=>db.from('user_builds').select(cols).eq('user_id',uid);
+ const res=await query('slug,expires_at,granted_at');
+ return res.error?.code==='42703'?query('slug,granted_at'):res
+}
+function profileAccess(builds,until){
+ if(!until)return builds;
+ const item=builds.find(b=>b.slug==='crowns-will-break');
+ if(!item)return [{slug:'crowns-will-break',expires_at:until},...builds];
+ if(item.expires_at&&Date.parse(item.expires_at)<Date.parse(until))item.expires_at=until;
+ return builds
+}
+
 function tabContent(){
  if(section==='staff'&&canPreview())return teamAdmin();
  if(section==="events"&&canPreview())return eventPanel()+editor6();
@@ -1022,8 +1193,9 @@ function tabContent(){
  if(section==='inbox'&&canPreview())return '<button class="textlink fit" data-six="tickets">Обновить</button><div class="stack" id="tickets6"></div>';
  if(section==='profile'){
  const licenses=access.map(v=>`<div class="info"><b>${e(prodTitle(v.slug))}</b><p class="small">${!v.expires_at?'Бессрочный доступ':(Date.parse(v.expires_at)>Date.now()?'Активен до ':'Истёк ')+e(time(v.expires_at))}</p></div>`).join('');
- return `<div class="row"><div class="avatar">${e((profile?.nickname||'?')[0].toUpperCase())}</div><div><h3 class="profileHeading">${e(profile?.nickname||'Профиль не загружен')}${purchaseMark()}</h3>${profile&&!profile.blocked?roleTag(profile.role==='player'?profile.studio_job:profile.role):''}</div></div>
+ return `<div class="row"><div class="avatar" id="profileInitial">${e((profile?.nickname||'?')[0].toUpperCase())}</div><div><h3 class="profileHeading"><span id="profileNick">${e(profile?.nickname||'Профиль не загружен')}</span>${purchaseMark()}</h3>${profile&&!profile.blocked?roleTag(profile.role==='player'?profile.studio_job:profile.role):''}</div></div>
  <div class="info"><small>Электронная почта</small><p>${e(user.email)}</p></div>${profile?.blocked?'<div class="status error">Аккаунт заблокирован. Свяжись со студией.</div>':''}
+ ${nicknameForm()}
  <h3>Эксклюзивная коллекция</h3><div id="collection6">${collection6()}</div><h3>Доступ к сборкам</h3>${licenses||(accountError?'':'<p>Активированных лицензий пока нет.</p>')}
  <div class="row"><a class="btn primary" href="#/account/buy">Выбрать срок</a><a href="#/account/key" class="btn">Ввести ключ</a></div>
  ${orders.length?'<h3>Заказы</h3>'+orders.map(o=>`<div class="info"><b>${duration(o.days)} · ${rub(o.amount)}</b><p class="small">${e(time(o.created_at))} · ${e(({pending:'Ожидает оплаты',paid:'Оплачен',cancelled:'Отменён'})[o.status])}</p>${o.status==='pending'?'<a class="textlink" href="#/account/buy/'+o.days+'">Открыть заказ</a>':''}</div>`).join(''):''}
@@ -1085,7 +1257,9 @@ async function request(fn){
  const {data,error}=await fn;if(error)throw error;return data;
 }
 async function handleSubmit(a){
- const f=a.target;if(!['auth','orderForm','gift','activate','security'].includes(f.id))return;
+ const f=a.target;
+ if(f.id==='nicknameForm'){a.preventDefault();return saveNickname(f)}
+ if(!['auth','orderForm','gift','activate','security'].includes(f.id))return;
  a.preventDefault();
  const node=f.querySelector('.status'),btn=f.querySelector('button'),v=Object.fromEntries(new FormData(f));
  if(btn.disabled)return;if(!db){feedback(node,configError||'Авторизация временно недоступна.',true);return}
@@ -1131,12 +1305,12 @@ async function loadProfile(refresh=true){
  const uid=user.id,seq=++loadId;loading=true;accountError='';
  try{
  const [p,lic,refs,ord]=await Promise.all([
- db.from('profiles').select('nickname,role,blocked,studio_job').eq('id',uid).maybeSingle(),
- db.from('user_builds').select('slug,expires_at,granted_at').eq('user_id',uid),
+ readProfile(uid),
+ readBuilds(uid),
  db.rpc('studio_invitation'),db.from('studio_orders').select('id,days,amount,status,created_at,checkout_url').eq('user_id',uid).order('created_at',{ascending:false}).limit(30)
  ]);
  if(seq!==loadId)return;
- profile=p.data;adminEvents();access=lic.data||[];invite=refs.data;orders=ord.data||[];
+ profile=p.data;adminEvents();access=profileAccess(lic.data||[],profile?.access_until);invite=refs.data;orders=ord.data||[];
  if(p.error||!profile)accountError='Не удалось загрузить профиль.';
  else if(lic.error||ord.error||refs.error)accountError='Часть функций кабинета недоступна. Свяжись со студией, если ошибка повторяется.';
  }catch{if(seq===loadId)accountError='Проблема соединения с сервером.'}
@@ -1304,6 +1478,22 @@ function farField(c,w,h){
  }
  c.restore()
 }
+// Полярное сияние рисуется один раз при сборке кэша планеты.
+function winterAurora(c,x,y,r){
+ c.save();c.translate(x,y);c.rotate(-.18);c.globalCompositeOperation='screen';
+ const step=1/Math.max(1,r);
+ for(let u=-1.85;u<1.85;u+=step){
+  const wave=Math.sin(4*u+variant*.4),fold=Math.sin(9*u+.8*wave);
+  const base=-.68+.12*wave+.038*fold+.16*u*u;
+  const height=.53+.13*fold+.06*Math.sin(37*u);
+  const glow=c.createLinearGradient(0,(base-height)*r,0,(base+.09)*r);
+  glow.addColorStop(0,'#846aff00');glow.addColorStop(.52,'#808aff66');
+  glow.addColorStop(.84,'#53edddbf');glow.addColorStop(1,'#58deed00');
+  c.globalAlpha=(.44+.07*fold+.04*Math.sin(83*u))*Math.cos(u*Math.PI/3.7)**2;
+  c.fillStyle=glow;c.fillRect(u*r,(base-height)*r,1.1,(height+.09)*r)
+ }
+ c.restore()
+}
 function rebuildSky(){
  farField(baseCtx,W,H);planetLayer=$('#planet');if(!planetLayer)return;
  if(!tex.planet)proceduralPlanet=buildPlanetTexture();
@@ -1326,8 +1516,14 @@ function rebuildSky(){
  if(!im)return;
  const size=span*rad;ct.drawImage(im,x-size*.5,y-size*ratio*.5,size,size*ratio)
  };
- if(tex.planet)addOrb(tex.planet,px,py,r,4.4,1360/1920);
+ if(tex.planet){
+  ct.save();
+  if(active==='winter')ct.filter='hue-rotate(-68deg) saturate(.82) brightness(1.09)';
+  addOrb(tex.planet,px,py,r,4.4,1360/1920);
+  ct.restore()
+ }
  else ct.drawImage(proceduralPlanet,px-r,py-r,r*2,r*2);
+ if(active==='winter')winterAurora(ct,px,py,r);
 
  ct.globalCompositeOperation='lighter';
  const lx=px-.55*r,ly=py-.833*r;
@@ -2000,7 +2196,7 @@ function paintSprite(kind,i){
 
 
 let threads=[],rockets=[];
-let snowmanJump=0,witchCycle=0;
+let witchCycle=0;
 function spawnSeason(){
  const size=clamp(W*H/1060000,.5,1.65),compact=W<660;
  const n=({winter:177,lunar:7,birthday:9,summer:84,autumn:62,halloween:7,easter:20})[active]||0;
@@ -2164,59 +2360,6 @@ function sideProp(p,c,t,dt){
  }
  c.restore()
 }
-function drawPine(c,x,y,scale,t,id=0){
- c.save();c.translate(x,y);c.scale(scale,scale);
- c.fillStyle='#4b2b25';c.fillRect(-4,-24,8,25);
- for(let k=0;k<4;k++){
-  const yy=-24-k*18,w=28-k*4.3;
-  const g=c.createLinearGradient(-w,yy-15,w,yy+12);g.addColorStop(0,'#0b382f');g.addColorStop(.52,id%2?'#17634d':'#155b49');g.addColorStop(1,'#092c2b');
-  c.beginPath();c.moveTo(0,yy-22);c.lineTo(w,yy+8);c.lineTo(-w,yy+8);c.closePath();c.fillStyle=g;c.fill();
-  c.strokeStyle='#d9f4ff';c.lineWidth=3.1;c.lineCap='round';c.beginPath();c.moveTo(-w*.72,yy+3);c.quadraticCurveTo(0,yy+10,w*.72,yy+3);c.stroke();
- }
- for(let i=0;i<7;i++){
-  const yy=-12-(i%4)*15,xx=((i*17+id*9)%33)-16;
-  const col=['#f5d987','#a9eaff','#d6b7ff','#e5fbff'][(i+variant)%4];
-  c.shadowBlur=8;c.shadowColor=col;c.fillStyle=col;dot(c,xx,yy,1.8+(i%3)*.25,col);c.shadowBlur=0;
- }
- c.restore()
-}
-function drawSnowman(c,t,dt){
- const mobile=W<620,scale=mobile?.58:.78,x=mobile?W-39:W-79,y=H-(mobile?32:42);
- if(snowmanJump>0){snowmanJump=Math.max(0,snowmanJump-dt*1.75)}
- const lift=snowmanJump>0?Math.sin((1-snowmanJump)*Math.PI*2)*13:0;
- c.save();c.translate(x,y-lift);c.scale(scale,scale);
- // Soft ground shadow and two packed snow spheres.
- c.globalAlpha=.42;cloud(c,0,4,35,'#9cc8f4',.24);c.globalAlpha=1;
- const body=c.createRadialGradient(-9,-16,2,0,-6,26);body.addColorStop(0,'#fff');body.addColorStop(.62,'#d9edff');body.addColorStop(1,'#7197c4');
- c.fillStyle=body;c.beginPath();c.arc(0,-7,22,0,TAU);c.fill();
- const head=c.createRadialGradient(-5,-38,1,0,-35,15);head.addColorStop(0,'#fff');head.addColorStop(.72,'#e8f4ff');head.addColorStop(1,'#8eafd2');
- c.fillStyle=head;c.beginPath();c.arc(0,-37,14,0,TAU);c.fill();
- c.strokeStyle='#70412c';c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(-20,-18);c.lineTo(-31,-28);c.moveTo(20,-18);c.lineTo(30,-29);c.stroke();
- c.fillStyle='#24152a';dot(c,-5,-40,1.55,'#25182b');dot(c,5,-40,1.55,'#25182b');
- c.fillStyle='#f28a36';c.beginPath();c.moveTo(0,-34);c.lineTo(12,-31);c.lineTo(0,-29);c.closePath();c.fill();
- c.strokeStyle='#b44d63';c.lineWidth=5;c.beginPath();c.moveTo(-13,-23);c.quadraticCurveTo(0,-19,14,-24);c.stroke();
- c.fillStyle='#b44d63';c.beginPath();c.moveTo(5,-23);c.lineTo(14,-13);c.lineTo(20,-25);c.closePath();c.fill();
- for(let i=0;i<3;i++)dot(c,0,-13+i*7,1.7,'#40516d');
- c.fillStyle='#30213c';c.beginPath();c.ellipse(0,-51,17,3.4,0,0,TAU);c.fill();c.fillRect(-10,-65,20,14);c.fillStyle='#8c5bd7';c.fillRect(-10,-55,20,3);
- c.restore()
-}
-function drawWinterEnvironment(c,t,dt){
- const small=W<620,base=H-(small?8:10);
- drawPine(c,small?18:39,base,small?.48:.73,t,0);
- drawPine(c,W-(small?12:30),base,small?.38:.58,t,1);
- drawSnowman(c,t,dt);
-}
-function winterDecorClick(x,y){
- const mobile=W<620,scale=mobile?.58:.78,sx=mobile?W-39:W-79,sy=H-(mobile?32:42);
- if(Math.hypot(x-sx,y-(sy-36*scale))>34*scale)return false;
- snowmanJump=1;
- if(!still){
-  for(let i=0;i<13;i++){
-   const a=rnd(0,TAU),v=rnd(35,145);sparks.push({x:sx,y:sy-35*scale,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:1,decay:rnd(.8,1.5),r:rnd(1.4,3.1),col:['#fff','#e8f7ff','#b7d9ff'][i%3],spin:0,confetti:false})
-  }
- }
- sceneDirty=true;return true
-}
 function drawBat(c,x,y,s,phase,t){
  const flap=Math.sin(t*.012+phase)*s*.36;c.save();c.translate(x,y);c.scale(s/18,s/18);
  c.fillStyle='#20162d';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-7,-8,-17,-5);c.lineTo(-13,2);c.lineTo(-17,8);c.quadraticCurveTo(-7,6,-3,3);c.lineTo(0,7);c.lineTo(3,3);c.quadraticCurveTo(7,6,17,8);c.lineTo(13,2);c.lineTo(17,-5);c.quadraticCurveTo(7,-8,0,0);c.closePath();c.fill();
@@ -2264,8 +2407,7 @@ function drawSpringCorners(c,t){
  }
 }
 function drawSeasonEnvironment(c,t,dt){
- if(active==='winter')drawWinterEnvironment(c,t,dt);
- else if(active==='halloween'){drawWitch(c,t);drawGhostLights(c,t)}
+ if(active==='halloween'){drawWitch(c,t);drawGhostLights(c,t)}
  else if(active==='easter')drawSpringCorners(c,t);
  // summer waves and autumn/lunar/birthday ornaments are already layered by sunset(),
  // seasonal ring geometry, ropeFrame() and the dedicated floaters.
@@ -2437,7 +2579,7 @@ function ropeFrame(g,t,dt){
 }
 
 // Проверка прав всегда использует роль из profiles. Локальный просмотр не меняет чужие страницы.
-const canPreview=()=>Boolean(user&&profile?.role==='admin'&&!profile?.blocked);
+const canPreview=()=>Boolean(user&&['owner','admin'].includes(profile?.role)&&!profile.blocked);
 function eventPanel(){
  return `<p>По календарю сейчас — <span id="eventCalendar">${EVENTS[calendar()]}</span>. Предпросмотр действует только в этой вкладке.</p><div class="effectsList">${Object.entries(EVENTS).map(([id,title])=>`<button class="choice" data-event="${id}" aria-pressed="${previewEvent===id}">${title}</button>`).join('')}</div>
  <div id="variations" ${editions[active]?'':'hidden'}>
@@ -2448,7 +2590,7 @@ function eventPanel(){
 }
 function adminEvents(){
  const wanted=canPreview();
- if(wanted){acctTabs.staff=['people','Управление командой и ролями'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков']}else{delete acctTabs.inbox;
+ if(wanted){acctTabs.staff=['people','Игроки и роли'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков']}else{delete acctTabs.inbox;
  delete acctTabs.events;delete acctTabs.staff;
  if(previewEvent!=='auto'||customVariant!==null){previewEvent='auto';customVariant=null;switchSeason(true)}
  if(['events','inbox','staff'].includes(section))section='profile'
@@ -2713,7 +2855,7 @@ function loop(t){
  frameId=requestAnimationFrame(loop);
  if(t-lastT<(still?65:24)&&!sceneDirty)return;
  const dt=clamp((t-lastT)*.001,.001,.05);lastT=t;
- if(still&&!sceneDirty&&!rockets.length&&!sparks.length&&!snowmanJump&&!floaters.some(p=>p.dead||(active==='halloween'&&p.enter<1)))return;
+ if(still&&!sceneDirty&&!rockets.length&&!sparks.length&&!floaters.some(p=>p.dead||(active==='halloween'&&p.enter<1)))return;
  sceneDirty=false;
  pointer.ax+=(pointer.nx-pointer.ax)*dt*3.1;pointer.ay+=(pointer.ny-pointer.ay)*dt*3.1;
  paintOrbit(still?0:t);starField(still?0:t,dt);seasonFrame(front,still?0:t,dt);
@@ -2734,7 +2876,6 @@ function atmosphere(){
  
  document.addEventListener('click',a=>{
   if(a.detail===0||dialog.open)return;
-  if(active==='winter')winterDecorClick(a.clientX,a.clientY);
   impulse(a.clientX,a.clientY);
   if(a.target.closest('button,a,input,select,textarea,summary,label'))return;
   if(active==='halloween'||active==='birthday')for(const p of floaters){
@@ -2956,6 +3097,7 @@ document.addEventListener('click',ev=>{
 function route6(){
  if(route==='account'&&user&&profile&&!profile.blocked){
  if(section==='staff')bindTeam();
+ if(section==='profile')updateNickLimit();
  if(['profile','achievements','events'].includes(section))sync6();
  if(['inbox','help'].includes(section))tickets6()
  }
