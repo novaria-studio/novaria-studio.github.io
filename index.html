@@ -28,15 +28,21 @@ function today6(d=new Date()){
  return new Date(parts[0],parts[1]-1,parts[2],12);
 }
 function edition6(){const d=today6();return d.getFullYear()-(d.getMonth()===0?1:0)}
+// ММДД, ММДД, скидка в процентах. Обе границы включены. См. migration_008_events.sql.
+const eventWindows={
+ winter:[1220, 110, 20],
+ lunar:[201, 214, 10],
+ easter:[410, 424, 10],
+ summer:[625, 709, 10],
+ autumn:[918, 1002, 10],
+ birthday:[1015, 1022, 35],
+ halloween:[1025, 1105, 20]
+};
 function calendar(d=today6()){
- const m=d.getMonth()+1,day=d.getDate();
- if(String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0')===STUDIO_BIRTHDAY)return 'birthday';
- if(m===12||m===1)return 'winter';
- if(m===2)return 'lunar';
- if(m===4)return 'easter';
- if(m>=6&&m<=8)return 'summer';
- if(m===9&&day>=15)return 'autumn';
- if((m===10&&day>=24)||(m===11&&day<=3))return 'halloween';
+ const day=(d.getMonth()+1)*100+d.getDate();
+ for(const [id,[start,end]] of Object.entries(eventWindows)){
+  if(start<=end ? day>=start&&day<=end : day>=start||day<=end)return id;
+ }
  return 'stars';
 }
 let previewEvent="auto";
@@ -1314,6 +1320,21 @@ function drawStarDisc(c,x,y,r,t,mix){
  c.drawImage(solarTexture(),-r,-r,r*2,r*2);
  c.lineWidth=r*.009;c.strokeStyle='#fff7c0';c.beginPath();c.arc(0,0,r*.997,0,TAU);c.stroke();c.restore()
 }
+// Летом освещённая кромка обращена к центру Солнца.
+function transitMoon(c,x,y,r,sx,sy,sunRadius){
+ const d=Math.hypot(sx-x,sy-y),near=Math.min(1,Math.max(0,(sunRadius+r-d)/(2*r)));
+ c.save();c.translate(x,y);c.rotate(Math.atan2(sy-y,sx-x));
+ const halo=c.createRadialGradient(0,0,r*.98,0,0,r*1.32);
+ halo.addColorStop(0,'#ffb43c8a');halo.addColorStop(.28,'#ff851b42');halo.addColorStop(1,'#ff710000');
+ c.fillStyle=halo;c.fillRect(-1.32*r,-1.32*r,2.64*r,2.64*r);
+ const body=c.createRadialGradient(-r*.14,0,0,0,0,r);
+ body.addColorStop(0,'#170b06');body.addColorStop(.8,'#271006');body.addColorStop(.96,'#492009');body.addColorStop(1,'#9b410b');
+ c.beginPath();c.arc(0,0,r,0,TAU);c.fillStyle=body;c.fill();
+ const rim=c.createLinearGradient(-r,0,r,0);
+ rim.addColorStop(0,'rgb(245,'+Math.round(119+36*near)+',24)');rim.addColorStop(.6,'#ffb733');rim.addColorStop(1,'#fff2a1');
+ c.strokeStyle=rim;c.lineWidth=Math.max(.85,r*(.042-.012*near));c.stroke();
+ c.restore()
+}
 function paintOrbit(t){
  if(!planetLayer||!planetCache||scrollY>planetLayer.clientHeight+110)return;
  const c=planetLayer.getContext('2d'),w=planetLayer.clientWidth,h=planetLayer.clientHeight;
@@ -1330,7 +1351,13 @@ function paintOrbit(t){
  function drawMoons(frontSide){
   if(!tex.moon)return;
   for(const {x,y,z,size} of moons)if((z>=0)===frontSide){
-   c.drawImage(tex.moon,x-size/2,y-size/2,size,size)
+   if(mix<1){
+    c.globalAlpha=1-mix;c.drawImage(tex.moon,x-size/2,y-size/2,size,size);
+   }
+   if(mix>0){
+    c.globalAlpha=mix;transitMoon(c,x,y,size/2.7,px+dx,py+dy,r);
+   }
+   c.globalAlpha=1
   }
  }
  drawMoons(false);
@@ -1583,6 +1610,8 @@ function updatePreview(){
  if(!panel)return;
  const desc=editions[active]?.[variant]?.[0];
  panel.textContent=EVENTS[active]+(desc?' · '+desc+' · '+(variant+1)+'/6':'');
+ const pct=eventWindows[active]?.[2]||0;
+ panel.textContent+=pct?' · −'+pct+'% · '+STUDIO.plans.map(p=>rub(Math.round(p.price*(100-pct)/100))).join(' / '):' · Без скидок';
  const controls=$('#variations');if(!controls)return;
  controls.hidden=!desc;
  controls.querySelectorAll('button[data-v]').forEach(b=>{
@@ -2476,12 +2505,25 @@ function atmosphere(){
  addEventListener('scroll',()=>{sceneDirty=true;resetTilt()},{passive:true});
  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frameId);if(!document.hidden){switchSeason();sceneDirty=true;frameId=requestAnimationFrame(loop)}});
  let stamp=calendar()+yearVariant();
- setInterval(()=>{if(stamp===calendar()+yearVariant())return;stamp=calendar()+yearVariant();switchSeason();prices6();sync6();if(route==='plans'||route==='account'&&['buy','events'].includes(section))render()},30000);
+ function checkCalendar(){
+  const next=calendar()+yearVariant();
+  if(stamp===next)return;
+  stamp=next;switchSeason();prices6();sync6();
+  if(route==='plans'||route==='account'&&['buy','events'].includes(section))render()
+ }
+ function midnight(){
+  const now=new Date(),msk=today6(now);
+  const next=Date.UTC(msk.getFullYear(),msk.getMonth(),msk.getDate(),21);
+  setTimeout(()=>{checkCalendar();midnight()},Math.max(100,next-now+40))
+ }
+ midnight();setInterval(checkCalendar,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCalendar()});
+ addEventListener('pageshow',checkCalendar);
  frameId=requestAnimationFrame(loop)
 }
 
 
-const rates={winter:20,lunar:10,birthday:20,easter:10,summer:10,autumn:10,halloween:20};
+const rates=Object.fromEntries(Object.entries(eventWindows).map(([k,v])=>[k,v[2]]));
 let quote=null,quoteRequest=0;
 function offer(p,preview=false){
  const ev=preview?active:calendar(),live=!preview&&quote?.event===dbEvent(ev)&&quote.edition===edition6();
