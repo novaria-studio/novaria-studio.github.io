@@ -578,6 +578,16 @@ html:not([data-season=stars]) .primary{color:white;text-shadow:0 1px 3px #160c2a
 input,textarea,[data-copyable],[data-copyable] *{-webkit-user-select:text;user-select:text}
 #afterSum{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 #afterSum span{color:var(--lilac);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+html #planet{filter:none}
+.grid.jobs7{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jobs7 .cardBody{display:flex;flex-direction:column;flex:1}
+.jobs7 .tail{padding-top:20px}
+.roleTag{gap:7px;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+.roleTag .i{height:17px;width:17px}
+#roster7 .panel{padding:18px 22px;gap:12px;flex-wrap:wrap}
+.tabs .choice{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+#memberResult .choice{flex:1 1 150px;white-space:normal}
+@media(max-width:700px){.grid.jobs7{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -693,7 +703,7 @@ const facts=[
  'В Crowns Will Break мы объединяем авторские моды с работами других разработчиков. Один из наших модов отвечает за самостоятельную жизнь поселений.'
 ];
 let fact=-1;
-function pulse(){earn6('pulse');
+function pulse(){
  const prev=fact; do{fact=Math.floor(Math.random()*facts.length)}while(fact===prev);
  modal('Импульс Ядра',`<div class="secret">${emblem("gem")}</div><p>${facts[fact]}</p><button class="btn primary" data-act="pulse">${icon('pulse')}Ещё один факт</button>`);
  if($('#inside .primary'))$('#inside .primary').focus();
@@ -702,7 +712,7 @@ let logoClicks=[];
 $('#logo').onclick=event=>{
  const t=performance.now();if(t-(logoClicks.at(-1)??0)>600)logoClicks=[];logoClicks.push(t);
  if(logoClicks.length>=5){event.preventDefault();
-  logoClicks=[];earn6('node');modal('Секретный узел',`<div class="secret">${emblem("gem")}</div><h3>Связь с Ядром установлена</h3><p>Ты открыл скрытый узел Novaria. Отправь импульс, чтобы изменить движение звёзд.</p><button data-act="magic" class="btn primary">${icon('gem')}Послать импульс</button>`);
+  logoClicks=[];modal('Секретный узел',`<div class="secret">${emblem("gem")}</div><h3>Связь с Ядром установлена</h3><p>Ты открыл скрытый узел Novaria. Отправь импульс, чтобы изменить движение звёзд.</p><button data-act="magic" class="btn primary">${icon('gem')}Послать импульс</button>`);
  }
 };
 const releaseBase='https://github.com/'+STUDIO.repo+'/releases';
@@ -747,7 +757,7 @@ const kinds={roadmap:'Разработка',announcement:'Объявление',
 const roles={player:'Игрок',tester:'Тестер',admin:'Администратор'};
 const channels={player:'Релиз',tester:'Тестовая сборка',admin:'Разработка'};
 const flagship=`<article class="panel banner stack">${emblem("crown")}<span class="badge">Minecraft · Сборка</span><h2>Crowns Will Break</h2><p>Средневековый мир, в котором жители сами создают поселения. Наблюдай за ростом городов, знакомься с их обитателями и решай, чью сторону занять.</p><div class="row"><button class="btn primary" data-act="cwb">${icon('castle')}О проекте</button><a class="btn" href="#/news">Новости</a></div></article>`;
-function cwb(){earn6('project');modal('Crowns Will Break',`${emblem("crown")}<p>Флагманская сборка Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`)}
+function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Флагманская сборка Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`)}
 let displayedNews=[],newsCount=6;
 function newsCards(list){
  displayedNews=list;
@@ -781,22 +791,79 @@ async function loadContent(){
 function projects(){return page('Проекты','',flagship+'<div class="stack spaced"><h2>Мои сборки</h2><div class="stack" id="feed">Загрузка…</div></div>')}
 function news(){return page('Новости','', '<div id="feed" class="stack">Загрузка…</div>')}
 function article(i){
- const n=displayedNews[i];if(!n)return;earn6('story');
+ const n=displayedNews[i];if(!n)return;
  modal(n.title,`<div class="row"><span class="badge">${e(kinds[n.kind]||'Новости')}</span>${n.stage?'<small>'+e(n.stage)+'</small>':''}</div><p class="newsText">${e(n.body)}</p><a href="#/${n.art===2?'team':'projects'}" class="btn">${n.art===2?'В команду':'К проектам'}</a>`);
 }
 
 const jobs=[
- ['Тестировщик','shield','Проверяй сборки, находи ошибки и помогай команде повторить их. Расскажи, во что играешь и какие моды знаешь.'],
- ['Модератор','people','Помогай новым игрокам, отвечай на вопросы и разбирай спорные ситуации в сообществе.'],
- ['Контент / Арт','art','Рисуй концепты, делай модели или рассказывай о мире Novaria. Приложи ссылку на свои работы.']
+ ['Тестировщик (QA)','shield','Ищи баги, вылеты и конфликты модов на закрытых тестах до релиза. Чётко фиксируй шаги, при которых возникла ошибка, чтобы разработчики могли её устранить. Нужен опыт игры со сложными сборками и умение записывать видео или прикладывать краш-логи.'],
+ ['Модератор сообщества','people','Следи за порядком в Discord-сервере и чатах, помогай новичкам разобраться с запуском лаунчера и решай спорные ситуации. Нужна адекватность, знание правил студии и стабильный онлайн.'],
+ ['Контент / 3D и Арт','art','Создавай 3D-модели в Blockbench, текстуры, арты или оформляй визуал для вселенных Novaria Studio. Приложи портфолио или примеры работ в стилистике тёмного фэнтези и космоса.'],
+ ['Медиа-партнёр / Стример','pad','Снимай ролики или веди стримы по проектам Novaria Studio на YouTube, Twitch или TikTok. Рассматриваем каналы с живой аудиторией и стабильным онлайном (начинающие каналы без аудитории не рассматриваются).']
 ];
-function team(){
- return page('Команда','Novaria Studio ищет специалистов по тестированию, модерации и визуальному оформлению игровых миров.',`<div class="grid">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>`);
+const teamRoles={tester:'Тестировщик',moderator:'Модератор',art:'Контент / 3D и Арт',media:'Медиа-партнёр',admin:'Админ'};
+function roleTag(role){
+ return `<span class="badge roleTag">${icon(({admin:'crown',tester:'shield',moderator:'people',media:'pad',art:'art'})[role]||'user')}${e(teamRoles[role]||'Игрок')}</span>`
 }
+function team(){
+ return page('Команда','Выбери направление и расскажи о своём опыте.',`<div class="grid jobs7">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>
+ <section class="stack spaced"><h2>Действующий состав студии</h2><div id="roster7" class="grid jobs7" aria-live="polite">Загрузка…</div></section>`)
+}
+async function roster7(){
+ const el=$('#roster7');if(!el)return;
+ if(!db){if(authReady)el.textContent='Состав временно недоступен.';return}
+ try{
+ const list=await rpc6('roster');
+ if(!el.isConnected)return;
+ el.innerHTML=list.length?list.map(m=>`<div class="panel row between"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>`).join(''):'Список участников пока пуст.';
+ findSurfaces()
+ }catch{el.textContent='Состав временно недоступен.'}
+}
+function teamAdmin(){
+ return `<form id="memberSearch" class="stack"><label>Ник или почта игрока<input type="search" name="term" placeholder="Точный ник или email" maxlength="254" required></label><button class="btn primary fit">${icon('people')}Найти игрока</button></form><div id="memberResult" aria-live="polite" class="stack"></div>`
+}
+function bindTeam(){
+ const form=$('#memberSearch'),out=$('#memberResult');
+ if(!form||!canPreview())return;
+ const search=form.elements.term;
+ let token=0;
+ search.oninput=()=>{token++;out.replaceChildren()};
+ form.onsubmit=async ev=>{
+ ev.preventDefault();const term=search.value.trim();if(!term)return;
+ const seq=++token;out.textContent='Ищем игрока…';
+ try{
+ const m=await rpc6('find_member',{term});
+ if(!out.isConnected||seq!==token||!canPreview())return;
+ if(!m){out.textContent='Игрок не найден.';return}
+ function display(){
+ out.innerHTML=`<div class="row between"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>`;
+ if(m.id===user.id){out.append('Свою роль изменить нельзя.');return}
+ if(m.blocked)out.append('Аккаунт заблокирован.');
+ else out.insertAdjacentHTML('beforeend',`<p class="small">Новая роль заменит текущую. Админ получает полный доступ к управлению студией.</p><div class="choices">${Object.entries(teamRoles).map(([k,v])=>`<button type="button" class="choice" data-grant="${k}" ${m.role===k?'disabled aria-pressed="true"':''}>${v}</button>`).join('')}</div>`);
+ if(m.role!=='player')out.insertAdjacentHTML('beforeend','<button class="btn fit" type="button" data-grant="player">Забрать роль</button>');
+ out.querySelectorAll('[data-grant]').forEach(btn=>btn.onclick=async()=>{
+ if(!canPreview()||seq!==token||search.disabled)return;
+ const desired=btn.dataset.grant;
+ search.disabled=true;form.querySelector('button').disabled=true;
+ out.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+ const ok=await rpc6('set_member',{target:m.id,expected:m.role,desired});
+ if(!ok)throw Error('stale');
+ m.role=desired;display();notify('Роль обновлена')
+ }catch{out.textContent='Изменение не подтверждено. Повтори поиск и проверь права.'}
+ finally{search.disabled=false;form.querySelector('button').disabled=false}
+ })
+ }
+ display()
+ }catch{if(seq===token)out.textContent='Поиск недоступен. Проверь подключение и права администратора.'}
+ }
+}
+
 function mail(subject,body){return 'mailto:'+STUDIO.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
 function apply(i){
  const role=jobs[i][0];
  modal(role,`<form id="apply" class="stack"><label>Имя или ник<input required name="nick" maxlength="60" autocomplete="nickname" value="${e(profile?.nickname)}"></label><label>О себе и своём опыте<textarea name="story" required maxlength="650" placeholder="Чем хочешь заниматься в команде?"></textarea></label><label>Портфолио или примеры работ<input name="link" type="url" placeholder="https://…" maxlength="300"></label><button class="btn primary">${icon('mail')}Открыть письмо</button><small>Письмо откроется в почтовой программе. Отправь его на ${STUDIO.email}.</small>${statusBox}</form>`);
+ if(i===3)$('#apply [name="story"]').value='Ссылка на канал: ... | Подписчиков: ... | Средний онлайн / просмотры: ... | Формат контента: ...';
  $('#apply').onsubmit=a=>{
  a.preventDefault();const f=new FormData(a.target),body='Имя: '+f.get('nick').trim()+'\nНаправление: '+role+'\n\n'+f.get('story').trim()+'\n'+f.get('link');
  a.target.querySelector('.status').innerHTML='Если почта не открылась, <button type="button" class="textlink" id="copyLetter">скопируй текст</button> и отправь вручную.';
@@ -897,7 +964,7 @@ function checkout(a){
  $('#copyMemo').onclick=()=>copyText(memo,$('#copyMemo'));
 }
 async function copyText(value,target){
- try{await navigator.clipboard.writeText(value);target.textContent='Скопировано';if(target.dataset.act==='copyInvite')earn6('invite')}catch{
+ try{await navigator.clipboard.writeText(value);target.textContent='Скопировано';}catch{
  const field=document.createElement('textarea');field.readOnly=true;field.value=value;field.setAttribute('aria-label','Скопируй выделенный текст');target.after(field);field.select();target.textContent='Скопируй выделенный текст';
  }
 }
@@ -942,13 +1009,14 @@ function authView(){
  </div></section>`
 }
 function tabContent(){
+ if(section==='staff'&&canPreview())return teamAdmin();
  if(section==="events"&&canPreview())return eventPanel()+editor6();
  if(section==='achievements')return '<div id="badges6">'+badgeView()+'</div>';
  if(section==='help')return help6();
  if(section==='inbox'&&canPreview())return '<button class="textlink fit" data-six="tickets">Обновить</button><div class="stack" id="tickets6"></div>';
  if(section==='profile'){
  const licenses=access.map(v=>`<div class="info"><b>${e(prodTitle(v.slug))}</b><p class="small">${!v.expires_at?'Бессрочный доступ':(Date.parse(v.expires_at)>Date.now()?'Активен до ':'Истёк ')+e(time(v.expires_at))}</p></div>`).join('');
- return `<div class="row"><div class="avatar">${e((profile?.nickname||'?')[0].toUpperCase())}</div><div><h3 class="profileHeading">${e(profile?.nickname||'Профиль не загружен')}${purchaseMark()}</h3><span class="accent">${e(roles[profile?.role]||'—')}</span></div></div>
+ return `<div class="row"><div class="avatar">${e((profile?.nickname||'?')[0].toUpperCase())}</div><div><h3 class="profileHeading">${e(profile?.nickname||'Профиль не загружен')}${purchaseMark()}</h3>${profile&&!profile.blocked?roleTag(profile.role==='player'?profile.studio_job:profile.role):''}</div></div>
  <div class="info"><small>Электронная почта</small><p>${e(user.email)}</p></div>${profile?.blocked?'<div class="status error">Аккаунт заблокирован. Свяжись со студией.</div>':''}
  <h3>Эксклюзивная коллекция</h3><div id="collection6">${collection6()}</div><h3>Доступ к сборкам</h3>${licenses||(accountError?'':'<p>Активированных лицензий пока нет.</p>')}
  <div class="row"><a class="btn primary" href="#/account/buy">Выбрать срок</a><a href="#/account/key" class="btn">Ввести ключ</a></div>
@@ -1057,7 +1125,7 @@ async function loadProfile(refresh=true){
  const uid=user.id,seq=++loadId;loading=true;accountError='';
  try{
  const [p,lic,refs,ord]=await Promise.all([
- db.from('profiles').select('nickname,role,blocked').eq('id',uid).maybeSingle(),
+ db.from('profiles').select('nickname,role,blocked,studio_job').eq('id',uid).maybeSingle(),
  db.from('user_builds').select('slug,expires_at,granted_at').eq('user_id',uid),
  db.rpc('studio_invitation'),db.from('studio_orders').select('id,days,amount,status,created_at,checkout_url').eq('user_id',uid).order('created_at',{ascending:false}).limit(30)
  ]);
@@ -1101,8 +1169,8 @@ async function connect(){
  cleanAuthURL(recovering?'#/account/security':'#/account/profile');route='account'
  }
  prices6();await sessionChanged(data.session,true);
- if(route==='support')loadGoal();
- }catch{db=null;authReady=true;configError='Не удалось подключиться к сервису аккаунтов. Проверь настройки Supabase и подключение к сети.';if(returned){cleanAuthURL('#/account');route='account'}if(route==='account')render()}
+ if(route==='support')loadGoal();if(route==='team')roster7();
+ }catch{db=null;authReady=true;if(route==='team')roster7();configError='Не удалось подключиться к сервису аккаунтов. Проверь настройки Supabase и подключение к сети.';if(returned){cleanAuthURL('#/account');route='account'}if(route==='account')render()}
 }
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1171,8 +1239,7 @@ function rebuildSky(){
  const size=span*rad;ct.drawImage(im,x-size*.5,y-size*ratio*.5,size,size*ratio)
  };
  addOrb(tex.planet,px,py,r,4.4,1360/1920);
- addOrb(tex.moon,px-r*1.26,py-r*.71,r*.126,2.7,1);
- addOrb(tex.moon,px+r*1.21,py+r*.465,r*.205,2.7,1);
+
  ct.globalCompositeOperation='lighter';
  const lx=px-.55*r,ly=py-.833*r;
  cloud(ct,lx,ly,r*.82,'#a344ff29');cloud(ct,lx,ly,r*.59,'#fac7ff74',.009);
@@ -1190,24 +1257,99 @@ function rebuildSky(){
  star(ct,px+a*r,py+b*r,size*(mobile?.68:1),'#f1daff')
  }
  }
- paintOrbit(0)
+ paintOrbit(still?0:performance.now())
+}
+// Геометрия эллипсов в радиусах планеты. Знак глубины задаёт порядок отрисовки.
+const satellites=[
+ {a:1.76,b:.61,tilt:.29,phase:3.47,period:174000,r:.127},
+ {a:1.46,b:.52,tilt:-.43,phase:.48,period:116000,r:.193}
+];
+let solarSheet,solarStart=0,solarFrom=active==='summer'?1:0,solarTo=solarFrom;
+function lightMix(now){
+ const u=still?1:clamp((now-solarStart)/1200,0,1);
+ return solarFrom+(solarTo-solarFrom)*u*u*(3-2*u)
+}
+function changeStar(next){
+ const now=performance.now();solarFrom=lightMix(now);solarStart=now;solarTo=next==='summer'?1:0
+}
+function solarTexture(){
+ if(solarSheet)return solarSheet;
+ const s=solarSheet=document.createElement('canvas'),N=640,R=N/2;
+ s.width=s.height=N;const c=s.getContext('2d'),im=c.createImageData(N,N),rand=rng(7742);
+ const table=Float32Array.from({length:65536},()=>rand()-.5);
+ function noise(x,y){
+  const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v),k=i+256*j;
+  return (table[k&65535]*(1-a)+table[(k+1)&65535]*a)*(1-b)+(table[(k+256)&65535]*(1-a)+table[(k+257)&65535]*a)*b
+ }
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const u=(x+.5)/R-1,v=(y+.5)/R-1,d=u*u+v*v;if(d>1)continue;
+  const z=Math.sqrt(1-d),a=u*18+z*4,b=v*18+z*2;
+  const p=a+noise(a*.38,b*.38)*3,q=b+noise(b*.5,a*.5)*2;
+  const f=noise(p,q)*.43+noise(p*3,q*3)*.33+noise(p*7,q*7)*.28+noise(p*13,q*13)*.24+noise(p*21,q*21)*.21;
+  const k=(y*N+x)*4,t=.3+.44*z-.15*(u+v)+f,edge=Math.exp(-z*14);
+  im.data[k]=251+15*t;im.data[k+1]=64+190*t+170*edge;im.data[k+2]=4+125*t*t*t+150*edge;im.data[k+3]=255
+ }
+ c.putImageData(im,0,0);return s
+}
+function drawStarDisc(c,x,y,r,t,mix){
+ c.save();c.translate(x,y);c.globalAlpha=mix;
+ const glow=c.createRadialGradient(0,0,.96*r,0,0,r*2.08);
+ for(const [p,col] of [[0,'#fff6b8'],[.05,'#ffb229ce'],[.18,'#ff811c60'],[.45,'#ff711322'],[1,'#ff660000']])glow.addColorStop(p,col);
+ dot(c,0,0,r*2.08,glow);
+ c.globalCompositeOperation='lighter';
+ for(let i=0;i<120;i++){
+  const a=i*2.39996+.000019*t,l=r*(.055+.16*(.5+.5*Math.sin(i*37+.0007*t))**4);
+  c.save();c.rotate(a);cloud(c,r,0,l,'#ff971446',.26);c.restore()
+ }
+ for(let i=0;i<9;i++){
+  c.save();c.rotate(i*2.4+t*.000036);
+  const h=r*(.036+.113*(.5+.5*Math.sin(t*.001+i*17))**2);
+  for(let j=0;j<5;j++){
+   c.strokeStyle=j?'#ffa72b52':'#ffc24b2c';c.lineWidth=j?1.1:5;c.beginPath();c.moveTo(.98*r,-.077*r);
+   c.bezierCurveTo(r+h*1.65,-r*.15,r+h*(1.3-j*.17),r*.13,.986*r,r*.06);c.stroke()
+  }
+  c.restore()
+ }
+ c.globalCompositeOperation='source-over';c.rotate(.000018*t);
+ c.drawImage(solarTexture(),-r,-r,r*2,r*2);
+ c.lineWidth=r*.009;c.strokeStyle='#fff7c0';c.beginPath();c.arc(0,0,r*.997,0,TAU);c.stroke();c.restore()
 }
 function paintOrbit(t){
  if(!planetLayer||!planetCache||scrollY>planetLayer.clientHeight+110)return;
  const c=planetLayer.getContext('2d'),w=planetLayer.clientWidth,h=planetLayer.clientHeight;
  const dx=still?0:pointer.ax*8,dy=still?0:pointer.ay*6;
- c.clearRect(0,0,w,h);c.drawImage(planetCache,-16+dx,-16+dy,w+32,h+32);
- if(tex.shot)return;
- c.save();c.globalCompositeOperation='lighter';
+ const mix=lightMix(performance.now()),r=orbRadius;
+ c.clearRect(0,0,w,h);
+ if(tex.shot){c.drawImage(planetCache,-16+dx,-16+dy,w+32,h+32);return}
+ const moons=satellites.map(m=>{
+  const a=m.phase+t*TAU/m.period,z=Math.sin(a),u=m.a*Math.cos(a),v=m.b*z;
+  const x=px+dx*(1+.46*z)+r*(u*Math.cos(m.tilt)-v*Math.sin(m.tilt));
+  const y=py+dy*(1+.46*z)+r*(v*Math.cos(m.tilt)+u*Math.sin(m.tilt));
+  return {x,y,z,size:m.r*r*2.7*(1+.12*z)}
+ }).sort((a,b)=>a.z-b.z);
+ function drawMoons(frontSide){
+  if(!tex.moon)return;
+  for(const {x,y,z,size} of moons)if((z>=0)===frontSide){
+   c.drawImage(tex.moon,x-size/2,y-size/2,size,size)
+  }
+ }
+ drawMoons(false);
+ if(mix<1){
+ c.save();c.globalAlpha=1-mix;c.drawImage(planetCache,-16+dx,-16+dy,w+32,h+32);
+ c.globalCompositeOperation='lighter';
  for(const p of orbit){
  const a=p.a+t*(.00004+p.s*.00002),u=p.d*Math.cos(a),v=p.d*Math.sin(a)*.262;
  if(u*u+v*v<1.01&&v<0)continue;
- const x=px+dx+orbRadius*(u*.921+v*.39),y=py+dy+orbRadius*(-u*.39+v*.921);
- c.globalAlpha=.54+.42*Math.sin(t*.002+p.phase);
+ const x=px+dx+r*(u*.921+v*.39),y=py+dy+r*(-u*.39+v*.921);
+ c.globalAlpha=(1-mix)*(.54+.42*Math.sin(t*.002+p.phase));
  if(p.s>.92)star(c,x,y,2.4,'#ffe9ff');else dot(c,x,y,.55+p.s*.8,'#faf4ff')
  }
  c.restore()
+ }
+ if(mix>0)drawStarDisc(c,px+dx,py+dy,r,t,mix);
+ drawMoons(true)
 }
+
 function resizeSky(){
  W=document.documentElement.clientWidth;H=innerHeight;
  ctxSize(space,W,H);ctxSize(sky,W,H,Math.min(1.35,devicePixelRatio));ctxSize(fx,W,H,Math.min(1.45,devicePixelRatio));
@@ -2035,10 +2177,10 @@ function eventPanel(){
 }
 function adminEvents(){
  const wanted=canPreview();
- if(wanted){acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков']}else{delete acctTabs.inbox;
- delete acctTabs.events;
+ if(wanted){acctTabs.staff=['people','Управление командой и ролями'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков']}else{delete acctTabs.inbox;
+ delete acctTabs.events;delete acctTabs.staff;
  if(previewEvent!=='auto'||customVariant!==null){previewEvent='auto';customVariant=null;switchSeason(true)}
- if(['events','inbox'].includes(section))section='profile'
+ if(['events','inbox','staff'].includes(section))section='profile'
  }
 }
 function selectEvent(id){
@@ -2290,7 +2432,7 @@ function switchSeason(force=false){
  const next=season();
  if($('#eventCalendar'))$('#eventCalendar').textContent=EVENTS[calendar()];
  if(!force&&active===next&&variant===(customVariant??yearVariant()))return;
- fadeScene();active=next;applyTheme();silkScroll();
+ fadeScene();changeStar(next);active=next;applyTheme();silkScroll();
  $$('.rope,.snow,.easterEgg,#huntCount').forEach(el=>el.remove());
  clearNests();
  eggSlots=[];garlands=[];sparks=[];waves=[];dust=[];fallouts=[];rockets=[];banks=new WeakMap();spawnSeason();decorate(document)
@@ -2411,11 +2553,7 @@ async function sync6(){
  }catch{if(seq!==serial6)return;statsError=true}
  refresh6()
 }
-function earn6(code){
- if(!db||!user||!profile||profile.blocked||pending6.has(code)||book6?.badges.some(b=>b.code===code&&b.earned))return;
- const queue=pending6;queue.add(code);
- rpc6('web_badge',{badge_code:code}).then(fresh=>{if(queue===pending6&&(fresh||!book6))sync6()}).catch(()=>{if(queue===pending6){statsError=true;refresh6()}}).finally(()=>queue.delete(code))
-}
+
 function refresh6(){
  if($('#badges6'))$('#badges6').innerHTML=badgeView();
  if($('#collection6'))$('#collection6').innerHTML=collection6();
@@ -2430,11 +2568,11 @@ function badgeView(){
  const all=book6.badges,unlocked=all.filter(b=>b.earned).length;
  return `<div class="stack"><div class="row between"><b>Общий прогресс</b><strong class="score">${unlocked} / 30</strong></div>
  <progress class="bar6" value="${unlocked}" max="30" aria-label="Открытые достижения"></progress>
- <div class="filters6">${Object.entries(categories).map(([v,n])=>`<button class="choice" data-filter="${v}" aria-pressed="${v===filter6}">${n} · ${v==='all'?30:10}</button>`).join('')}</div>
+ <div class="filters6">${Object.entries(categories).map(([v,n])=>`<button class="choice" data-filter="${v}" aria-pressed="${v===filter6}">${n} · ${v==='all'?all.length:all.filter(item=>item.area===v).length}</button>`).join('')}</div>
  ${statsError?unavailable6():''}
  <div class="tiles6">${all.filter(b=>filter6==='all'||filter6===b.area).map(b=>{
  const pct=book6.users>0?100*b.owners/book6.users:null,rare=pct===null?'':pct<5?'gold':pct<15?'purple':pct<=50?'blue':'';
- const hidden=!b.earned&&['crystals','node'].includes(b.code);
+ const hidden=!b.earned&&['crystals','l_secret'].includes(b.code);
  const note=pct===null?'Статистика недоступна':`Есть у ${pct>0&&pct<.01?'&lt;0,01':pct.toLocaleString('ru-RU',{maximumFractionDigits:2})}% игроков`;
  return `<article class="award6 ${rare} ${b.earned?'got':''}"><div class="row between"><span class="medal">${icon(hidden?'lock':b.icon)}</span><small>${categories[b.area]}</small>${icon(b.earned?'check':'lock')}</div>
  <b>${hidden?'Секретное достижение':e(b.title)}</b><p>${hidden?'Условие откроется после получения.':e(b.hint)}</p>
@@ -2529,14 +2667,14 @@ document.addEventListener('click',ev=>{
  case 'transfer':importGuest6(b);break;
  }
 });
-document.addEventListener('toggle',a=>{if(a.target.matches?.('details[open]')&&route==='faq')earn6('faq')},true);
+
 function route6(){
  if(route==='account'&&user&&profile&&!profile.blocked){
- if(section==='profile')earn6('profile');
+ if(section==='staff')bindTeam();
  if(['profile','achievements','events'].includes(section))sync6();
  if(['inbox','help'].includes(section))tickets6()
  }
- if(['team','plans'].includes(route))earn6(route)
+ if(route==='team')roster7()
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){prices6();sync6()}});
 setInterval(()=>{if(!document.hidden&&user&&route==='account'&&['profile','achievements'].includes(section))sync6()},60000);
