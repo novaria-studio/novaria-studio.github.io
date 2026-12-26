@@ -53,7 +53,7 @@ document.documentElement.dataset.season=season();
 const STUDIO = {
   repo:"novaria-studio/novaria-studio.github.io",
   installer:"Novaria.Launcher.Setup.exe",
-  cloudtips:"https://pay.cloudtips.ru/p/4e5bcc26
+  cloudtips: "https://cloudtips.ru",
   email:"novaria.dev.studio@gmail.com",
   goal:50000, goalTitle:"На развитие Novaria Studio",
   plans:[
@@ -1372,9 +1372,9 @@ async function loadGoal(){
 }
 function checkout(a){
  a.preventDefault();recalc();if(!amount)return;
- const nick=$('#donor').value.trim(),general=new URL(STUDIO.cloudtips).pathname==='/';
+ const nick=$('#donor').value.trim();
  const memo='Novaria Studio · '+rub(amount)+(nick?' · Ник для стены: '+nick:' · Анонимно');
- modal('Поддержка через CloudTips',`<div class="money">${rub(amount)}</div><p>${e(nick?'Ник для стены — '+nick:'Анонимный взнос')}</p><p>${general?'Персональная касса студии пока не подключена. Ссылка ведёт на главную CloudTips. Дождись ссылки студии перед переводом.':'Укажи сумму и вставь комментарий на странице CloudTips. После подтверждения перевода обновится стена благодарностей.'}</p><button id="copyMemo" class="btn">${icon('copy')}Скопировать данные</button><a class="btn primary" href="${e(STUDIO.cloudtips)}" target="_blank" rel="noopener">Открыть CloudTips</a>`);
+ modal('Поддержка через CloudTips',`<div class="money">${rub(amount)}</div><p>${e(nick?'Ник для стены — '+nick:'Анонимный взнос')}</p><p>Оплата откроется на официальной странице CloudTips (Т-Банк). После перевода ваш ник появится на стене поддержки.</p><button id="copyMemo" class="btn">${icon('copy')}Скопировать данные</button><a class="btn primary" href="${e(STUDIO.cloudtips)}" target="_blank" rel="noopener">Открыть CloudTips</a>`);
  $('#copyMemo').onclick=()=>copyText(memo,$('#copyMemo'));
 }
 async function copyText(value,target){
