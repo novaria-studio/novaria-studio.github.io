@@ -644,7 +644,7 @@ html #planet{filter:none}
 .roleTag .i{height:17px;width:17px}
 
 .tabs .choice{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
-#memberSearch input{flex:1 1 175px}
+#memberSearch input{flex:1 1 235px;min-width:0}.former13{font-weight:400;color:var(--muted)}
 .member10{gap:10px;padding:4px 0 20px;overflow-wrap:anywhere}
 .memberActions,.protected10{gap:8px}
 .memberActions .choice{padding:9px 13px;font-size:.88rem}
@@ -944,7 +944,8 @@ function bindReleases(){
   publishing11=true;for(const el of f.elements)el.disabled=true;
   try{
    await verifyInstaller(file);
-   if(!upload){
+   if(!await hasRpc13('studio_publish_launcher'))throw Error('contract');
+  if(!upload){
     const id=crypto.randomUUID();bar.hidden=false;bar.value=0;feedback(msg,'Загружаем установщик…');
     await upload11(file,uid,id,pct=>{bar.value=pct;feedback(msg,'Загружено '+pct+'%')});upload=id
    }
@@ -956,7 +957,7 @@ function bindReleases(){
    feedback(msg,'Опубликована версия '+version);notify('Лаунчер '+version+' опубликован');priceChannel?.postMessage('releases')
   }catch(err){
    const reason=err.code==='23505'?'Эта версия уже опубликована.':err.code==='42501'||['403','access','401'].includes(err.message)?'Проверь права администратора и авторизацию.':
-    err.message==='file'?'Выбери установщик Windows в формате .exe.':err.message==='413'?'Установщик превышает лимит файла Supabase Storage.':'Публикация не подтверждена. Проверь сеть, лимит Storage и миграцию 011.';
+    err.message==='contract'?'Публикация недоступна. Проверьте отчёт миграции 013.':err.message==='file'?'Выбери установщик Windows в формате .exe.':err.message==='413'?'Установщик превышает лимит файла Supabase Storage.':'Публикация не подтверждена. Проверь сеть, лимит Storage и миграцию 011.';
    feedback(msg,reason,true);if(!f.isConnected)notify(reason);refreshHistory()
   }finally{publishing11=false;for(const el of f.elements)el.disabled=false;const b=$('#publish11 button');if(b)b.disabled=false}
  };
@@ -1041,7 +1042,7 @@ function bindAudit11(orders){
   const seq=++stamp;more.hidden=true;
   if(reset){before=null;page=0;box.textContent='Загрузка…'}
   try{
-   const data=await (orders?rpc6('purchases',{p_status:kind||null,p_page:page}):rpc6('audit',{p_before:before,p_source:kind||null}));
+   const data=await (orders?rpc6('purchases',{p_status:kind||null,p_page:page}):rpc6('audit',{p_user:null,p_before:before,p_source:kind||null}));
    if(seq!==stamp||!box.isConnected||!canPreview())return;
    if(reset)box.replaceChildren();
    if(!data.length){if(reset)box.textContent='Здесь пока нет записей.';return}
@@ -1113,12 +1114,11 @@ async function loadContent(){
  if(!isNews&&!user){html='<p>Войди с аккаунтом лаунчера, чтобы увидеть свои сборки.</p><a class="btn fit" href="#/account">Войти в кабинет</a>'}
  else if(!db){html=isNews?newsCards(fallbackNews):''}
  else if(isNews){
- let r=await db.from('news').select('id,title,body,created_at,kind,stage,project_slug').order('created_at',{ascending:false}).limit(100);
- if(r.error)r=await db.from('news').select('id,title,body,created_at').order('created_at',{ascending:false}).limit(100);
+ const r=await siteRpc13('studio_web_news');
  if(!node.isConnected)return;if(r.error)throw r.error;
  html=newsCards(r.data.length?r.data:fallbackNews);
  }else{
- const {data,error}=await db.rpc('licensed_builds').select('title,description,slug,channel,size_mb,version,mc_version,loader,published_at').order('published_at',{ascending:false});
+ const {data,error}=await siteRpc13('licensed_builds');
  if(error)throw error;
  html=projectCards(data||[]);
  }
@@ -1147,7 +1147,8 @@ function team(){
 }
 
 function teamAdmin(){
- return `<form id="memberSearch" class="row"><input type="search" name="term" placeholder="Ник или почта" aria-label="Ник или почта игрока" maxlength="254"><button class="btn primary">Найти</button></form>
+ const hint='Ник, прежний ник или почта';
+ return `<form id="memberSearch" class="row"><input type="search" name="term" autocomplete="off" spellcheck="false" placeholder="${hint}" aria-label="${hint}" maxlength="254"><button class="btn primary">Найти</button></form>
  <div id="memberResult" class="stack" aria-live="polite"></div>`
 }
 function canManage(m){
@@ -1166,43 +1167,50 @@ function memberRow(m,i){
  ${m.role!=='player'?'<button class="choice" data-op="remove">Снять роль</button>':''}
  <button class="choice ${m.blocked?'':'danger10'}" data-op="${m.blocked?'unban':'ban'}">${m.blocked?'Разблокировать':'Заблокировать'}</button>
  </div>`:`<small class="row protected10">${icon('lock')}Защищено иерархией</small>`;
- return `<article class="info stack member10" data-row="${i}"><div class="row between"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>
- <small>Crowns Will Break · ${e(status)}${m.granted?' · Индивидуальный доступ':''}${m.blocked?' · Заблокирован':''}</small>${controls}<button type="button" class="textlink fit" data-dossier="${e(m.id)}">Досье / Активность</button></article>`
+ return `<article class="info stack member10" data-row="${i}"><div class="row between"><b>${e(m.nickname)}${m.previous_nickname?` <small class="former13">(ранее: ${e(m.previous_nickname)})</small>`: ''}</b>${roleTag(m.role)}</div>
+ <small>Crowns Will Break · ${e(status)}${m.granted?' · Индивидуальный доступ':''}${m.blocked?' · Заблокирован':''}</small>${controls}${canPreview()?`<button type="button" class="textlink fit" data-dossier="${e(m.id)}">Досье / Активность</button>` : ''}</article>`
 }
 function bindTeam(){
  const form=$('#memberSearch'),out=$('#memberResult');
- if(!form||!canPreview())return;
+ if(!form||!canList13())return;
  const actor=user.id,limit=10;
- let page=0,seq=0,rows=[],term='';
- const live=()=>out.isConnected&&canPreview()&&user.id===actor;
+ let page=0,seq=0,rows=[],term='',timer;
+ const live=()=>out.isConnected&&canList13()&&user.id===actor;
  async function load(){
   const stamp=++seq;
   rows=[];out.textContent='Загружаем игроков…';
   try{
-   const data=await request(db.rpc('list_admin_players',{p_term:term,p_offset:page*limit,p_limit:limit+1}));
+   const data=await request(siteRpc13('list_admin_players',{p_term:term,p_offset:page*limit,p_limit:limit+1}));
    if(!live()||seq!==stamp)return;
+   if(!Array.isArray(data))throw {code:'BAD_LIST'};
    if(!data.length&&page){page--;return load()}
    if(!data.length){out.textContent='Игроки не найдены.';return}
-   const list=data.slice(0,limit),ids=list.map(m=>m.id);
-   const [flags,grants]=await Promise.all([
-    request(db.from('profiles').select('id,blocked').in('id',ids)),
-    db.from('user_builds').select('user_id').eq('slug','crowns-will-break').in('user_id',ids)
-   ]);
-   if(!live()||seq!==stamp)return;
-   rows=list.map(m=>({...m,blocked:Boolean(m.banned||flags.find(f=>f.id===m.id)?.blocked),
-    granted:grants.data?.some(g=>g.user_id===m.id)}));
-   out.innerHTML=(grants.error?'<small>Данные об индивидуальном доступе недоступны.</small>':'')+rows.map(memberRow).join('')+
+   rows=data.slice(0,limit);
+   out.innerHTML=rows.map(memberRow).join('')+
     (page||data.length>limit?`<div class="row between"><button class="choice" data-page="-1"
  ${page?'':'disabled'}>Назад</button><small>Страница ${page+1}</small><button class="choice" data-page="1" ${data.length>limit?'':'disabled'}>Далее</button></div>`:'');
    findSurfaces()
-  }catch{if(live()&&seq===stamp)out.innerHTML='Не удалось загрузить игроков. <button class="textlink fit" data-page="0">Повторить</button>'}
+  }catch(err){
+   if(!live()||seq!==stamp)return;
+   const why=err?.code==='42501'?'Нет прав на просмотр игроков.':err?.code==='PGRST202'||err?.code==='CONTRACT'?'Список игроков недоступен. Проверьте миграцию 013.':'Не удалось загрузить игроков. Проверьте соединение.';
+   out.innerHTML=why+' <button class="textlink fit" data-page="0">Повторить</button>'
+  }
  }
- form.onsubmit=ev=>{ev.preventDefault();term=form.elements.term.value.trim();page=0;load()};
- form.elements.term.oninput=()=>{if(term&&!form.elements.term.value){term='';page=0;load()}};
+ function search13(immediate){
+  clearTimeout(timer);
+  ++seq;
+  page=0;term=form.elements.term.value.trim();
+  rows=[];out.textContent='Ищем игроков…';
+  if(immediate||!term){load();return}
+  timer=setTimeout(()=>{if(live())load()},275)
+ }
+ form.onsubmit=ev=>{ev.preventDefault();search13(true)};
+ form.elements.term.oninput=ev=>{if(!ev.isComposing)search13(false)};
+ form.elements.term.oncompositionend=()=>search13(false);
  out.onclick=ev=>{
   const btn=ev.target.closest('button');
   if(!btn||btn.disabled||!live())return;
-  if(btn.dataset.page!==undefined){page+=Number(btn.dataset.page);load();return}
+  if(btn.dataset.page!==undefined){if(btn.dataset.page==='0')catalog13=null;page+=Number(btn.dataset.page);load();return}
   const m=rows[btn.closest('[data-row]')?.dataset.row];
   if(!canManage(m))return;
   const op=btn.dataset.op,stamp=seq;
@@ -1216,7 +1224,7 @@ function bindTeam(){
    ban:'<p>Аккаунт и связанное устройство попадут в чёрный список студии.</p><label>Причина блокировки<textarea name="reason" minlength="3" maxlength="300" required></textarea></label>',
    unban:'<p>Аккаунт будет удалён из чёрного списка студии.</p>'
   };
-  modal(title,`<form class="stack" id="memberAction"><div class="row"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>
+  modal(title,`<form class="stack" id="memberAction"><div class="row"><b>${e(m.nickname)}${m.previous_nickname?` <small class="former13">(ранее: ${e(m.previous_nickname)})</small>`: ''}</b>${roleTag(m.role)}</div>
    ${op==='extend'?'<p>Crowns Will Break</p>':''}${fields[op]}${statusBox}
    <div class="row"><button type="submit" class="btn primary">${title}</button><button type="button" class="btn" data-six="stay">Отмена</button></div></form>`);
   const action=$('#memberAction'),submit=action.querySelector('[type=submit]'),msg=action.querySelector('.status');
@@ -1244,7 +1252,7 @@ function bindTeam(){
    }
    submit.disabled=true;out.inert=true;
    try{
-    await request(db.rpc(fn,args));
+    await request(siteRpc13(fn,args));
     if(!live())return;
     if(action.isConnected)dialog.close();
     notify(done);await load()
@@ -1255,7 +1263,7 @@ function bindTeam(){
      notify(err.message?.includes('Устройство')?'Устройство связано с защищённым аккаунтом':'Действие запрещено иерархией');
      await load()
     }else{
-     const message='Сервер не подтвердил действие. Проверь статус игрока перед повторной попыткой.';
+     const message=err?.code==='CONTRACT'?err.message:'Сервер не подтвердил действие. Проверь статус игрока перед повторной попыткой.';
      if(action.isConnected)feedback(msg,message,true);else notify(message)
     }
    }finally{submit.disabled=false;out.inert=false}
@@ -1362,7 +1370,7 @@ async function loadGoal(){
  const form=$('#supportForm');if(!form)return;$('#sum').oninput=recalc;form.onsubmit=checkout;recalc();
  if(!db)return;
  try{
- const {data,error}=await db.rpc('studio_support_summary');
+ const {data,error}=await siteRpc13('studio_support_summary');
  if(error||!data||!form.isConnected)return;
  total=Number(data.total);goalKnown=true;recalc();
  const donors=data.names||[];$('#wall').innerHTML=donors.map(d=>'<span class="badge">'+e(d)+'</span>').join('');
@@ -1446,7 +1454,7 @@ function account(){
  if(!authReady)return page('Личный кабинет','Проверяем сессию…','');
  if(!user)return authView();
  if(loading&&!profile)return page('Личный кабинет','Загрузка профиля…','');
- const tabs=Object.entries(acctTabs).filter(([id])=>id!=='buy').map(([id,[ic,title]])=>`${id==='launcher'?'<span class="adminLabel11">Админ-панель</span>':''}<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''}>${icon(ic)}${title}</a>`).join('');
+ const tabs=Object.entries(acctTabs).filter(([id])=>id!=='buy').map(([id,[ic,title]])=>`${(id==='launcher'||(id==='staff'&&!canPreview()))?'<span class="adminLabel11">Админ-панель</span>':''}<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''}>${icon(ic)}${title}</a>`).join('');
  return page('Личный кабинет','',`<div class="account">
  <div class="panel tabs stack">${tabs}<button class="choice" data-act="logout">${icon('logout')}Выйти</button></div>
  <div class="stack">${accountError?'<div class="status">'+e(accountError)+' <button class="textlink" data-act="reload">Обновить</button></div>':''}
@@ -1499,7 +1507,7 @@ async function saveNickname(form){
  const uid=user.id;
  nickSavingFor=uid;updateNickLimit();feedback(node,'Сохраняем…');
  try{
-  const saved=await request(db.rpc('change_nickname',{new_nick}));
+  const saved=await request(siteRpc13('change_nickname',{new_nick}));
   if(user?.id!==uid||!profile)return;
   if(typeof saved!=='string'||saved!==new_nick)throw Error('response');
   profile.nickname=saved;profile.nickname_changed_at=new Date().toISOString();
@@ -1534,23 +1542,15 @@ async function syncNickTime(uid){
 }
 async function readProfile(uid){
  let res;
- try{res=await db.rpc('studio_my_profile',{})}catch(error){res={error}}
+ try{res=await siteRpc13('studio_my_profile',{})}catch(error){res={error}}
  if(user?.id!==uid)return {error:{code:'SESSION_CHANGED'}};
  const own=Array.isArray(res.data)&&res.data.length===1?res.data[0]:res.data;
  if(!res.error&&own?.id===uid&&typeof own.nickname==='string'&&typeof own.role==='string'&&typeof own.blocked==='boolean')return {data:own};
- // Совместимость с предыдущей редакцией 011 на время обновления базы.
- const query=cols=>db.from('profiles').select(cols).eq('id',uid).maybeSingle();
- try{
-  const basic='id,nickname,role,blocked';
-  let row=await query(basic+',nickname_changed_at,access_until');
-  if(['42703','PGRST204','42501'].includes(row.error?.code))row=await query(basic);
-  if(row.data?.id===uid&&row.data.nickname&&!row.error)return row;
-  return {error:res.error||row.error||{code:'MISSING_PROFILE'}}
- }catch(error){return {error:res.error||error}}
+ return {error:res.error||{code:'MISSING_PROFILE'}}
 }
 function profileProblem11(err){
  const code=err?.code;
- if(['PGRST202','PGRST203','42883','MISSING_PROFILE'].includes(code))return 'Профиль пока недоступен. Для восстановления нужна миграция 012.';
+ if(['PGRST202','PGRST203','42883','MISSING_PROFILE','CONTRACT'].includes(code))return 'Профиль пока недоступен. Проверьте миграции 012 и 013.';
  if(code==='42501')return 'Сервер отклонил запрос профиля. Войди снова. Если ошибка повторится, сообщи студии код 42501.';
  if(code==='23505')return 'Не удалось подобрать свободный никнейм. Нажми «Обновить».';
  return 'Не удалось получить профиль. Проверь подключение и нажми «Обновить».'+(/^[A-Z0-9]{5,10}$/.test(code||'')?' Код '+code+'.':'')
@@ -1595,11 +1595,6 @@ function confirmOrderCancel11(id){
  }
 }
 
-async function readBuilds(uid){
- const query=cols=>db.from('user_builds').select(cols).eq('user_id',uid);
- const res=await query('slug,expires_at,granted_at');
- return res.error?.code==='42703'?query('slug,granted_at'):res
-}
 function profileAccess(builds,until){
  if(!until)return builds;
  const item=builds.find(b=>b.slug==='crowns-will-break');
@@ -1609,7 +1604,7 @@ function profileAccess(builds,until){
 }
 
 function tabContent(){
- if(section==='staff'&&canPreview())return teamAdmin();
+ if(section==='staff'&&canList13())return teamAdmin();
  if(section==='launcher'&&canPreview())return releasesPanel();
  if(['audit','purchases'].includes(section)&&canPreview())return auditPanel11(section==='purchases');
  if(section==="events"&&canPreview())return eventPanel()+editor6();
@@ -1656,6 +1651,7 @@ function tabContent(){
  ${statusBox}<button class="btn primary">${gift?'Подарить доступ':'Активировать'}</button></form>`;
 }
 function friendly(err){
+ if(err?.code==='CONTRACT')return err.message;
  const s=String(err?.message||err);
  if(/already licensed/i.test(s))return 'У этого аккаунта уже есть бессрочный доступ.';
  if(/invalid login/i.test(s))return 'Неверная почта или пароль.';
@@ -1678,6 +1674,31 @@ function storage(k,v){
 if(ref&&/^[a-f0-9]{32}$/.test(ref))storage('ref',ref);
 function cleanAuthURL(hash){
  try{history.replaceState(null,'',baseURL+hash)}catch{location.hash=hash}
+}
+// PostgREST: check the server's named-argument and privilege report before each action.
+// SQL functions remain authoritative for row access, hierarchy and ownership.
+let catalog13=null;
+async function hasRpc13(name){
+ if(!db)return false;
+ const client=db;
+ if(!catalog13||catalog13.client!==client||Date.now()>catalog13.expires){
+  const entry={client,expires:Date.now()+60000};
+  entry.promise=Promise.resolve(client.rpc('studio_web_contracts',{})).then(({data,error})=>{
+    if(error||!data){entry.expires=0;return null}
+    return data
+  }).catch(()=>{entry.expires=0;return null});
+  catalog13=entry
+ }
+ const contract=(await catalog13.promise)?.[name];
+ return contract?.matches===1&&(user?contract.authenticated===true:contract.guest===true&&contract.anon===true)
+}
+async function siteRpc13(name,args={}){
+ const uid=user?.id;
+ if(!await hasRpc13(name)||uid!==user?.id)
+   return {data:null,error:{code:'CONTRACT',message:'Функция временно недоступна. Проверьте отчёт миграции 013.'}};
+ const q=db.rpc(name,args);
+ if(name==='licensed_builds')return q.select('title,description,slug,channel,size_mb,version,mc_version,loader,published_at').order('published_at',{ascending:false});
+ return q
 }
 async function request(fn){
  const {data,error}=await fn;if(error)throw error;return data;
@@ -1722,11 +1743,11 @@ async function handleSubmit(a){
  const q=await rpc6('prices');if(user?.id!==uid||!f.isConnected)return;
  if(!validTariff(q)||q.event!==dbEvent(calendar())||q.edition!==edition6()){feedback(node,'Не удалось сверить цену. Обнови страницу или сообщи студии о необходимости проверить миграцию 011.',true);return}
  if(q?.prices?.[days]!==offer(byDays(days)).amount){quote=q;render();notify('Цена изменилась. Проверь сумму перед оформлением.');return}
- const order=await request(db.rpc('studio_order',{term_days:days}));if(user?.id!==uid)return;
+ const order=await request(siteRpc13('studio_order',{term_days:days}));if(user?.id!==uid)return;
  if(!order?.id)throw Error('order');orders=[order,...orders.filter(v=>v.id!==order.id)];render();
  }else{
  const gift=f.id==='gift',code=v.code.trim();
- const product=await request(gift?db.rpc('studio_gift',{recipient:v.recipient.trim(),activation_code:code}):db.rpc('activate_product',{activation_code:code}));
+ const product=await request(gift?siteRpc13('studio_gift',{recipient:v.recipient.trim(),activation_code:code}):siteRpc13('activate_product',{activation_code:code}));
  f.reset();feedback(node,(gift?'Доступ подарен. ':'Код активирован. ')+prodTitle(product));
  if(!gift){await loadProfile(route==='account'&&section!=='key');if(node.isConnected)node.innerHTML+= ' <a class="textlink" href="#/account/profile">Посмотреть доступ</a>'}
  }
@@ -1743,14 +1764,14 @@ async function loadProfile(refresh=true){
  if(seq!==loadId||user?.id!==uid)return;
  profile=p.data||null;adminEvents();setName();
  const safe=async fn=>{try{return await fn()}catch(error){return {error}}};
- const [lic,refs,ord]=await Promise.all([
-  safe(()=>readBuilds(uid)),
-  safe(()=>db.rpc('studio_invitation')),
-  safe(()=>db.from('studio_orders').select('id,days,amount,status,created_at,checkout_url').eq('user_id',uid).order('created_at',{ascending:false}).limit(30))
- ]);
+ const [personal,refs]=profile&&!profile.blocked ? await Promise.all([
+  safe(()=>siteRpc13('studio_web_account')),
+  safe(()=>siteRpc13('studio_invitation'))
+ ]) : [{data:{orders:[],builds:[]}},{data:null}];
  if(seq!==loadId||user?.id!==uid)return;
+ const lic={data:personal.data?.builds,error:personal.error},ord={data:personal.data?.orders,error:personal.error};
  access=profileAccess(lic.data||[],profile?.access_until);invite=refs.data;
- if(!ord.error)orders=ord.data||[];
+ orders=ord.data||[];
  if(p.error||!profile)accountError=profileProblem11(p.error);
  else if(lic.error||ord.error||refs.error){
   const failed=[lic.error&&'доступ к сборкам',ord.error&&'заказы',refs.error&&'приглашения'].filter(Boolean);
@@ -3138,6 +3159,7 @@ function swingLantern(ev){
 
 
 // Проверка прав всегда использует роль из profiles. Локальный просмотр не меняет чужие страницы.
+const canList13=()=>Boolean(user&&profile&&!profile.blocked&&['owner','admin','moderator'].includes(profile.role));
 const canPreview=()=>Boolean(user&&['owner','admin'].includes(profile?.role)&&!profile.blocked);
 function eventPanel(){
  return `<p>По календарю сейчас — <span id="eventCalendar">${EVENTS[calendar()]}</span>. Предпросмотр действует только в этой вкладке.</p><div class="effectsList">${Object.entries(EVENTS).map(([id,title])=>`<button class="choice" data-event="${id}" aria-pressed="${previewEvent===id}">${title}${id==='birthday'?' · 20.10':''}</button>`).join('')}</div>
@@ -3154,7 +3176,8 @@ function adminEvents(){
  delete acctTabs.events;delete acctTabs.staff;
  delete acctTabs.launcher;delete acctTabs.audit;delete acctTabs.purchases;
  if(previewEvent!=='auto'||customVariant!==null){previewEvent='auto';customVariant=null;switchSeason(true)}
- if(['events','inbox','staff','launcher','audit','purchases'].includes(section))section='profile'
+ if(canList13())acctTabs.staff=['people','Игроки и роли'];
+ if(['events','inbox','launcher','audit','purchases'].includes(section)||(section==='staff'&&!canList13()))section='profile'
  }
 }
 function selectEvent(id){
@@ -3519,7 +3542,7 @@ function editRates(force=false){
     if(f.dataset.key===key){editRates(true);feedback(msg,'Загружены актуальные ставки. Проверь их перед сохранением.')}
     return
    }
-   const data=await request(db.rpc('studio_set_discounts',{p_event:key,p_week,p_month,p_year,p_revision:revision}));
+   const data=await request(siteRpc13('studio_set_discounts',{p_event:key,p_week,p_month,p_year,p_revision:revision}));
    if(!data?.seasons?.[key]||!validTariff(data))throw Error('tariff');
    ++quoteRequest;acceptTariff(data);
    priceChannel?.postMessage('refresh');
@@ -3553,7 +3576,7 @@ async function prices6(){
  if(!db)return;
  const token=++quoteRequest;
  try{
-  const data=await request(db.rpc('studio_prices'));
+  const data=await request(siteRpc13('studio_prices'));
   if(token===quoteRequest&&validTariff(data))acceptTariff(data)
  }catch{}
 }
@@ -3579,7 +3602,7 @@ const icons6={trophy:'Кубок',gem:'Самоцвет',crown:'Корона',sp
 const method6={sale:'Покупка по акции',hunt:'Сбор 10 пасхальных яиц',manual:'Выдача по нику'};
 const categories={all:'Все',web:'Сайт',launcher:'Лаунчер',game:'Игра'};
 let book6=null,statsError=false,serial6=0,filter6='all',pending6=new Set(),toasts=[],toastClock,toastActive=false;
-const rpc6=(n,args={})=>request(db.rpc('studio_'+n,args));
+const rpc6=(n,args={})=>request(siteRpc13('studio_'+n,args));
 function clear6(){
  book6=null;statsError=false;serial6++;filter6='all';pending6=new Set();toasts=[];clearTimeout(toastClock);toastActive=false;$('#achToast')?.remove();$('#huntCount')?.remove();
 }
@@ -3688,7 +3711,7 @@ document.addEventListener('submit',async ev=>{
  ev.preventDefault();const node=f.querySelector('.status'),btn=f.querySelector('button'),v=Object.fromEntries(new FormData(f));
  if(btn.disabled)return;
  if(op==='help'&&!user){const href=mail(v.topic,v.message_text);node.innerHTML=`<a class="textlink" href="${e(href)}">Написать на ${STUDIO.email}</a>`;location.href=href;return}
- if(!user||(!canPreview()&&op!=='help'))return;
+ if(!user||(!canPreview()&&op!=='help')||!['give','make','reply','help'].includes(op))return;
  btn.disabled=true;feedback(node,'Отправляем…');
  try{
  const out=await rpc6(({give:'present',make:'make_reward',reply:'reply',help:'help'})[op],v);
@@ -3698,6 +3721,7 @@ document.addEventListener('submit',async ev=>{
  if(op==='make'||op==='give')await sync6();else await tickets6()
  }catch(err){
  const msg=String(err.message);
+ if(err?.code==='CONTRACT'){feedback(node,msg,true);return}
  feedback(node,/23505/.test(err.code)||/Reserved title/.test(msg)?'Название занято. Выбери другое.':/Unknown player/.test(msg)?'Игрок не найден.':/Ticket limit/.test(msg)?'Лимит обращений исчерпан. Попробуй через час.':/Event unavailable/.test(msg)?'Событие закончилось. Обнови страницу.':op==='help'?'Не удалось отправить. Напиши на '+STUDIO.email+'.':'Действие не выполнено. Проверь данные и подключение.',true)
  }finally{btn.disabled=false}
 });
