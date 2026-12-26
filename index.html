@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-build="012">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -380,7 +380,6 @@ canvas.snow,.primary canvas.snow{position:absolute;left:0;top:-10px;width:100%;h
 .web11{top:0;opacity:.81}
 .web11.west{left:0}.web11.east{right:0;transform-origin:top right}
 .swag11{left:0;top:-10px}
-.corner11{bottom:-22px;right:-16px;transform-origin:bottom right}
 .hang11{transform-origin:50% 0}
 header .hang11{opacity:.9}
 html[data-season=winter] .award6{overflow:visible}
@@ -391,7 +390,6 @@ html:not([data-season=stars]) .banner{padding-top:46px}
 html:not([data-season=stars]) .account section.panel,html:not([data-season=stars]) .login{padding-block:42px}
 html:not([data-season=stars]) .account section.panel{min-width:0}
 html[data-season=halloween] .primary:after{display:none}
-html[data-season=birthday] .corner11{filter:drop-shadow(0 0 8px #fbc36b38)}
 .saleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .saleGrid label{min-width:0}.saleGrid output{font-size:1.04rem;color:var(--lilac);font-weight:700}
 #seasonSale{padding:21px;border-radius:16px;border:1px solid var(--line);background:#0b081852}
@@ -406,7 +404,7 @@ html[data-season=birthday] .corner11{filter:drop-shadow(0 0 8px #fbc36b38)}
 #releases11 .newsText{white-space:pre-wrap}
 @media(max-width:680px){
  .saleGrid{gap:7px}.saleGrid input{padding:10px 6px}.saleGrid label,.saleGrid output{font-size:.84rem}
- #seasonSale{padding:14px 10px}.corner11{transform:scale(.75);right:-5px;bottom:-13px}
+ #seasonSale{padding:14px 10px}
  header .hang11{display:none}
  html:not([data-season=stars]) .account section.panel>h2{font-size:1.12rem}
  #scenery{opacity:.69}
@@ -420,6 +418,13 @@ html[data-season=birthday] .corner11{filter:drop-shadow(0 0 8px #fbc36b38)}
 .confirm11 .btn:disabled{opacity:.82}
 #seconds11{font-variant-numeric:tabular-nums;white-space:nowrap;color:#a1f7dc}
 .adminLabel11{grid-column:1/-1;color:var(--muted);font-size:.84rem;font-weight:600;letter-spacing:.03em;padding:13px 10px 4px;border-top:1px solid #ffffff20}
+.orderActions11{gap:9px 22px;flex-wrap:wrap;margin-top:8px}
+.orderActions11 button{color:#ffb1b8}
+.orderActions11 button:hover{color:#ffe2e6}
+#cancelOrder11 .row{flex-wrap:wrap}
+@media(max-width:620px){
+ #cancelOrder11 .btn{width:100%}
+}
 
 [data-season=winter] .card,[data-season=autumn] .card{padding-top:10px}
 [data-season=winter] .plan,[data-season=autumn] .plan{padding-top:42px}
@@ -652,15 +657,74 @@ html #planet{filter:none}
 #profileNick{overflow-wrap:anywhere}
 @media(max-width:540px){.memberActions .choice{flex:1 1 110px;padding-inline:8px}#memberSearch button{flex:auto}}
 @media(max-width:700px){.grid.jobs7{grid-template-columns:1fr}}
+/* Верхняя панель и помощь */
+.topActions,.top .btn,.top nav a{flex-shrink:0}
+.topActions{gap:10px}
+.top nav{gap:clamp(14px,1.7vw,31px)}
+.top nav.open{gap:3px}
+.top .give12,.links .give12{
+ border-color:rgba(228,152,221,.44);color:#ffdcf2;
+ background:linear-gradient(112deg,#51224e80,#381d5580);white-space:nowrap;gap:8px
+}
+.top .give12 .i,.links .give12 .i{color:#ffa5d2;fill:#d871a522;width:18px;height:18px}
+.top .give12:hover,.links .give12:hover,.top .give12[aria-current]{
+ border-color:#ffa5d2aa;background-color:#552155;box-shadow:0 0 20px #dd63aa20
+}
+.links .give12{padding:0 15px;min-height:40px}
+.help12 .panel{min-width:0;padding-top:44px}
+.help12 .faqHelp{margin:0}
+.help12 .heading{padding:0 8px}
+.help12 .thread6{overflow-wrap:anywhere}
+.help12 .contact12{overflow-wrap:anywhere}
+.help12 details p{line-height:1.55}
+@media(min-width:1011px) and (max-width:1370px){
+ .top{width:93%;gap:12px}.top .btn{font-size:.87rem;padding-inline:12px;gap:6px}
+ .top nav{gap:1.32vw}.top nav a{font-size:.88rem}.top .brand{font-size:.91rem;gap:8px}
+ .top .brand img{width:35px}.topActions{gap:8px}#userName{max-width:99px}
+}
+@media(min-width:1011px) and (max-width:1130px){
+ .top nav{gap:12px}.top .btn{padding-inline:10px}
+ #userName{max-width:83px}.top nav a{font-size:.83rem}
+}
+@media(max-width:680px){
+ .topActions{gap:7px}.top .btn{padding-inline:10px}.top{width:93%;gap:7px}
+ .top .give12{font-size:.8rem;gap:6px;width:auto;min-width:auto;padding:0 10px}
+ .top .brand{font-size:.84rem}.top .brand img{width:29px}
+}
+@media(min-width:681px) and (max-width:760px){.top #userName{max-width:90px}.top .btn{padding-inline:10px}}
+@media(max-width:558px){
+ .top #accountLink{padding:0;width:39px;min-width:39px;gap:0}
+ #userName{display:none}
+}
+@media(max-width:440px){
+ .top .brand .studio12{display:block}.top .brand{gap:5px;font-size:.81rem;line-height:1.04}
+ .top .give12{font-size:.76rem;padding-inline:8px}
+}
+@media(max-width:363px){
+ .top .brand span{display:none}.top .brand img{width:32px}.topActions{gap:5px}
+}
+@media(max-width:295px){.top .give12 span{display:none}}
+html[data-season] .footArt12{position:absolute;bottom:1px;right:9px;display:flex;align-items:end;gap:7px;pointer-events:none;z-index:3}
+.footArt12 .piece12{position:relative;display:block;flex:none;transform-origin:50% 90%;pointer-events:none}
+html[data-season]:not([data-season=stars]) :is(.panel,.banner,.plan):has(>.footArt12),
+html[data-season]:not([data-season=stars]) .card:has(>.footArt12) .cardBody{padding-bottom:51px}
+@media(max-width:680px){
+ html[data-season] .footArt12{transform:scale(.82);transform-origin:bottom right;right:6px;bottom:2px}
+ html[data-season]:not([data-season=stars]) :is(.panel,.banner,.plan):has(>.footArt12),
+ html[data-season]:not([data-season=stars]) .card:has(>.footArt12) .cardBody{padding-bottom:45px}
+}
+.footArt12>[data-piece]{display:block;position:relative;flex:none}
+.footArt12>[data-piece="lantern"] canvas{transform-origin:50% 12%}
+.footArt12>[data-piece="candle"]{margin-left:-3px}
 </style>
 </head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="scenery" aria-hidden="true"></canvas>
 <header><div class="wrap top">
-<a href="#/" class="brand" id="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsIiB4Mj0iLjI4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZjZjVmZiIvPjxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjZDVhY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODYyN2ViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Im0iIHgyPSIuOSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjMTgxZmYiLz48c3RvcCBvZmZzZXQ9Ii42MyIgc3RvcC1jb2xvcj0iIzhlMzVmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzOTlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjbCkiIGQ9Ik00IDQ3VjdoMTB2MzN6bTI5LTM1IDEwLTZ2NDBIMzN6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQgN2gxMmwyNyAzOUgzMXoiLz48cGF0aCBmaWxsPSIjZWZkNWZmIiBkPSJNNCA3aDEybDEzIDE5TDE1IDl6Ii8+PHBhdGggZmlsbD0iI2ZiZWNmZiIgZD0ibTQzIDAgMS44IDYuMUw1MSA4bC02LjIgMS43TDQzIDE2bC0yLTYuM0wzNSA4bDYtMS45eiIvPjwvc3ZnPgo=" draggable="false">Novaria Studio</a>
+<a href="#/" class="brand" id="logo" aria-label="Novaria Studio"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsIiB4Mj0iLjI4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZjZjVmZiIvPjxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjZDVhY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODYyN2ViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Im0iIHgyPSIuOSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjMTgxZmYiLz48c3RvcCBvZmZzZXQ9Ii42MyIgc3RvcC1jb2xvcj0iIzhlMzVmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzOTlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjbCkiIGQ9Ik00IDQ3VjdoMTB2MzN6bTI5LTM1IDEwLTZ2NDBIMzN6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQgN2gxMmwyNyAzOUgzMXoiLz48cGF0aCBmaWxsPSIjZWZkNWZmIiBkPSJNNCA3aDEybDEzIDE5TDE1IDl6Ii8+PHBhdGggZmlsbD0iI2ZiZWNmZiIgZD0ibTQzIDAgMS44IDYuMUw1MSA4bC02LjIgMS43TDQzIDE2bC0yLTYuM0wzNSA4bDYtMS45eiIvPjwvc3ZnPgo=" draggable="false"><span>Novaria<span class="studio12"> Studio</span></span></a>
 <nav id="nav" aria-label="Основное меню"></nav>
-<div class="topActions"><a href="#/account" class="btn" aria-label="Личный кабинет" id="accountLink"><span id="userName">Кабинет</span></a></div>
+<div class="topActions"><a href="#/support" class="btn give12" id="give12" aria-label="Поддержать нас" title="Поддержать нас"><span>Поддержать нас</span></a><a href="#/account" class="btn" aria-label="Личный кабинет" id="accountLink"><span id="userName">Кабинет</span></a></div>
 <button class="menu iconBtn" aria-controls="nav" aria-expanded="false" aria-label="Меню"></button>
 </div></header>
 <canvas id="particles" aria-hidden="true"></canvas>
@@ -724,14 +788,15 @@ paths.egg='<path d="M12 2C8 2 4 10 4 14a8 8 0 0 0 16 0c0-4-4-12-8-12ZM5 11l4 2 3
 paths.spark='<path d="M9 4q0 8-7 9 7 0 7 9 1-9 8-9-7-1-8-9ZM19 2v7m-3-3.5h6"/>';
 
 
-const navItems={'':'Главная',projects:'Проекты',news:'Новости',support:'Поддержка',plans:'Тарифы',team:'Команда',faq:'FAQ'};
-const titles={...navItems,account:'Личный кабинет'};
+const navItems={'':'Главная',projects:'Проекты',news:'Новости',help:'Помощь',plans:'Тарифы',team:'Команда'};
+const titles={...navItems,support:'Поддержать нас',faq:'Частые вопросы',account:'Личный кабинет'};
 const main=$('#main'),dialog=$('#dialog'),menu=$('.menu'),nav=$('#nav');
 nav.innerHTML=Object.entries(navItems).map(([k,v])=>`<a href="#/${k}">${v}</a>`).join('');
 $('#accountLink').insertAdjacentHTML('afterbegin',icon('user'));
+$('#give12').insertAdjacentHTML('afterbegin',icon('heart'));
 menu.innerHTML=icon('menu');
 $('.close').innerHTML=icon('x');
-$('#social').innerHTML=`<a href="#/team">В команду</a><a href="#/faq">FAQ</a>`+[['discord','Discord'],['yt','YouTube']].map(([i,v])=>`<span class="soon">${icon(i)}${v} <em>Скоро</em></span>`).join('');
+$('#social').innerHTML=`<a href="#/team">В команду</a><a href="#/help">Помощь</a><a href="#/faq">FAQ</a><a href="#/support" class="btn give12">${icon('heart')}Поддержать нас</a>`+[['discord','Discord'],['yt','YouTube']].map(([i,v])=>`<span class="soon">${icon(i)}${v} <em>Скоро</em></span>`).join('');
 $('#email').href='mailto:'+STUDIO.email;
 $('#email').textContent=STUDIO.email;
 $('#copyright').textContent='© '+new Date().getFullYear()+' Novaria Studio';
@@ -1013,7 +1078,7 @@ function page(h,p,body,cl=''){return `<section class="page wrap ${cl}">${intro(h
 function home(){
  const dirs=[
   ['castle','Живые миры','Мы создаём миры, где жизнь продолжается и без игрока. В Crowns Will Break жители сами строят поселения.','projects'],
-  ['gem','Свои технологии','Создаём моды для Minecraft и собственный лаунчер, который объединяет сборки и обновления студии.','news'],
+  ['gem','Свои технологии','Для нас технология — это свобода реализации. Команда студии самостоятельно проектирует архитектуру, внутренние системы и защиту, превращая сложные идеи в цельные игровые продукты.','news'],
   ['people','Сообщество','Вместе с игроками проверяем новые механики. Расскажи, что заметил в игре, или присоединяйся к команде.','team']
  ];
  return `<section class="hero"><canvas id="planet" aria-hidden="true"></canvas><div class="wrap heroText">
@@ -1237,7 +1302,14 @@ const questions=[
  ['Что делать, если сборка не появилась?','Проверь почту аккаунта и срок в профиле. Обнови список сборок в лаунчере. Если проблема осталась, пришли ник, версию лаунчера и описание ошибки на '+STUDIO.email+'. Пароли и ключи присылать не нужно.']
 ];
 function faq(){
- return page('Частые вопросы','',`<div class="panel">${questions.map(([q,a])=>`<details name="faq"><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div><div class="panel stack faqHelp"><div class="row between"><h3>Техподдержка</h3><a class="btn" href="mailto:${STUDIO.email}">${icon('mail')}Написать студии</a></div>${user?`<a href="#/account/help" class="btn primary fit">Создать обращение</a>`:help6()}</div>`,'faq');
+ const byTopic=location.hash==='#/faq';
+ const tickets=`<section class="panel stack faqHelp">
+  <h2 class="heading">${icon('mail')}Техподдержка</h2>
+  ${help6()}
+  <small class="contact12">Почта студии · <a class="textlink" href="mailto:${STUDIO.email}">${e(STUDIO.email)}</a></small></section>`;
+ const common=`<section class="panel"><h2 class="heading">Частые вопросы</h2>
+ ${questions.map(([q,a])=>`<details name="faq"><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</section>`;
+ return page('Помощь','',`<div class="split">${byTopic?common+tickets:tickets+common}</div>`,'help12')
 }
 let total=0,goalKnown=false,amount=300,selectedDays=30;
 const byDays=days=>STUDIO.plans.find(p=>p.days===Number(days))||STUDIO.plans[1];
@@ -1271,7 +1343,7 @@ function plans(){
 }
 function support(){
  amount=300;total=0;goalKnown=false;
- return page('Поддержать студию','Добровольные взносы идут на развитие проектов Novaria Studio.',`<div class="split">
+ return page('Поддержать нас','Добровольные взносы идут на развитие проектов Novaria Studio.',`<div class="split">
  <form id="supportForm" class="panel stack"><h2 class="heading">${icon('heart')}Сумма поддержки</h2>
  <div class="choices">${[100,300,500,1000].map(n=>`<button type="button" class="choice" data-amount="${n}" aria-pressed="${n===300}">${fmt(n)} ₽</button>`).join('')}</div>
  <label>Своя сумма, ₽<input name="amount" type="number" step="1" min="1" required max="1000000" inputmode="numeric" id="sum" value="300"></label>
@@ -1472,16 +1544,73 @@ async function saveNickname(form){
 }
 async function syncNickTime(uid){
  try{
-  const row=await request(db.from('profiles').select('nickname_changed_at').eq('id',uid).maybeSingle());
+  const {data:row}=await readProfile(uid);
   if(user?.id===uid&&profile&&row?.nickname_changed_at)profile.nickname_changed_at=row.nickname_changed_at
  }catch{} // При сбое чтения оставляем локальную оценку срока. Ограничение проверяет RPC.
 }
 async function readProfile(uid){
- const fields='nickname,nickname_changed_at,role,blocked,access_until';
+ let res;
+ try{res=await db.rpc('studio_my_profile',{})}catch(error){res={error}}
+ if(user?.id!==uid)return {error:{code:'SESSION_CHANGED'}};
+ const own=Array.isArray(res.data)&&res.data.length===1?res.data[0]:res.data;
+ if(!res.error&&own?.id===uid&&typeof own.nickname==='string'&&typeof own.role==='string'&&typeof own.blocked==='boolean')return {data:own};
+ // Совместимость с предыдущей редакцией 011 на время обновления базы.
  const query=cols=>db.from('profiles').select(cols).eq('id',uid).maybeSingle();
- const res=await query(fields+',studio_job');
- return res.error?.code==='42703'?query(fields):res
+ try{
+  const basic='id,nickname,role,blocked';
+  let row=await query(basic+',nickname_changed_at,access_until');
+  if(['42703','PGRST204','42501'].includes(row.error?.code))row=await query(basic);
+  if(row.data?.id===uid&&row.data.nickname&&!row.error)return row;
+  return {error:res.error||row.error||{code:'MISSING_PROFILE'}}
+ }catch(error){return {error:res.error||error}}
 }
+function profileProblem11(err){
+ const code=err?.code;
+ if(['PGRST202','PGRST203','42883','MISSING_PROFILE'].includes(code))return 'Профиль пока недоступен. Для восстановления нужна миграция 012.';
+ if(code==='42501')return 'Сервер отклонил запрос профиля. Войди снова. Если ошибка повторится, сообщи студии код 42501.';
+ if(code==='23505')return 'Не удалось подобрать свободный никнейм. Нажми «Обновить».';
+ return 'Не удалось получить профиль. Проверь подключение и нажми «Обновить».'+(/^[A-Z0-9]{5,10}$/.test(code||'')?' Код '+code+'.':'')
+}
+function orderActions11(o,showLink=true){
+ if(!o?.id||o.status!=='pending')return '';
+ return `<div class="row orderActions11">${showLink?'<a class="textlink" href="#/account/buy/'+Number(o.days)+'">Открыть заказ</a>':''}
+ <button type="button" class="textlink" data-act="cancelOrder" data-order="${e(o.id)}">Отменить заказ</button></div>`
+}
+const cancelling11=new Set();
+function confirmOrderCancel11(id){
+ const uid=user?.id,o=orders.find(item=>item.id===id&&item.status==='pending');
+ if(!uid||!o||!db||cancelling11.has(id))return;
+ modal('Отменить заказ?',`<form id="cancelOrder11" class="stack">
+  <p><b>Crowns Will Break · ${duration(o.days)} · ${rub(o.amount)}</b></p>
+  <p>Заказ останется в истории со статусом «Отменён». Если ты уже отправил деньги, оставь заказ и дождись подтверждения оплаты.</p>
+  ${statusBox}<div class="row"><button type="button" class="btn" data-six="stay">Оставить заказ</button>
+  <button type="submit" class="btn primary">Отменить заказ</button></div></form>`);
+ const form=$('#cancelOrder11'),msg=form.querySelector('.status'),btn=form.querySelector('[type=submit]');
+ form.onsubmit=async ev=>{
+  ev.preventDefault();
+  if(cancelling11.has(id)||user?.id!==uid||!dialog.open||!form.isConnected)return;
+  cancelling11.add(id);btn.disabled=true;form.querySelector('[data-six=stay]').disabled=true;
+  feedback(msg,'Проверяем статус заказа…');
+  try{
+   const ok=await rpc6('cancel_order',{p_order_id:id});
+   if(user?.id!==uid)return;
+   if(typeof ok!=='boolean')throw Error('response');
+   if(ok){o.status='cancelled';o.checkout_url=null}
+   if(form.isConnected&&dialog.open)dialog.close();
+   if(ok){
+    orders=orders.map(x=>x.id===id?{...x,status:'cancelled',checkout_url:null}:x);
+    if(route==='account'&&['profile','buy'].includes(section))render();
+    notify('Заказ отменён.')
+   }else notify('Заказ уже недоступен для отмены. Обновляем статус.');
+   if(!ok||loading)await loadProfile(route==='account'&&['profile','buy'].includes(section))
+  }catch(err){
+   if(user?.id!==uid)return;
+   const text=['PGRST202','42883','42501'].includes(err?.code)?'Отмена недоступна. Сообщи студии, что нужно проверить обновление 012.':'Не удалось подтвердить отмену. Обнови статус заказа перед повторной попыткой.';
+   if(form.isConnected&&dialog.open)feedback(msg,text,true);else notify(text)
+  }finally{cancelling11.delete(id);btn.disabled=false;form.querySelector('[data-six=stay]').disabled=false}
+ }
+}
+
 async function readBuilds(uid){
  const query=cols=>db.from('user_builds').select(cols).eq('user_id',uid);
  const res=await query('slug,expires_at,granted_at');
@@ -1510,7 +1639,7 @@ function tabContent(){
  ${nicknameForm()}
  <h3>Эксклюзивная коллекция</h3><div id="collection6">${collection6()}</div><h3>Доступ к сборкам</h3>${licenses||(accountError?'':'<p>Активированных лицензий пока нет.</p>')}
  <div class="row"><a class="btn primary" href="#/account/buy">Выбрать срок</a><a href="#/account/key" class="btn">Ввести ключ</a></div>
- ${orders.length?'<h3>Заказы</h3>'+orders.map(o=>`<div class="info"><b>${duration(o.days)} · ${rub(o.amount)}</b><p class="small">${e(time(o.created_at))} · ${e(({pending:'Ожидает оплаты',paid:'Оплачен',cancelled:'Отменён'})[o.status])}</p>${o.status==='pending'?'<a class="textlink" href="#/account/buy/'+o.days+'">Открыть заказ</a>':''}</div>`).join(''):''}
+ ${orders.length?'<h3>Заказы</h3>'+orders.map(o=>`<div class="info"><b>${duration(o.days)} · ${rub(o.amount)}</b><p class="small">${e(time(o.created_at))} · ${e(({pending:'Ожидает оплаты',paid:'Оплачен',cancelled:'Отменён'})[o.status])}</p>${orderActions11(o)}</div>`).join(''):''}
  <button class="textlink fit" data-act="reload">Обновить статус</button>`;
  }
  if(section==='buy'){
@@ -1520,10 +1649,10 @@ function tabContent(){
  if(o?.checkout_url){try{const u=new URL(o.checkout_url);if(u.protocol==='https:'&&!u.username&&!u.password)url=u.href}catch{}}
  const msg=o?mail('Заказ Crowns Will Break '+o.id,'Здравствуйте! Прошу прислать ссылку на оплату заказа '+o.id+' на '+duration(o.days)+'. Сумма '+rub(o.amount)+'.'):'';
  return `<h3>Crowns Will Break</h3><div class="choices">${STUDIO.plans.map(t=>`<a class="choice ${t.days===selectedDays?'active':''}" href="#/account/buy/${t.days}">${duration(t.days)}</a>`).join('')}</div>
- ${o?`<div class="money">${rub(o.amount)}</div>${o.amount!==offer(p).amount?"<p>Для этого заказа сохранена исходная сумма. Если нужна новая цена, обратись в поддержку до оплаты.</p>":""}`:sim?'<small>Предпросмотр · '+e(EVENTS[active])+'</small>'+cost(p,true)+'<p>Текущая цена заказа по календарю — '+rub(offer(p).amount)+'. Для оформления верни режим «По календарю».</p>':cost(p)}
+ ${o?`<div class="money">${rub(o.amount)}</div>${o.amount!==offer(p).amount?"<p>Для этого заказа сохранена исходная сумма. Чтобы оформить по новой цене, отмени неоплаченный заказ и создай новый.</p>":""}`:sim?'<small>Предпросмотр · '+e(EVENTS[active])+'</small>'+cost(p,true)+'<p>Текущая цена заказа по календарю — '+rub(offer(p).amount)+'. Для оформления верни режим «По календарю».</p>':cost(p)}
  ${o?`<p>Номер заказа</p><small>${e(o.id)}</small><p>Доступ начнётся после подтверждения оплаты студией. Если ты уже оплатил заказ, обнови статус в профиле.</p>
  ${url?`<a href="${e(url)}" class="btn primary" target="_blank" rel="noopener">Оплатить ${rub(o.amount)}</a>`:`<p>Ссылка на оплату ещё не выдана. Запроси её у студии по почте.</p><a class="btn primary" href="${e(msg)}">${icon('mail')}Запросить ссылку</a>`}
- <button class="textlink fit" data-act="reload">Обновить заказ</button>`:sim?'<a class="btn fit" href="#/account/events">К сезонным событиям</a>':`<p>Заказ без автоматического списания. Ссылку на оплату выдаёт студия. После подтверждения платежа срок добавится к твоему доступу.</p><form class="stack" id="orderForm"><button class="btn primary">Оформить заказ на ${duration(p.days)}</button>${statusBox}</form>`}
+ <button class="textlink fit" data-act="reload">Обновить заказ</button>${orderActions11(o,false)}`:sim?'<a class="btn fit" href="#/account/events">К сезонным событиям</a>':`<p>Заказ без автоматического списания. Ссылку на оплату выдаёт студия. После подтверждения платежа срок добавится к твоему доступу.</p><form class="stack" id="orderForm"><button class="btn primary">Оформить заказ на ${duration(p.days)}</button>${statusBox}</form>`}
  <a class="textlink fit" href="#/account/key">У меня есть ключ</a>`;
  }
  if(section==='friends'){
@@ -1625,15 +1754,25 @@ async function loadProfile(refresh=true){
  if(!db||!user)return;
  const uid=user.id,seq=++loadId;loading=true;accountError='';
  try{
- const [p,lic,refs,ord]=await Promise.all([
- readProfile(uid),
- readBuilds(uid),
- db.rpc('studio_invitation'),db.from('studio_orders').select('id,days,amount,status,created_at,checkout_url').eq('user_id',uid).order('created_at',{ascending:false}).limit(30)
+ // Сначала восстанавливаем профиль. Приглашение и права могут зависеть от его INSERT.
+ const p=await readProfile(uid);
+ if(seq!==loadId||user?.id!==uid)return;
+ profile=p.data||null;adminEvents();setName();
+ const safe=async fn=>{try{return await fn()}catch(error){return {error}}};
+ const [lic,refs,ord]=await Promise.all([
+  safe(()=>readBuilds(uid)),
+  safe(()=>db.rpc('studio_invitation')),
+  safe(()=>db.from('studio_orders').select('id,days,amount,status,created_at,checkout_url').eq('user_id',uid).order('created_at',{ascending:false}).limit(30))
  ]);
- if(seq!==loadId)return;
- profile=p.data;adminEvents();access=profileAccess(lic.data||[],profile?.access_until);invite=refs.data;orders=ord.data||[];
- if(p.error||!profile)accountError='Не удалось загрузить профиль.';
- else if(lic.error||ord.error||refs.error)accountError='Часть функций кабинета недоступна. Свяжись со студией, если ошибка повторяется.';
+ if(seq!==loadId||user?.id!==uid)return;
+ access=profileAccess(lic.data||[],profile?.access_until);invite=refs.data;
+ if(!ord.error)orders=ord.data||[];
+ if(p.error||!profile)accountError=profileProblem11(p.error);
+ else if(lic.error||ord.error||refs.error){
+  const failed=[lic.error&&'доступ к сборкам',ord.error&&'заказы',refs.error&&'приглашения'].filter(Boolean);
+  accountError='Не удалось обновить '+failed.join(', ')+'. Повтори запрос.'
+ }
+
  }catch{if(seq===loadId)accountError='Проблема соединения с сервером.'}
  finally{if(seq===loadId){loading=false;setName();if(refresh&&route==='account')render()}}
 }
@@ -1641,10 +1780,10 @@ function setName(){$('#userName').textContent=profile?.nickname||'Кабинет
 async function sessionChanged(session,force=false){
  const next=session?.user||null;
  if(next)forgetMail11();
- if(!force&&authReady&&(user?.id||null)===(next?.id||null))return;
+ if(!force&&authReady&&(user?.id||null)===(next?.id||null)){if(next&&!loading&&!profile)await loadProfile();return}
  clear6();authReady=true;user=next;if(!user)recovering=false;profile=null;adminEvents();access=[];invite=null;orders=[];accountError='';loadId++;loading=!!user;setName();
  if(user&&['#/account/register','#/account/login'].includes(location.hash))cleanAuthURL('#/account/profile');
- if(['account','projects','news','faq'].includes(route)||active==='easter')render();
+ if(['account','projects','news','faq','help'].includes(route)||active==='easter')render();
  if(user){await loadProfile();if(route!=='account'){sync6();route6()}}
 }
 async function connect(){
@@ -1867,7 +2006,7 @@ function rebuildSky(){
  star(ct,px+a*r,py+b*r,size*(mobile?.68:1),'#f1daff')
  }
  }
- paintOrbit(still?0:performance.now())
+ paintOrbit(orbitClock12)
 }
 // Геометрия эллипсов в радиусах планеты. Знак глубины задаёт порядок отрисовки.
 const satellites=[
@@ -2104,13 +2243,49 @@ function drawPlanetSeasonRing(c,t,frontHalf,mix=0){
  c.restore()
 }
 
-// Орбита вычисляется ровно один раз за кадр. Глубина определяет только порядок рисования.
+// Время орбиты не зависит от перерисовок интерфейса и пауз вкладки.
+let orbitClock12=0;
+const patch12=document.createElement('canvas'),face12=document.createElement('canvas');
 function moonPose(m,id,t,x,y,r){
- const a=m.phase+t*TAU/m.period,z=Math.sin(a),u=m.a*Math.cos(a),v=m.b*z;
+ const phase=m.phase+TAU*(t%m.period)/m.period,u=m.a*Math.cos(phase),z=Math.sin(phase),v=m.b*z;
  const cos=Math.cos(m.tilt),sin=Math.sin(m.tilt);
- return {id,x:x+r*(u*cos-v*sin),y:y+r*(v*cos+u*sin),z,size:m.r*r*2.7*(1+.12*z)}
+ const q=clamp((z+.14)/.28,0,1);
+ return {id,x:x+r*(u*cos-v*sin),y:y+r*(v*cos+u*sin),z,size:m.r*r*2.7*(1+.12*z),front:q*q*(3-2*q)}
 }
-
+// Текстура луны рисуется один раз. Вблизи узла смешиваются два порядка
+// наложения на одном и том же участке кадра, без подмены центра и масштаба.
+function compositeMoon12(c,m,t,mix,sx,sy,r){
+ const {x,y,id,size,front:weight}=m;
+ const zoom=c.getTransform().a,span=Math.ceil(size*zoom*.56)+2;
+ const left=Math.floor(x*zoom)-span,top=Math.floor(y*zoom)-span,n=span*2;
+ if(left>=c.canvas.width||top>=c.canvas.height||left+n<0||top+n<0)return;
+ const tile=Math.ceil(n/32)*32;
+ if(face12.width<tile||face12.height<tile)face12.width=face12.height=tile;
+ const f=face12.getContext('2d');f.resetTransform();f.clearRect(0,0,n,n);
+ f.save();f.setTransform(zoom,0,0,zoom,-left,-top);
+ if(mix<1){
+  f.globalAlpha=1-mix;
+  if(tex.moon)f.drawImage(tex.moon,x-size/2,y-size/2,size,size);
+  else drawMoonDisc(f,x,y,size/2.7,t,id)
+ }
+ if(mix>0){f.globalAlpha=mix;transitMoon(f,x,y,size/2.7,sx,sy,r)}
+ f.restore();
+ c.save();c.resetTransform();
+ if(weight>0&&weight<1){
+  // F = M over P, B = P over M. Смешиваем premultiplied RGBA только в пределах луны.
+  if(patch12.width<tile||patch12.height<tile)patch12.width=patch12.height=tile;
+  const a=patch12.getContext('2d');a.clearRect(0,0,n,n);
+  a.drawImage(c.canvas,left,top,n,n,0,0,n,n);
+  a.drawImage(face12,0,0,n,n,0,0,n,n);
+  c.globalCompositeOperation='destination-over';c.drawImage(face12,0,0,n,n,left,top,n,n);
+  c.globalCompositeOperation='destination-out';c.globalAlpha=weight;c.fillStyle='#000';c.fillRect(left,top,n,n);
+  c.globalCompositeOperation='lighter';c.drawImage(patch12,0,0,n,n,left,top,n,n)
+ }else{
+  c.globalCompositeOperation=weight===1?'source-over':'destination-over';
+  c.drawImage(face12,0,0,n,n,left,top,n,n)
+ }
+ c.restore()
+}
 function paintOrbit(t){
  if(!planetLayer||!planetCache||scrollY>planetLayer.clientHeight+110)return;
  const c=planetLayer.getContext('2d'),w=planetLayer.clientWidth,h=planetLayer.clientHeight;
@@ -2119,20 +2294,7 @@ function paintOrbit(t){
  c.clearRect(0,0,w,h);
  if(tex.shot){c.drawImage(planetCache,-16+dx,-16+dy,w+32,h+32);return}
  const moons=satellites.map((m,id)=>moonPose(m,id,t,px+dx,py+dy,r)).sort((a,b)=>a.z-b.z);
- function drawMoons(frontSide){
-  for(const {x,y,z,size,id} of moons)if((z>=0)===frontSide){
-   if(mix<1){
-    c.globalAlpha=1-mix;
-    if(tex.moon)c.drawImage(tex.moon,x-size/2,y-size/2,size,size);
-    else drawMoonDisc(c,x,y,size/2.7,t,id);
-   }
-   if(mix>0){
-    c.globalAlpha=mix;transitMoon(c,x,y,size/2.7,px+dx,py+dy,r);
-   }
-   c.globalAlpha=1
-  }
- }
- drawMoons(false);
+
  drawPlanetSeasonRing(c,t,false,mix);
  if(mix<1){
  c.save();c.globalAlpha=1-mix;c.drawImage(planetCache,-16+dx,-16+dy,w+32,h+32);
@@ -2148,7 +2310,7 @@ function paintOrbit(t){
  }
  if(mix>0)drawStarDisc(c,px+dx,py+dy,r,t,mix);
  drawPlanetSeasonRing(c,t,true,mix);
- drawMoons(true)
+ for(const m of moons)compositeMoon12(c,m,t,mix,px+dx,py+dy,r)
 }
 
 function resizeSky(){
@@ -2482,7 +2644,7 @@ function sizeBank(b){
   const u=i/(n-1),edge=Math.min(u,1-u)*w;
   return clamp((edge-4)/Math.min(18,w*.13),0,1)*(5.2+1.9*Math.sin(13*u+phase)+1.2*Math.cos(u*23-phase)+.6*Math.cos(u*w*.09)+rand()*.65)
  });
- b.pile=b.ceiling.slice();b.dirty=true;b.regrow=false
+ b.pile=b.ceiling.slice();b.cuts=[];b.dirty=true
 }
 function findSurfaces(){
  const enabled=['winter','autumn','halloween'].includes(active);
@@ -2493,7 +2655,7 @@ function findSurfaces(){
  if(!enabled){ledges=[];return}
  for(const el of $$(surfaceSelector)){
   if(banks.has(el)||el.closest('.tabs')||el.matches('.choice')&&active!=='winter')continue;
-  const b={el,kind:active,w:0,settled:[],nodes:[],sides:[],hoverUntil:0};
+  const b={el,kind:active,w:0,settled:[],nodes:[],sides:[]};
   const attach=cls=>{
    const node=document.createElement('canvas');node.className='trim11 '+cls;node.setAttribute('aria-hidden','true');
    el.append(node);b.nodes.push(node);return node
@@ -2512,8 +2674,56 @@ new MutationObserver(records=>{
  if(!records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&!n.matches('.trim11')&&(n.matches(surfaceSelector)||n.querySelector(surfaceSelector)))))return;
  bankQueued=true;requestAnimationFrame(()=>{bankQueued=false;findSurfaces()})
 }).observe(document.body,{subtree:true,childList:true});
+// Слой шире области нажатия по вертикали. Учитываем и элемент под гребнем снега.
+// Координаты нужны только в момент движения указателя, при прокрутке холст едет с кнопкой.
+function wipeSnow12(ev){
+ const {clientX:cx,clientY:cy}=ev,now=performance.now();
+ const seen=new Set();
+ function visit(node){
+  for(let el=node?.closest?.(surfaceSelector);el&&!seen.has(el);el=el.parentElement?.closest(surfaceSelector)){
+   seen.add(el);
+   const b=banks.get(el);
+   if(!b?.c||b.kind!=='winter'||!b.w||dialog.open&&!dialog.contains(el))continue;
+   const box=b.canvas.getBoundingClientRect();
+   if(box.width<=0||box.height<=0||cx<box.left-3||cx>box.right+3||cy<box.top-2||cy>box.bottom+2)continue;
+   const x=(cx-box.left)*b.w/box.width,y=(cy-box.top)*21/box.height;
+   const r=clamp(b.w*.12,16,29),old=b.cuts.at(-1),delta=old?Math.hypot(x-old.x,y-old.y):Infinity;
+   if(delta<2.5&&now-old.t<220){old.t=now;continue}
+   const steps=old&&now-old.t<90&&delta<125?Math.max(1,Math.ceil(delta/(r*.42))):1;
+   for(let i=1;i<=steps;i++){
+    const u=i/steps;
+    b.cuts.push({x:i===steps?x:old.x+(x-old.x)*u,y:i===steps?y:old.y+(y-old.y)*u,r,t:now})
+   }
+   if(b.cuts.length>96)b.cuts.splice(0,b.cuts.length-96);
+   b.dirty=true;
+   if(!still&&(!old||delta>5||now-old.t>380)){
+    for(let i=0;i<6&&dust.length<170;i++){
+     const dx=rnd(-8,8);
+     dust.push({x:cx+dx,y:cy+rnd(-2,1),vx:dx*9+clamp(speedX*.06,-42,42),vy:rnd(-112,-39),ttl:rnd(.36,.7),r:rnd(.65,1.8),flake:i===0})
+    }
+   }
+  }
+ }
+ visit(ev.target);
+ // Верхние 10 пикселей находятся вне hit box родителя. Снег не перехватывает клики.
+ visit(document.elementFromPoint(cx,cy+13))
+}
+function wipeMask12(b,now){
+ const c=b.c;
+ c.save();c.globalCompositeOperation='destination-out';
+ for(const cut of b.cuts){
+  const age=now-cut.t,fade=clamp((age-920)/1450,0,1);
+  const rad=cut.r*(still?1:.6+.4*clamp(age/78,0,1));
+  c.globalAlpha=1-fade*fade*(3-2*fade);
+  const g=c.createRadialGradient(cut.x,cut.y,0,cut.x,cut.y,rad);
+  g.addColorStop(0,'#000');g.addColorStop(.64,'#000');g.addColorStop(1,'#0000');
+  c.fillStyle=g;c.fillRect(cut.x-rad,cut.y-rad,2*rad,2*rad)
+ }
+ c.restore()
+}
 function touchBanks(a){
  if(!banks.size)return;
+ if(active==='winter')return wipeSnow12(a);
  let el=a.target.closest?.(surfaceSelector);
  while(el){
   const b=banks.get(el);
@@ -2525,7 +2735,7 @@ function touchBanks(a){
      if(s.r&&Math.hypot(u,y)<s.r)pullSilk(s,u,y,s.r)
     }
    }else if(y<=44){
-    b.local=x;b.screenX=box.left;b.screenY=box.top;b.hoverUntil=performance.now()+240;
+
     if(active==='autumn'){
      b.settled=b.settled.filter(q=>{
       const dx=b.w*q.u-x;if(Math.abs(dx)>64)return true;
@@ -2567,23 +2777,15 @@ function refreshBanks(dt,t){
    continue
   }
   if(b.kind!=='winter')continue;
-  const near=now<b.hoverUntil;
-  if(!near&&!b.dirty&&(!b.regrow||now<b.next))continue;
-  if(near||b.regrow){
-   b.regrow=false;
-   for(let i=1;i<b.n-1;i++){
-    const x=i*b.w/(b.n-1),d=Math.abs(x-b.local),h=b.pile[i];
-    if(near&&d<48){
-     const k=1-d/48;
-     if(!still&&h>2&&dust.length<170&&Math.random()<k*.57)
-      dust.push({x:b.screenX+x,y:b.screenY-h,vx:(x>b.local?1:-1)*rnd(26,113)*k+speedX*.07,vy:rnd(-106,-40),ttl:rnd(.33,.64),r:rnd(.5,1.7)});
-     b.pile[i]=still?0:h*Math.exp(-dt*24*k);b.resume=now+800
-    }else if(now>=b.resume)b.pile[i]=Math.min(b.ceiling[i],h+.1);
-    if(b.pile[i]<b.ceiling[i])b.regrow=true
-   }
-   b.next=now+95
+  if(!b.dirty&&(!b.cuts.length||(!still&&now<b.next)))continue;
+  while(b.cuts.length&&now-b.cuts[0].t>=2370)b.cuts.shift();
+  paintDrift(b);b.dirty=false;
+  if(b.cuts.length){
+   wipeMask12(b,now);
+   const age=now-b.cuts.at(-1).t;
+   b.next=now+(age<90?16:65);
+   if(still)sceneDirty=true
   }
-  if(b.dirty||near||now>=b.resume){paintDrift(b);b.dirty=false}
  }
  if(fallouts.length>90)fallouts.splice(0,fallouts.length-90)
 }
@@ -2608,7 +2810,7 @@ function drawBanks(c,dt){
  }
 
  c.save();
- for(const q of dust){q.ttl-=dt;q.x+=dt*q.vx;q.y+=dt*q.vy;q.vy+=dt*258;c.globalAlpha=clamp(q.ttl*2,0,1);dot(c,q.x,q.y,q.r,'#eff8ff')}
+ for(const q of dust){q.ttl-=dt;q.x+=dt*q.vx;q.y+=dt*q.vy;q.vy+=dt*258;c.globalAlpha=clamp(q.ttl*2,0,1);if(q.flake){c.save();c.translate(q.x,q.y);c.rotate(q.ttl*5);drawSprite(c,'winter',0,3.8);c.restore()}else dot(c,q.x,q.y,q.r,'#eff8ff')}
  for(const q of fallouts){q.ttl-=dt;q.x+=dt*q.vx;q.y+=dt*q.vy;q.vy+=dt*135;q.rot+=q.spin*dt;c.globalAlpha=clamp(q.ttl,0,1);drawPiece(c,q,q.x,q.y)}
  c.restore();fallouts=fallouts.filter(q=>q.ttl>0);dust=dust.filter(q=>q.ttl>0)
 }
@@ -2981,7 +3183,7 @@ function movePointer(a){
  }
 }
 function resetTilt(){if(!hoverCard)return;hoverCard.classList.remove('hot');['--rx','--ry','--mx','--my','--ix','--iy'].forEach(k=>hoverCard.style.removeProperty(k));hoverCard=null}
-function leave(){pointer.x=pointer.y=-2000;pointer.nx=pointer.ny=0;resetTilt()}
+function leave(){pointer.x=pointer.y=-2000;pointer.nx=pointer.ny=0;lastPiece12=null;resetTilt()}
 function field(p,dt,force=1){
  const x=p.x-pointer.x,y=p.y-pointer.y,d=Math.max(1,Math.hypot(x,y));
  if(d<145){
@@ -3086,34 +3288,55 @@ function orb11(c,x,y,r,facet,col){
  c.lineWidth=.75;c.beginPath();c.arc(0,0,r*.89,.48,1.67);c.stroke();c.restore()
 }
 function cornerArt(el,index){
- const c=ornamentCanvas(el,'corner11',96,86);
- c.translate(5,2);cloud(c,51,59,39,'#ffd6882b',.5);
+ const group=document.createElement('span');
+ group.className='orn11 footArt12';group.setAttribute('aria-hidden','true');el.append(group);
+ // Независимые предметы с собственной областью наведения, иконки не закрывают кнопки.
+ function piece(kind,w,paint){
+  const hit=document.createElement('span');hit.dataset.piece=kind;group.append(hit);
+  const c=ornamentCanvas(hit,'piece12',w,44);
+  c.save();c.translate(w/2,40);paint(c);c.restore()
+ }
+ function candle(h){
+  piece('candle',22,c=>{c.scale(.79,.82);candle11(c,0,0,h)})
+ }
+ function gift(tone,h){
+  piece('gift',25,c=>{
+   const g=c.createLinearGradient(-10,-h,11,-1);g.addColorStop(0,tone);g.addColorStop(1,'#29132e');
+   c.fillStyle=g;c.fillRect(-9,-h,18,h);
+   c.fillStyle=tone;c.fillRect(-10,-h-1,20,4);
+   c.fillStyle='#ffda88';c.fillRect(-1.35,-h,2.7,h);
+   c.strokeStyle='#ffdc8d';c.lineWidth=1.2;
+   for(const s of [-1,1]){c.beginPath();c.ellipse(4*s,-h-3,4.6,2,s*-.46,0,TAU);c.stroke()}
+  })
+ }
  if(active==='winter'){
-  for(const [x,y,w,h,tone] of [[15,39,26,27,'#0e6262'],[33,46,30,22,'#ac2037']]){
-   const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,tone);g.addColorStop(1,'#23112a');
-   c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle=tone;c.fillRect(x-2,y,w+4,5);
-   c.fillStyle='#f9c96d';c.fillRect(x+w*.41,y,w*.15,h);
-   for(const s of [-1,1]){c.beginPath();c.ellipse(x+w*.48+s*5,y-3,6,2.8,s*.53,0,TAU);c.strokeStyle='#ffd575';c.lineWidth=1.4;c.stroke()}
-  }
+  gift('#168880',20);gift('#b9294a',15);candle(26);candle(16)
  }else if(active==='easter'){
-  c.strokeStyle='#daa95f';c.lineWidth=2;c.beginPath();c.arc(35,51,16,Math.PI,TAU);c.stroke();
-  for(let i=0;i<4;i++)nuanced(c,22+i*8,49+Math.sin(i*3)*4,5.4,8,['#fcffed',palette[i],palette[4]],i*.38-.6);
-  c.fillStyle='#925431';c.fill(new Path2D('M14 50H57L51 67H21Z'));
-  for(let i=0;i<6;i++){c.strokeStyle=i%2?'#ffcf83':'#c48446';c.lineWidth=1.6;c.beginPath();c.moveTo(15+i,51+i*2.8);c.lineTo(56-i,51+i*2.8);c.stroke()}
+  piece('basket',43,c=>{
+   c.strokeStyle='#daa95f';c.lineWidth=1.7;c.beginPath();c.arc(0,-14,14,Math.PI,TAU);c.stroke();
+   for(let i=0;i<3;i++)nuanced(c,-9+9*i,-15-(i%2)*4,4.5,6.6,['#fcffed',palette[i],palette[4]],i*.38-.45);
+   c.fillStyle='#803f25';c.fill(new Path2D('M-18 -14H18L13 0H-13Z'));
+   for(let i=0;i<5;i++){c.strokeStyle=i%2?'#ffcf83':'#c48446';c.beginPath();c.moveTo(-17+i,-13+i*2.7);c.lineTo(17-i,-13+i*2.7);c.stroke()}
+  });candle(22)
  }else if(active==='autumn'){
-  for(let i=0;i<7;i++){
-   c.save();c.translate(49,67);c.rotate(-1.07+i*.19);c.strokeStyle='#d2a15d';c.beginPath();c.moveTo(0,0);c.lineTo(0,-48);c.stroke();
-   for(let j=0;j<10;j++)nuanced(c,j%2?2:-2,-25-j*2,1.7,4.4,['#ffe7a4','#ab6124'],j%2?.46:-.46);c.restore()
-  }
-  for(let i=0;i<15;i++)berry(c,27+Math.sin(i*12)*10,54+Math.cos(i*8)*7,3.15);
-  lantern11(c,64,48,18);return
+  piece('wheat',40,c=>{
+   c.translate(5,0);c.scale(.75,.75);
+   for(let i=0;i<6;i++){
+    c.save();c.rotate(-.64+i*.17);c.strokeStyle='#d2a15d';c.beginPath();c.moveTo(0,0);c.lineTo(0,-44);c.stroke();
+    for(let j=0;j<9;j++)nuanced(c,j%2?2:-2,-23-j*2,1.8,4.5,['#ffe7a4','#ab6124'],j%2?.46:-.46);c.restore()
+   }
+   for(let i=0;i<10;i++)berry(c,-12+Math.sin(i*12)*9,-11+Math.cos(i*8)*7,3)
+  });
+  piece('lamp',38,c=>lantern11(c,0,-15,15))
  }else if(active==='halloween'){
-  c.save();c.translate(36,48);drawSprite(c,'halloween',index,24);c.restore()
- }else if(active==='lunar')return;
- candle11(c,66,67,27);candle11(c,78,67,18);
- if(active==='summer'||active==='birthday'){
-  candle11(c,52,67,32);
-  for(let i=0;i<13;i++)star(c,24+Math.sin(i*6.67)*19,42+Math.cos(i*3)*23,i%4===0?3:1,'#ffda8d')
+  piece('pumpkin',45,c=>{c.translate(0,-17);drawSprite(c,'halloween',index,20)});candle(22)
+ }else if(active==='lunar'){
+  piece('lantern',36,c=>lantern11(c,0,-25,12));candle(18)
+ }else{
+  piece(active==='birthday'?'ball':'sun',34,c=>{
+   if(active==='birthday')orb11(c,0,-13,11,false,palette[0]);
+   else{cloud(c,0,-16,16,'#ffb32e72');star(c,0,-16,10,'#ffe196');star(c,10,-29,3,'#ffeba0')}
+  });candle(26);candle(16)
  }
 }
 function paintTrim(el){
@@ -3167,7 +3390,7 @@ function paintTrim(el){
   for(let i=0;i<count;i++){
    const x=head?(i+.5)*w/count:i===0?19:w-19;
    const pc=ornamentCanvas(el,'hang11',54,86),s=pc.canvas;
-   s.style.left=x-27+'px';s.style.top=y(x)-10+'px';s.style.setProperty('--delay',-rand()*5+'s');
+   s.dataset.piece=lunar?'lantern':party?'ball':(i+ix+variant)%2?'flake':'bauble';s.style.left=x-27+'px';s.style.top=y(x)-10+'px';s.style.setProperty('--delay',-rand()*5+'s');
    pc.translate(27,0);pc.strokeStyle='#ffe5a0be';pc.lineWidth=.9;pc.beginPath();pc.moveTo(0,0);pc.lineTo(0,22);pc.stroke();
    if(head){pc.translate(0,-3);pc.scale(.46,.46)}
    if(lunar)lantern11(pc,0,31,16);
@@ -3175,7 +3398,7 @@ function paintTrim(el){
    else orb11(pc,0,31,party?15:11,winter,(party?[palette[0],'#ecbe64']:['#dd4360','#58c5d5','#e7ac4a'])[(i+ix+variant)%(party?2:3)])
   }
  }
- if(!head&&w>178&&!lunar)cornerArt(el,ix)
+ if(!head&&w>178)cornerArt(el,ix)
 }
 function adorn(){
  const targets=$$('header,.card,.banner,.account section.panel,.login,.panel:not(.tabs):not(.account *):not(.row)');
@@ -3186,22 +3409,55 @@ function adorn(){
  })
 }
 const trimmed11=new Set();
+let lastPiece12=null;
 function interactTrim(ev,click=false){
- const el=ev.target.closest?.('[data-trim]');if(!el||dialog.open)return;
- for(const n of el.querySelectorAll(':scope>.hang11,:scope>.corner11')){
-  if(n.hidden)continue;
-  const r=n.getBoundingClientRect(),x=r.left+r.width*.5,y=r.top+r.height*.46,d=Math.hypot(ev.clientX-x,ev.clientY-y);
-  if(d>57)continue;
-  if((active==='birthday'&&n.matches('.hang11')&&d<21)||(click&&active==='halloween'&&n.matches('.corner11')&&d<33)){
-   n.hidden=true;if(!still)burst(x,y,active==='birthday'?gold11:['#ff8431','#ffc572','#ff4e21'],48,active==='birthday');
-   setTimeout(()=>{if(n.isConnected)n.hidden=false},3600);return true
-  }
-  if(!click&&!still&&n.matches('.hang11')&&!n.swing){
-   const a=clamp(speedX*.022+(ev.clientX<x?10:-10),-32,32);
-   n.swing=n.animate([0,a,-a*.66,a*.38,-a*.2,0].map(v=>({transform:'rotate('+v+'deg)'})),{duration:1540,easing:'ease-in-out'});
-   n.swing.onfinish=()=>n.swing=null
-  }
+ const el=ev.target.closest?.('[data-trim]');
+ if(!el||dialog.open||ev.target.closest('button,input,textarea,select,summary,label,a:not(.card)')){
+  lastPiece12=null;return false
  }
+ const x=ev.clientX,y=ev.clientY;
+ let hit=null,best=Infinity;
+ for(const node of el.querySelectorAll(':scope>.hang11,:scope>.footArt12>[data-piece]')){
+  const b=node.getBoundingClientRect();
+  if(!b.width||!b.height)continue;
+  const hung=node.matches('.hang11'),head=el.tagName==='HEADER';
+  const cx=b.left+b.width*.5,cy=b.top+b.height*(hung?(head?.14:.37):.59);
+  const dx=(cx-x)/(hung?(head?13:19):b.width*.5+2);
+  const dy=(cy-y)/(hung?(head?12:active==='lunar'?27:18):b.height*.43);
+  const d=dx*dx+dy*dy;
+  if(d<=1&&d<best){best=d;hit={node,cx,cy,hung}}
+ }
+ if(!hit){lastPiece12=null;return false}
+ const {node,cx,cy,hung}=hit,art=hung?node:node.firstElementChild;
+ const kind=node.dataset.piece||'pendant',now=performance.now();
+ if(!click&&(node===lastPiece12||now-(node.touched12??-1000)<450))return false;
+ lastPiece12=node;node.touched12=now;
+ const pop=kind==='ball',warm=['lamp','lantern','pumpkin','candle','sun'].includes(kind);
+ const confetti=pop||kind==='gift',colour=kind==='pumpkin'?['#ff622a','#ffd16b','#ff3527']:
+  warm?['#ffdc84','#ffac53','#fff1ba']:confetti?gold11:palette.slice(0,3);
+ if(!still){
+  const n=pop?37:click?26:confetti?12:7;
+  burst(cx,cy,colour,n,confetti);
+  if(!confetti)for(const p of sparks.slice(-n)){
+   p.vx*=click?.54:.27;p.vy=-Math.abs(p.vy)*.57-18;p.r*=.62;p.decay=1.45
+  }
+  sceneDirty=true
+ }
+ art.getAnimations().forEach(a=>a.cancel());
+ if(still)art.animate([{filter:'brightness(1.7)'},{filter:'none'}],{duration:270});
+ else if(pop)art.animate([
+  {transform:'scale(1)'},{offset:.08,transform:'scale(1.2)',opacity:1,filter:'brightness(2)'},
+  {offset:.12,transform:'scale(.02)',opacity:0},{offset:.76,opacity:0,transform:'scale(.02)'},
+  {transform:'scale(1)',opacity:1}],{duration:1750,easing:'ease-out'});
+ else if(hung||kind==='lantern'||kind==='wheat'){
+  const angle=(click?26:15)*(cx>x?1:-1);
+  art.animate([0,1,-.72,.46,-.22,0].map(v=>({transform:'rotate('+v*angle+'deg)',filter:'brightness('+(1+.55*Math.abs(v))+')'})),{duration:1320,easing:'ease-in-out'})
+ }else if(kind==='gift'||kind==='basket'){
+  art.animate([{transform:'none'},{transform:'translateY('+(click?-18:-10)+'px) rotate(-8deg)'},{transform:'rotate(6deg)'},{transform:'translateY(-4px)'},{transform:'none'}],{duration:540,easing:'ease-out'})
+ }else{
+  art.animate([{filter:'none'},{offset:.24,filter:'brightness(1.85) drop-shadow(0 0 6px #ff9837)',transform:'scale(1.09,1.2)'},{filter:'none',transform:'none'}],{duration:click?1000:720})
+ }
+ return click
 }
 
 // Проверка прав всегда использует роль из profiles. Локальный просмотр не меняет чужие страницы.
@@ -3281,7 +3537,7 @@ function huntData(){
 const shelters={
  '':'#about .grid > .card,.hero .pulse,.hero .actions .btn',
  projects:'.banner,#feed .card',news:'#feed .newsRow',plans:'.plan',
- support:'.split .panel',team:'.grid .card',faq:'details,.faqHelp',
+ support:'.split .panel',team:'.grid .card',help:'details,.faqHelp',faq:'details,.faqHelp',
  account:'.login,.account .tabs,.account > .stack > section.panel'
 };
 function clearNests(){
@@ -3366,7 +3622,7 @@ function hunt(){
  meter.innerHTML=icon('egg')+'<b>'+count+'/10</b>';
  meter.title='Пасхальная охота';meter.setAttribute('aria-label','Пасхальная охота · '+count+' из 10');
  if(route==='account'&&user&&section!=='profile')return;
- const slots=eggSlots.filter(s=>s.page===route);
+ const slots=eggSlots.filter(s=>s.page===(route==='help'?'faq':route));
  if(!slots.length||slots.every(s=>bits&(1<<(s.id-1))))return;
  const nodes=[...main.querySelectorAll(shelters[route])];
  if(!nodes.length)return;
@@ -3482,7 +3738,7 @@ function loop(t){
  if(still&&!sceneDirty&&!rockets.length&&!sparks.length&&!floaters.some(p=>p.dead||(active==='halloween'&&p.enter<1)))return;
  sceneDirty=false;
  pointer.ax+=(pointer.nx-pointer.ax)*dt*3.1;pointer.ay+=(pointer.ny-pointer.ay)*dt*3.1;
- paintOrbit(still?0:t);starField(still?0:t,dt);seasonFrame(front,still?0:t,dt);
+ if(!still)orbitClock12+=dt*1000;paintOrbit(orbitClock12);starField(still?0:t,dt);seasonFrame(front,still?0:t,dt);
 
 }
 function atmosphere(){
@@ -3510,7 +3766,7 @@ function atmosphere(){
  addEventListener('resize',()=>{clearTimeout(timeout);timeout=setTimeout(()=>{
   resizeSky();decorate(document)
  },100)});
- addEventListener('scroll',()=>{sceneDirty=true;resetTilt();for(const b of banks.values())b.hoverUntil=0},{passive:true});
+ addEventListener('scroll',()=>{sceneDirty=true;resetTilt()},{passive:true});
  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frameId);if(!document.hidden){switchSeason();sceneDirty=true;frameId=requestAnimationFrame(loop)}});
  let stamp=calendar()+yearVariant();
  function checkCalendar(){
@@ -3674,7 +3930,7 @@ async function sync6(){
  try{
  const b=await rpc6('achievements');
  if(seq!==serial6)return;
- if(!b||b.badges?.length!==30)throw Error('catalog');
+ if(!Array.isArray(b?.badges)||!Array.isArray(b?.collection)||!Array.isArray(b?.items))throw Error('catalog');
  book6=easterLabels(b);statsError=false;
  b.badges.filter(x=>x.earned).forEach(remember6);b.collection.forEach(remember6)
  }catch{if(seq!==serial6)return;statsError=true}
@@ -3693,8 +3949,8 @@ function unavailable6(){
 function badgeView(){
  if(!book6)return unavailable6();
  const all=book6.badges,unlocked=all.filter(b=>b.earned).length;
- return `<div class="stack"><div class="row between"><b>Общий прогресс</b><strong class="score">${unlocked} / 30</strong></div>
- <progress class="bar6" value="${unlocked}" max="30" aria-label="Открытые достижения"></progress>
+ return `<div class="stack"><div class="row between"><b>Общий прогресс</b><strong class="score">${unlocked} / ${all.length}</strong></div>
+ <progress class="bar6" value="${unlocked}" max="${Math.max(1,all.length)}" aria-label="Открытые достижения"></progress>
  <div class="filters6">${Object.entries(categories).map(([v,n])=>`<button class="choice" data-filter="${v}" aria-pressed="${v===filter6}">${n} · ${v==='all'?all.length:all.filter(item=>item.area===v).length}</button>`).join('')}</div>
  ${statsError?unavailable6():''}
  <div class="tiles6">${all.filter(b=>filter6==='all'||filter6===b.area).map(b=>{
@@ -3806,6 +4062,7 @@ function route6(){
  if(['inbox','help'].includes(section))tickets6()
  }
  if(route==='team')roster7()
+ if((route==='help'||route==='faq')&&user&&profile&&!profile.blocked)tickets6()
  if(route==='plans')prices6();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){prices6();refreshHistory();sync6()}});
@@ -3820,9 +4077,9 @@ function render(){
  if(section==='buy'&&parts[2])selectedDays=byDays(parts[2]).days;
  if(lastPath!==location.hash){authMode=parts[1]==='register'?'register':'login';newsCount=6;lastPath=location.hash}
  if(dialog.open)dialog.close();setMenu(false);
- $$('#nav a,#accountLink').forEach(a=>{if(a.hash==='#/'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $$('#nav a,#accountLink,#give12').forEach(a=>{if(a.hash==='#/'+(route==='faq'?'help':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title=route?titles[route]+' — Novaria Studio':'Novaria Studio — Создаём. Развиваем. Воплощаем.';
- main.innerHTML=({'':home,projects,news,support,plans,team,faq,account})[route]();
+ main.innerHTML=({'':home,projects,news,help:faq,support,plans,team,faq,account})[route]();
  decorate(main);
  clockMail11();if($('#resend11'))$('#resend11').onclick=resendMail11;
  if(route==='news'||route==='projects')loadContent();
@@ -3837,6 +4094,7 @@ document.addEventListener('click',a=>{
  if(mode){if(confirmation11)forgetMail11();authMode=mode;authNotice='';render();return}
  if(n){$('#sum').value=n;recalc();return}
  switch(act){
+ case 'cancelOrder':confirmOrderCancel11(t.dataset.order);break;
  case 'versions':modal('История версий','<div id="releases11">'+historyMarkup()+'</div>');refreshHistory();break;
  case 'about':$('#about').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});break;
  case 'pulse':pulse();break;
