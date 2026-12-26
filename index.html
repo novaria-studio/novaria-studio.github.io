@@ -1179,9 +1179,7 @@ function bindTeam(){
   const stamp=++seq;
   rows=[];out.textContent='Загружаем игроков…';
   try{
-   let query=db.from('admin_players').select('id,nickname,role,access_until,banned');
-   if(term)query=query.ilike(term.includes('@')?'email':'nickname','%'+term.replace(/[\\%_*]/g,'\\$&')+'%');
-   const data=await request(query.order('created_at',{ascending:false}).order('id').range(page*limit,(page+1)*limit));
+   const data=await request(db.rpc('list_admin_players',{p_term:term,p_offset:page*limit,p_limit:limit+1}));
    if(!live()||seq!==stamp)return;
    if(!data.length&&page){page--;return load()}
    if(!data.length){out.textContent='Игроки не найдены.';return}
@@ -1194,7 +1192,8 @@ function bindTeam(){
    rows=list.map(m=>({...m,blocked:Boolean(m.banned||flags.find(f=>f.id===m.id)?.blocked),
     granted:grants.data?.some(g=>g.user_id===m.id)}));
    out.innerHTML=(grants.error?'<small>Данные об индивидуальном доступе недоступны.</small>':'')+rows.map(memberRow).join('')+
-    (page||data.length>limit?`<div class="row between"><button class="choice" data-page="-1" ${page?'':'disabled'}>Назад</button><small>Страница ${page+1}</small><button class="choice" data-page="1" ${data.length>limit?'':'disabled'}>Далее</button></div>`:'');
+    (page||data.length>limit?`<div class="row between"><button class="choice" data-page="-1"
+ ${page?'':'disabled'}>Назад</button><small>Страница ${page+1}</small><button class="choice" data-page="1" ${data.length>limit?'':'disabled'}>Далее</button></div>`:'');
    findSurfaces()
   }catch{if(live()&&seq===stamp)out.innerHTML='Не удалось загрузить игроков. <button class="textlink fit" data-page="0">Повторить</button>'}
  }
