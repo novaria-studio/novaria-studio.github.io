@@ -28,15 +28,15 @@ function today6(d=new Date()){
  return new Date(parts[0],parts[1]-1,parts[2],12);
 }
 function edition6(){const d=today6();return d.getFullYear()-(d.getMonth()===0?1:0)}
-// ММДД, ММДД, скидка в процентах. Обе границы включены. См. migration_008_events.sql.
+// Границы включены, ММДД. Ставки по срокам в defaultRates и migration_011.
 const eventWindows={
- winter:[1220, 110, 20],
- lunar:[201, 214, 10],
- easter:[410, 424, 10],
- summer:[625, 709, 10],
- autumn:[918, 1002, 10],
- birthday:[1015, 1022, 35],
- halloween:[1025, 1105, 20]
+ winter:[1220, 110],
+ lunar:[201, 214],
+ easter:[410, 424],
+ summer:[625, 709],
+ autumn:[918, 1002],
+ birthday:[1015, 1022],
+ halloween:[1025, 1105]
 };
 function calendar(d=today6()){
  const day=(d.getMonth()+1)*100+d.getDate();
@@ -373,7 +373,54 @@ footer .brand{font-size:.95rem}
 .effectsList .choice{padding:13px 10px;font-size:.88rem;line-height:1.45}
 .effectsList .choice:first-child{grid-column:span 2}
 .effectsList .choice[aria-pressed=true]{background:rgba(var(--a),.24);border-color:var(--accent)}
-.snow,.primary .snow{pointer-events:none;position:absolute;top:-11px;left:-2px;height:29px;width:calc(100% + 4px);filter:drop-shadow(0 1px 3px #1f074d55);z-index:3}
+#scenery{position:fixed;left:0;bottom:0;width:100%;z-index:-1;pointer-events:none}
+.trim11,.orn11{position:absolute;pointer-events:none;z-index:3;display:block;max-width:none;user-select:none}
+canvas.snow,.primary canvas.snow{position:absolute;left:0;top:-10px;width:100%;height:21px;pointer-events:none;filter:none}
+.leaves11{width:100%;height:40px;left:0;top:-23px}
+.web11{top:0;opacity:.81}
+.web11.west{left:0}.web11.east{right:0;transform-origin:top right}
+.swag11{left:0;top:-10px}
+.corner11{bottom:-22px;right:-16px;transform-origin:bottom right}
+.hang11{transform-origin:50% 0}
+header .hang11{opacity:.9}
+html[data-season=winter] .award6{overflow:visible}
+html[data-season=lunar] :is(.card,.banner,.account section.panel,.login){box-shadow:inset 0 0 0 4px #160a1833,inset 0 0 0 5px #fcc85a42,0 6px 26px #05020a66;border-color:#ffc55b77}
+html:not([data-season=stars]) .account section.panel>h2,html:not([data-season=stars]) .login>.brand{padding-inline:14px}
+html:not([data-season=stars]) .plan{padding-top:46px}
+html:not([data-season=stars]) .banner{padding-top:46px}
+html:not([data-season=stars]) .account section.panel,html:not([data-season=stars]) .login{padding-block:42px}
+html:not([data-season=stars]) .account section.panel{min-width:0}
+html[data-season=halloween] .primary:after{display:none}
+html[data-season=birthday] .corner11{filter:drop-shadow(0 0 8px #fbc36b38)}
+.saleGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.saleGrid label{min-width:0}.saleGrid output{font-size:1.04rem;color:var(--lilac);font-weight:700}
+#seasonSale{padding:21px;border-radius:16px;border:1px solid var(--line);background:#0b081852}
+.drop11{position:relative;text-align:center;place-items:center;gap:14px;cursor:pointer;padding:28px 16px;border-radius:16px;border:1px dashed var(--lilac);background:rgba(var(--a),.06)}
+.drop11 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop11.over,.drop11:focus-within{box-shadow:0 0 0 3px rgba(var(--a),.4);background:rgba(var(--a),.16)}
+#publish11 progress{accent-color:var(--lilac);width:100%}
+#dossier11 summary,#releases11 summary{cursor:pointer;color:var(--lilac);font-weight:bold;padding-block:6px}
+#filters11 [aria-pressed=true]{border-color:var(--accent);background:rgba(var(--a),.16)}
+#filters11{gap:9px}.meta button{font:inherit;color:inherit}
+#variations [data-v]{white-space:normal;line-height:1.3}
+#releases11 .newsText{white-space:pre-wrap}
+@media(max-width:680px){
+ .saleGrid{gap:7px}.saleGrid input{padding:10px 6px}.saleGrid label,.saleGrid output{font-size:.84rem}
+ #seasonSale{padding:14px 10px}.corner11{transform:scale(.75);right:-5px;bottom:-13px}
+ header .hang11{display:none}
+ html:not([data-season=stars]) .account section.panel>h2{font-size:1.12rem}
+ #scenery{opacity:.69}
+}
+.confirm11{padding:clamp(14px,3vw,22px);border:1px solid #6be6ca68;border-radius:20px;background:linear-gradient(140deg,#16434099,#1c17335c 90%);box-shadow:inset 0 1px #b1ffed24;outline-offset:3px}
+.confirm11 h2{color:#a1f7dc;display:flex;align-items:center;gap:10px;font-size:1.32rem;line-height:1.25}
+.confirm11 h2 svg{flex:none}
+.confirm11 p{margin:12px 0 0;color:#e3e3ef;line-height:1.6;overflow-wrap:anywhere}
+.confirm11 bdi{font-weight:700;color:#fff;overflow-wrap:anywhere}
+.confirm11 .btn{white-space:normal;height:auto;line-height:1.4;padding:12px;flex-wrap:wrap;gap:3px;text-align:center}
+.confirm11 .btn:disabled{opacity:.82}
+#seconds11{font-variant-numeric:tabular-nums;white-space:nowrap;color:#a1f7dc}
+.adminLabel11{grid-column:1/-1;color:var(--muted);font-size:.84rem;font-weight:600;letter-spacing:.03em;padding:13px 10px 4px;border-top:1px solid #ffffff20}
+
 [data-season=winter] .card,[data-season=autumn] .card{padding-top:10px}
 [data-season=winter] .plan,[data-season=autumn] .plan{padding-top:42px}
 
@@ -609,6 +656,7 @@ html #planet{filter:none}
 </head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="scenery" aria-hidden="true"></canvas>
 <header><div class="wrap top">
 <a href="#/" class="brand" id="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsIiB4Mj0iLjI4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZjZjVmZiIvPjxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjZDVhY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODYyN2ViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Im0iIHgyPSIuOSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjMTgxZmYiLz48c3RvcCBvZmZzZXQ9Ii42MyIgc3RvcC1jb2xvcj0iIzhlMzVmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzOTlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjbCkiIGQ9Ik00IDQ3VjdoMTB2MzN6bTI5LTM1IDEwLTZ2NDBIMzN6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQgN2gxMmwyNyAzOUgzMXoiLz48cGF0aCBmaWxsPSIjZWZkNWZmIiBkPSJNNCA3aDEybDEzIDE5TDE1IDl6Ii8+PHBhdGggZmlsbD0iI2ZiZWNmZiIgZD0ibTQzIDAgMS44IDYuMUw1MSA4bC02LjIgMS43TDQzIDE2bC0yLTYuM0wzNSA4bDYtMS45eiIvPjwvc3ZnPgo=" draggable="false">Novaria Studio</a>
 <nav id="nav" aria-label="Основное меню"></nav>
@@ -694,6 +742,7 @@ document.addEventListener('contextmenu',ev=>{
  if(!ev.target.closest?.('input,textarea,[data-copyable]'))ev.preventDefault()
 },true);
 document.addEventListener('dragstart',ev=>ev.preventDefault(),true);
+document.addEventListener('copy',ev=>{if(!ev.target.closest?.('input,textarea,[data-copyable]'))ev.preventDefault()});
 document.addEventListener('keydown',ev=>{
  if(ev.key==='Escape')setMenu(false);
  const key=ev.code?.startsWith('Key')?ev.code.slice(3):ev.key.toUpperCase();
@@ -734,6 +783,217 @@ $('#logo').onclick=event=>{
 };
 const releaseBase='https://github.com/'+STUDIO.repo+'/releases';
 let installer=releaseBase+'/latest/download/'+encodeURIComponent(STUDIO.installer), releaseMeta='';
+const bucket11='novaria-installers',chunk11=6*1024*1024;
+const mb11=size=>(size/1048576).toLocaleString('ru-RU',{maximumFractionDigits:2})+' МБ';
+let history11=[],releaseSeq=0,publishing11=false;
+function validLink11(link){
+ try{
+  const uri=new URL(link);
+  return uri.protocol==='https:'&&!uri.username&&!uri.password&&uri.pathname.toLowerCase().endsWith('.exe')
+ }catch{return false}
+}
+function historyMarkup(){
+ return history11.length?history11.map(r=>`<details class="info"><summary>${e(r.version)} · ${e(new Date(r.published_at).toLocaleDateString('ru-RU'))}${r.size_bytes?' · '+mb11(r.size_bytes):''}${r.active?' · Текущая версия':''}</summary>
+ <p class="newsText">${e(r.notes||'Список изменений не указан.')}</p>
+ <a class="textlink" target="_blank" rel="noopener" href="${e(r.url)}">Скачать версию ${e(r.version)}</a></details>`).join(''):`<a href="${releaseBase}" target="_blank" rel="noopener">Открыть архив на GitHub</a>`
+}
+function applyHistory(list){
+ if(!Array.isArray(list))return false;
+ history11=list.filter(r=>validLink11(r.url));
+ const current=history11.find(r=>r.active);
+ if(current){
+  installer=current.url;releaseMeta=current.version+(current.size_bytes?' · '+mb11(current.size_bytes):'');
+  updateRelease();
+  for(const a of $$('[data-installer]'))a.href=installer
+ }
+ if($('#releases11'))$('#releases11').innerHTML=historyMarkup();
+ return !!current
+}
+async function refreshHistory(){
+ if(!db)return;
+ const seq=++releaseSeq;
+ try{const rows=await rpc6('release_history');if(seq===releaseSeq)applyHistory(rows)}catch{}
+}
+function releasesPanel(){
+ return `<form id="publish11" class="stack">
+ <label class="drop11">${icon('down')}<strong>Перетащи сюда установщик .exe</strong>
+ <span class="choice">Выбрать файл Novaria Launcher Setup.exe</span>
+ <input type="file" accept=".exe" aria-label="Выбрать установщик"><small id="picked11">Файл не выбран</small></label>
+ <label>Версия<input name="version" placeholder="0.3.4-alpha" required maxlength="64" autocomplete="off"></label>
+ <label>Что нового (список изменений)<textarea name="notes" rows="5" required maxlength="4000" placeholder="Каждое изменение с новой строки"></textarea></label>
+ <progress hidden max="100" value="0" aria-label="Загрузка установщика"></progress>${statusBox}
+ <button class="btn primary" ${publishing11?'disabled':''}>Опубликовать обновление</button></form>
+ <h3>История версий</h3><div id="releases11">${historyMarkup()}</div>`
+}
+async function verifyInstaller(file){
+ if(!file||!file.name.toLowerCase().endsWith('.exe')||file.size<64)throw Error('file');
+ const head=new DataView(await file.slice(0,64).arrayBuffer()),pos=head.getUint32(60,true);
+ if(head.getUint16(0,true)!==0x5a4d||pos<64||pos+24>file.size)throw Error('file');
+ const pe=new DataView(await file.slice(pos,pos+24).arrayBuffer());
+ if(pe.getUint32(0,true)!==0x4550||!(pe.getUint16(22,true)&2)||(pe.getUint16(22,true)&8192))throw Error('file')
+}
+async function upload11(file,uid,id,progress){
+ const path=uid+'/'+id+'/Novaria-Launcher-Setup.exe';
+ const project=new URL(SUPABASE_PROJECT_URL),origin=project.origin.replace('.supabase.co','.storage.supabase.co');
+ const endpoint=origin+'/storage/v1/upload/resumable';
+ async function send(url,method,headers={},body){
+  const session=(await request(db.auth.getSession())).session;
+  if(!session||session.user.id!==uid||user?.id!==uid||!canPreview())throw Error('access');
+  const r=await fetch(url,{method,headers:{authorization:'Bearer '+session.access_token,apikey:SUPABASE_ANON_KEY,'Tus-Resumable':'1.0.0',...headers},body,redirect:'error',signal:AbortSignal.timeout(120000)});
+  if(!r.ok)throw Error(String(r.status));return r
+ }
+ const meta=Object.entries({bucketName:bucket11,objectName:path,contentType:'application/octet-stream',cacheControl:'31536000'}).map(([k,v])=>k+' '+btoa(v)).join(',');
+ const created=await send(endpoint,'POST',{'Upload-Length':String(file.size),'Upload-Metadata':meta});
+ const location=created.headers.get('Location');if(!location)throw Error('location');
+ const link=new URL(location,endpoint);
+ if(![origin,project.origin].includes(link.origin)||!link.pathname.startsWith('/storage/v1/upload/resumable/'))throw Error('location');
+ let offset=0,retries=0;
+ while(offset<file.size){
+  try{
+   const end=Math.min(offset+chunk11,file.size);
+   const res=await send(link.href,'PATCH',{'Upload-Offset':String(offset),'Content-Type':'application/offset+octet-stream'},file.slice(offset,end));
+   if(Number(res.headers.get('Upload-Offset'))!==end)throw Error('offset');
+   offset=end;retries=0
+  }catch(err){
+   if(['access','401','403','413','400'].includes(err.message)||++retries>3)throw err;
+   await new Promise(resolve=>setTimeout(resolve,750*retries));
+   const res=await send(link.href,'HEAD'),next=Number(res.headers.get('Upload-Offset'));
+   if(!Number.isSafeInteger(next)||next<offset||next>file.size)throw err;offset=next
+  }
+  progress(Math.floor(100*offset/file.size))
+ }
+}
+function bindReleases(){
+ const f=$('#publish11');if(!f||!canPreview())return;
+ const drop=f.querySelector('.drop11'),pick=f.querySelector('[type=file]'),btn=f.querySelector('button'),bar=f.querySelector('progress'),msg=f.querySelector('.status');
+ let file,upload;
+ function select(files){
+  if(publishing11)return;
+  file=files?.length===1?files[0]:null;upload=null;bar.hidden=true;
+  f.querySelector('small').textContent=file?file.name+' · '+mb11(file.size):'Выбери один файл .exe';
+  feedback(msg,'')
+ }
+ pick.onchange=()=>select(pick.files);
+ drop.ondragover=ev=>{ev.preventDefault();drop.classList.add('over')};
+ drop.ondragleave=()=>drop.classList.remove('over');
+ drop.ondrop=ev=>{ev.preventDefault();drop.classList.remove('over');select(ev.dataTransfer.files)};
+ f.onsubmit=async ev=>{
+  ev.preventDefault();if(!canPreview()||publishing11)return;
+  const uid=user.id,version=f.elements.version.value.trim(),notes=f.elements.notes.value.trim();
+  if(!/^\d+\.\d+\.\d+(?:-\w+(?:\.\w+)*)?$/.test(version)||!notes)return feedback(msg,'Укажи версию вида 0.3.4-alpha и список изменений.',true);
+  if(history11.some(r=>r.version.toLowerCase()===version.toLowerCase()))return feedback(msg,'Эта версия уже опубликована.',true);
+  publishing11=true;for(const el of f.elements)el.disabled=true;
+  try{
+   await verifyInstaller(file);
+   if(!upload){
+    const id=crypto.randomUUID();bar.hidden=false;bar.value=0;feedback(msg,'Загружаем установщик…');
+    await upload11(file,uid,id,pct=>{bar.value=pct;feedback(msg,'Загружено '+pct+'%')});upload=id
+   }
+   if(!canPreview()||user.id!==uid)throw Error('access');
+   feedback(msg,'Проверяем размер и публикуем…');
+   const list=await rpc6('publish_launcher',{p_upload:upload,p_version:version,p_notes:notes,p_size:file.size});
+   ++releaseSeq;if(!applyHistory(list)||!history11.some(r=>r.version===version))throw Error('publish');
+   f.reset();file=null;upload=null;bar.hidden=true;f.querySelector('small').textContent='Файл не выбран';
+   feedback(msg,'Опубликована версия '+version);notify('Лаунчер '+version+' опубликован');priceChannel?.postMessage('releases')
+  }catch(err){
+   const reason=err.code==='23505'?'Эта версия уже опубликована.':err.code==='42501'||['403','access','401'].includes(err.message)?'Проверь права администратора и авторизацию.':
+    err.message==='file'?'Выбери установщик Windows в формате .exe.':err.message==='413'?'Установщик превышает лимит файла Supabase Storage.':'Публикация не подтверждена. Проверь сеть, лимит Storage и миграцию 011.';
+   feedback(msg,reason,true);if(!f.isConnected)notify(reason);refreshHistory()
+  }finally{publishing11=false;for(const el of f.elements)el.disabled=false;const b=$('#publish11 button');if(b)b.disabled=false}
+ };
+ refreshHistory()
+}
+const labels11={xss:'Подозрение на XSS',sql:'Подозрение на SQL-инъекцию',scanner:'Признаки сканера',brute:'Частые попытки входа',login_failed:'Неудачный вход',rate_limit:'Ограничение запросов'};
+const sent11=new Map();
+function signal11(kind){
+ if(!db||Date.now()-(sent11.get(kind)||0)<2000)return;
+ sent11.set(kind,Date.now());rpc6('security_signal',{p_kind:kind}).catch(()=>{})
+}
+function danger11(value){
+ const text=String(value).normalize('NFKC');
+ if(/<\s*(script|iframe|object|embed)\b|<[^>]+\son[a-z]+\s*=|javascript\s*:\s*(?:alert|eval|fetch)\s*\(/i.test(text))return 'xss';
+ if(/\bunion\s+(?:all\s+)?select\b|;\s*(?:drop|truncate)\s+table\b|['"]\s*(?:or|and)\s+\d+\s*=\s*\d+/i.test(text))return 'sql';
+ if(/\b(?:owasp[\s_-]*zap|zaproxy|sqlmap|nikto)\b/i.test(text))return 'scanner';
+ return ''
+}
+function guard11(ev){
+ const f=ev.target;if(!(f instanceof HTMLFormElement))return;
+ let kind=danger11(navigator.userAgent);
+ if(!kind)for(const el of f.elements){
+  if(!['text','search','email','textarea','url'].includes(el.type)||el.name==='code'||el.name==='password'||el.name==='confirm')continue;
+  kind=danger11(el.value);if(kind)break
+ }
+ if(f.id==='auth'&&authMode==='login'&&Number(storage('blockedUntil11'))>Date.now())kind='brute';
+ if(!kind)return;
+ ev.preventDefault();ev.stopImmediatePropagation();signal11(kind);
+ const msg=kind==='brute'?'Слишком много попыток. Повтори вход через минуту.':'Проверь данные формы. Запрос не отправлен.';
+ const box=f.querySelector('.status');if(box)feedback(box,msg,true);else notify(msg)
+}
+document.addEventListener('submit',guard11,true);
+document.addEventListener('invalid',ev=>{
+ const el=ev.target;if(!el.form||!['text','email','search','textarea'].includes(el.type)||el.name==='code')return;
+ const kind=danger11(el.value);if(kind)signal11(kind)
+},true);
+function authFailed11(err){
+ if(err.status===429){storage('blockedUntil11',Date.now()+60000);signal11('rate_limit');return}
+ if(err.code!=='invalid_credentials'&&!/invalid login credentials/i.test(err.message))return;
+ const now=Date.now(),first=Number(storage('trySince11'))||0;
+ if(now-first>60000){storage('trySince11',now);storage('tries11',0)}
+ const tries=Number(storage('tries11')||0)+1;storage('tries11',tries);
+ if(tries>=5){storage('blockedUntil11',now+60000);signal11('brute')}else signal11('login_failed')
+}
+function logRows(list){
+ return list.map(r=>`<article class="info"><div class="row between"><b>${e(labels11[r.action]||r.action)}${r.occurrences>1?' × '+Number(r.occurrences):''}</b><small>${e(time(r.created_at))}</small></div>
+ <small>${r.source==='server'?'Сервер':'Сигнал браузера'} · ${e(r.actor||(r.actor_id?'Аккаунт':r.source==='server'?'Система':'Гость'))}${r.player_id&&r.player_id!==r.actor_id?' → '+e(r.player||'Игрок'):''}</small>
+ ${r.detail?'<p>'+e(r.detail)+'</p>':''}</article>`).join('')||'<p>Событий пока нет.</p>'
+}
+function orderRow11(o){
+ return `<div class="info"><div class="row between"><b>${duration(o.days)} · ${rub(o.amount)}</b><span class="badge">${e(({paid:'Оплачен',pending:'Ожидает оплаты',cancelled:'Отменён'})[o.status])}</span></div>
+ <small>${e(time(o.created_at))} · <span data-copyable>${e(o.id)}</span></small></div>`
+}
+async function dossier11(id){
+ if(!canPreview())return;
+ modal('Досье игрока','<div id="dossier11" class="stack">Загрузка…</div>');
+ const box=$('#dossier11');
+ try{
+  const d=await rpc6('player_file',{p_user:id});if(!box.isConnected||!canPreview())return;
+  const p=d.profile;
+  box.innerHTML=`<div class="row between"><h3>${e(p.nickname)}</h3>${roleTag(p.role)}</div>
+  <p>${p.blocked?'Заблокирован':'Аккаунт активен'} · ${p.access_until?(Date.parse(p.access_until)>Date.now()?'Подписка до ':'Подписка истекла ')+e(time(p.access_until)):'Нет подписки'}</p>
+  ${d.grants.map(g=>'<small>'+e(prodTitle(g.slug))+' · '+(g.expires_at?e(time(g.expires_at)):'Бессрочный доступ')+'</small>').join('')}
+  <details open><summary>Покупки и заказы · ${d.orders.length}</summary>${d.orders.map(orderRow11).join('')||'<p>Заказов нет.</p>'}</details>
+  <details><summary>Достижения · ${d.badges.length}</summary>${d.badges.map(b=>'<p>'+e(b.title)+' · '+e(time(b.earned))+'</p>').join('')||'<p>Пока нет достижений.</p>'}</details>
+  <details><summary>Последние события</summary>${logRows(d.logs)}</details>`
+ }catch{box.textContent='Не удалось открыть досье. Проверь права и миграцию 011.'}
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-dossier]');if(btn&&canPreview()){ev.stopPropagation();dossier11(btn.dataset.dossier)}
+},true);
+function auditPanel11(orders){
+ const list=orders?[['','Все заказы'],['paid','Оплачены'],['pending','Ожидают оплаты'],['cancelled','Отменены']]:[['','Все события'],['server','Сервер'],['browser','Сигналы браузера']];
+ return `<p class="small">${orders?'Оплату подтверждает платёжный сервис.':'Сервер фиксирует изменения в базе. Сигналы браузера указывают на подозрительные запросы и могут быть ошибочными.'}</p>
+ <div class="row" id="filters11">${list.map(([v,label])=>`<button class="choice" data-kind="${v}" aria-pressed="${!v}">${label}</button>`).join('')}<button class="textlink" id="refresh11">Обновить</button></div>
+ <div id="rows11" aria-live="polite"></div><button hidden id="more11" class="btn fit">Показать ещё</button>`
+}
+function bindAudit11(orders){
+ const box=$('#rows11'),more=$('#more11');let kind='',before=null,page=0,stamp=0;
+ async function load(reset){
+  if(!canPreview())return;
+  const seq=++stamp;more.hidden=true;
+  if(reset){before=null;page=0;box.textContent='Загрузка…'}
+  try{
+   const data=await (orders?rpc6('purchases',{p_status:kind||null,p_page:page}):rpc6('audit',{p_before:before,p_source:kind||null}));
+   if(seq!==stamp||!box.isConnected||!canPreview())return;
+   if(reset)box.replaceChildren();
+   if(!data.length){if(reset)box.textContent='Здесь пока нет записей.';return}
+   box.insertAdjacentHTML('beforeend',orders?data.map(o=>`<div class="info"><button data-dossier="${e(o.user_id)}" class="textlink">${e(o.nickname)} · Открыть досье</button>${orderRow11(o)}</div>`).join(''):logRows(data));
+   page++;before=data.at(-1).id;more.hidden=data.length<(orders?25:40)
+  }catch{if(seq===stamp)box.textContent='Не удалось загрузить данные. Проверь права и миграцию 011.'}
+ }
+ $$('#filters11 [data-kind]').forEach(btn=>btn.onclick=()=>{kind=btn.dataset.kind;$$('#filters11 [data-kind]').forEach(el=>el.setAttribute('aria-pressed',String(el===btn)));load(true)});
+ $('#refresh11').onclick=()=>load(true);more.onclick=()=>load(false);load(true)
+}
+
 function updateRelease(){
  if(!$('#download'))return;
  $('#download').href=installer;$('#release').textContent=releaseMeta;
@@ -741,8 +1001,8 @@ function updateRelease(){
 async function loadRelease(){
  try{
  const res=await fetch('https://api.github.com/repos/'+STUDIO.repo+'/releases/latest',{signal:AbortSignal.timeout(8500)});
- if(!res.ok){if(res.status===404)installer=releaseBase;return}
- const d=await res.json(),assets=(d.assets||[]).filter(a=>a.state!=='new'&&a.browser_download_url?.startsWith(releaseBase+'/download/'));
+ if(history11.some(r=>r.active))return;if(!res.ok){if(res.status===404)installer=releaseBase;return}
+ const d=await res.json();if(history11.some(r=>r.active))return;const assets=(d.assets||[]).filter(a=>a.state!=='new'&&a.browser_download_url?.startsWith(releaseBase+'/download/'));
  const asset=assets.find(a=>a.name===STUDIO.installer)||assets.find(a=>/\.exe$/i.test(a.name)&&!/arm64|ia32|uninstall/i.test(a.name))||assets.find(a=>/launcher.*(?:x64.*)?\.zip$/i.test(a.name));
  installer=asset?asset.browser_download_url:releaseBase;
  releaseMeta=[d.tag_name,asset?.size?(asset.size/1048576).toLocaleString('ru-RU',{maximumFractionDigits:1})+' МБ':''].filter(Boolean).join('  ·  ');
@@ -761,7 +1021,7 @@ function home(){
  <h1>Novaria <span class="gradient">Studio</span></h1>
  <p class="motto">Создаём<b>.</b> Развиваем<b>.</b> Воплощаем<b>.</b></p>
  <div class="row actions"><a class="btn primary" id="download" href="${e(installer)}" target="_blank" rel="noopener">${icon('down')}Скачать лаунчер</a><a class="btn secondary" href="#/projects">${icon('pad')}Наши проекты</a></div>
- <div class="meta">${icon('win')}Windows 10 / 11 (x64)<span id="release">${e(releaseMeta)}</span><a class="midDot" href="${releaseBase}" target="_blank" rel="noopener">GitHub Releases</a></div>
+ <div class="meta">${icon('win')}Windows 10 / 11 (x64)<span id="release">${e(releaseMeta)}</span><button class="midDot textlink" data-act="versions">История версий</button></div>
  </div><button class="down" data-act="about" aria-label="О студии">${icon('chevron')}</button></section>
  <section class="about" id="about"><div class="wrap"><div class="lineTitle"><i></i><h2>О студии</h2><i></i></div><div class="grid">${dirs.map(([k,t,p,to],i)=>`<a class="card" href="#/${to}">${emblem(["castle","cpu","people"][i])}<div class="cardBody"><h3 class="heading">${t}</h3><p>${p}</p></div></a>`).join('')}</div></div></section>`
 }
@@ -784,7 +1044,7 @@ function newsCards(list){
 function projectCards(data){
  if(!data.length)return '<p>Для этого аккаунта пока нет доступных сборок. Если у тебя есть ключ, <a class="textlink" href="#/account/key">активируй его</a>.</p>';
  const seen=new Set();
- return '<div class="grid">'+data.filter(b=>{if(seen.has(b.slug))return false;seen.add(b.slug);return true}).map((b,i)=>`<article class="card">${emblem("castle")}<div class="cardBody stack"><small>${e(channels[b.channel]||'Сборка')} · ${e(b.version)}</small><h3>${e(b.title)}</h3><p>${e(b.description)}</p><div class="chips">${[b.mc_version,b.loader,Number(b.size_mb)>0?fmt(b.size_mb)+' МБ':''].filter(Boolean).map(x=>'<span class="badge">'+e(x)+'</span>').join('')}</div><div class="tail"><a class="btn" href="${e(installer)}" target="_blank" rel="noopener">${icon('down')}Скачать лаунчер</a></div></div></article>`).join('')+'</div>';
+ return '<div class="grid">'+data.filter(b=>{if(seen.has(b.slug))return false;seen.add(b.slug);return true}).map((b,i)=>`<article class="card">${emblem("castle")}<div class="cardBody stack"><small>${e(channels[b.channel]||'Сборка')} · ${e(b.version)}</small><h3>${e(b.title)}</h3><p>${e(b.description)}</p><div class="chips">${[b.mc_version,b.loader,Number(b.size_mb)>0?fmt(b.size_mb)+' МБ':''].filter(Boolean).map(x=>'<span class="badge">'+e(x)+'</span>').join('')}</div><div class="tail"><a class="btn" data-installer href="${e(installer)}" target="_blank" rel="noopener">${icon('down')}Скачать лаунчер</a></div></div></article>`).join('')+'</div>';
 }
 async function loadContent(){
  const node=$('#feed');if(!node)return;
@@ -857,7 +1117,7 @@ function memberRow(m,i){
  <button class="choice ${m.blocked?'':'danger10'}" data-op="${m.blocked?'unban':'ban'}">${m.blocked?'Разблокировать':'Заблокировать'}</button>
  </div>`:`<small class="row protected10">${icon('lock')}Защищено иерархией</small>`;
  return `<article class="info stack member10" data-row="${i}"><div class="row between"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>
- <small>Crowns Will Break · ${e(status)}${m.granted?' · Индивидуальный доступ':''}${m.blocked?' · Заблокирован':''}</small>${controls}</article>`
+ <small>Crowns Will Break · ${e(status)}${m.granted?' · Индивидуальный доступ':''}${m.blocked?' · Заблокирован':''}</small>${controls}<button type="button" class="textlink fit" data-dossier="${e(m.id)}">Досье / Активность</button></article>`
 }
 function bindTeam(){
  const form=$('#memberSearch'),out=$('#memberResult');
@@ -1000,11 +1260,12 @@ function purchaseMark(){
  return '<span class="purchaseMark'+(gold?' annualMark':'')+'" title="Подтверждённая покупка · '+title+'">'+icon(gold?'crown':'shield')+title+'</span>'
 }
 function plans(){
- const preview=previewEvent!=='auto',discount=offer(STUDIO.plans[0],preview).pct;
- const festive=discount?EVENTS[active]+' · Скидка '+discount+'% на все сроки':'';
+ const preview=previewEvent!=='auto',discount=Math.max(...STUDIO.plans.map(p=>offer(p,preview).pct));
+ const festive=discount?EVENTS[active]+' · Скидки до '+discount+'%':EVENTS[active];
+ const gain=Math.round((1-offer(byDays(365),preview).amount*30/(offer(byDays(30),preview).amount*365))*100);
 
- return page('Доступ к сборке','Выбери срок доступа к Crowns Will Break.',`${festive||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
- <article class="card plan stack"><div class="row between">${icon(k,'big')}${days===7?'':`<span class="badge">${days===365?'Выгода 45%':'Основной вариант'}</span>`}</div><h2>${name}</h2>${cost(p,preview)}<p>${duration(days)} · ${(price/days).toLocaleString('ru-RU',{maximumFractionDigits:2})} ₽ в день</p><ul>${benefits(days)}</ul>
+ return page('Доступ к сборке','Выбери срок доступа к Crowns Will Break.',`${discount||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
+ <article class="card plan stack"><div class="row between">${icon(k,'big')}${days===7?'':`<span class="badge">${days===365?(gain>0?'Выгода '+gain+'%':'На год'):'Основной вариант'}</span>`}</div><h2>${name}</h2>${cost(p,preview)}<p>${duration(days)} · ${(price/days).toLocaleString('ru-RU',{maximumFractionDigits:2})} ₽ в день</p><ul>${benefits(days)}</ul>
  <a class="btn ${days===30?'primary':''}" href="#/account/buy/${days}">Выбрать на ${duration(days)}</a></article>`}).join('')}</div>
  <div class="row between spaced"><p>Уже есть лицензионный ключ?</p><a class="btn" href="#/account/key">${icon('key')}Активировать ключ</a></div><p class="small spaced">Выгода за год округлена и рассчитана относительно 365 дней по цене 30-дневного доступа. Покупка Minecraft в стоимость не входит.</p>`);
 }
@@ -1067,6 +1328,54 @@ async function copyText(value,target){
 
 let db=null,user=null,profile=null,access=[],orders=[],invite=null,route='',section='profile',accountError='',authMode='login',loading=false,recovering=false,loadId=0;
 let authReady=false,configError='',authNotice='';
+let confirmation11=null,mailTimer11,mailBusy11=false;
+try{
+ const saved=JSON.parse(storage('signup11')||'null');
+ if(saved&&typeof saved.email==='string'&&saved.email.length<=254&&saved.email.includes('@')&&
+   Number.isFinite(saved.until)&&saved.until>Date.now()-900000&&saved.until<=Date.now()+60000)confirmation11=saved;
+ else storage('signup11',null)
+}catch{storage('signup11',null)}
+function forgetMail11(){
+ clearTimeout(mailTimer11);confirmation11=null;storage('signup11',null)
+}
+function rememberMail11(email){
+ confirmation11={email,until:Date.now()+60000};
+ storage('signup11',JSON.stringify(confirmation11))
+}
+function mailNotice11(){
+ return `<section class="confirm11 stack" id="confirm11" tabindex="-1" aria-labelledby="created11">
+ <div role="status"><h2 id="created11"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.3 3.3L17 8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Аккаунт создан!</h2>
+ <p>Мы отправили письмо со ссылкой подтверждения на <bdi dir="ltr">${e(confirmation11.email)}</bdi>. Откройте почту (проверьте папку «Спам») и перейдите по ссылке, иначе вход не сработает.</p></div>
+ <button type="button" class="btn" id="resend11" disabled><span>Отправить письмо повторно</span><span id="seconds11"></span></button>
+ <div class="status" role="status"></div>
+ <button type="button" class="btn primary" data-mode="login">Перейти ко входу</button>
+ <button type="button" class="textlink" data-mode="register">Указать другую почту</button></section>`
+}
+function clockMail11(){
+ clearTimeout(mailTimer11);
+ const btn=$('#resend11');if(!btn||!confirmation11||user)return;
+ const left=Math.max(0,Math.ceil((confirmation11.until-Date.now())/1000));
+ btn.disabled=mailBusy11||left>0||!db;
+ $('#seconds11').textContent=mailBusy11?'…':left?' · '+left+' с':'';
+ if(left)mailTimer11=setTimeout(clockMail11,Math.max(30,confirmation11.until-Date.now()-(left-1)*1000+5))
+}
+async function resendMail11(){
+ const pending=confirmation11;
+ if(user||!db||!pending||mailBusy11||pending.until>Date.now())return;
+ mailBusy11=true;clockMail11();
+ const msg=$('#confirm11 .status');feedback(msg,'Отправляем письмо…');
+ try{
+  await request(db.auth.resend({type:'signup',email:pending.email,options:{emailRedirectTo:baseURL+'?confirmed=1'}}));
+  if(user||confirmation11!==pending)return;
+  rememberMail11(pending.email);feedback(msg,'Письмо отправлено повторно. Проверьте почту.')
+ }catch(err){
+  if(user||confirmation11!==pending)return;
+  if(err.status===429||err.code==='over_email_send_rate_limit'){
+   rememberMail11(pending.email);feedback(msg,'Слишком много запросов. Попробуйте позже.',true)
+  }else feedback(msg,'Не удалось повторно отправить письмо. Проверьте соединение и попробуйте снова.',true)
+ }finally{mailBusy11=false;clockMail11()}
+}
+
 const dest=new URL(location.href);
 const ref=dest.searchParams.get('ref');
 const baseURL=location.href.split(/[?#]/)[0];
@@ -1081,7 +1390,7 @@ function account(){
  if(!authReady)return page('Личный кабинет','Проверяем сессию…','');
  if(!user)return authView();
  if(loading&&!profile)return page('Личный кабинет','Загрузка профиля…','');
- const tabs=Object.entries(acctTabs).filter(([id])=>id!=='buy').map(([id,[ic,title]])=>`<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''}>${icon(ic)}${title}</a>`).join('');
+ const tabs=Object.entries(acctTabs).filter(([id])=>id!=='buy').map(([id,[ic,title]])=>`${id==='launcher'?'<span class="adminLabel11">Админ-панель</span>':''}<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''}>${icon(ic)}${title}</a>`).join('');
  return page('Личный кабинет','',`<div class="account">
  <div class="panel tabs stack">${tabs}<button class="choice" data-act="logout">${icon('logout')}Выйти</button></div>
  <div class="stack">${accountError?'<div class="status">'+e(accountError)+' <button class="textlink" data-act="reload">Обновить</button></div>':''}
@@ -1090,9 +1399,10 @@ function account(){
 function authView(){
  const reg=authMode==='register',reset=authMode==='reset';
  const title=reset?'Восстановление пароля':reg?'Создать аккаунт':'Личный кабинет';
+ if(!reset&&confirmation11)return `<section class="page wrap"><div class="panel login stack">${mailNotice11()}</div></section>`;
  return `<section class="page wrap"><div class="panel login stack">
  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsIiB4Mj0iLjI4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZjZjVmZiIvPjxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjZDVhY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODYyN2ViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Im0iIHgyPSIuOSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjMTgxZmYiLz48c3RvcCBvZmZzZXQ9Ii42MyIgc3RvcC1jb2xvcj0iIzhlMzVmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzOTlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjbCkiIGQ9Ik00IDQ3VjdoMTB2MzN6bTI5LTM1IDEwLTZ2NDBIMzN6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQgN2gxMmwyNyAzOUgzMXoiLz48cGF0aCBmaWxsPSIjZWZkNWZmIiBkPSJNNCA3aDEybDEzIDE5TDE1IDl6Ii8+PHBhdGggZmlsbD0iI2ZiZWNmZiIgZD0ibTQzIDAgMS44IDYuMUw1MSA4bC02LjIgMS43TDQzIDE2bC0yLTYuM0wzNSA4bDYtMS45eiIvPjwvc3ZnPgo=" alt="Novaria Studio"></div><h1>${title}</h1>
- <p style="text-align:center">${reset?'Пришлём ссылку на почту аккаунта.':section==='buy'?'Crowns Will Break · '+duration(selectedDays)+' · '+rub(getPlan().price):'Единый аккаунт с Novaria Launcher'}</p>
+ <p style="text-align:center">${reset?'Пришлём ссылку на почту аккаунта.':section==='buy'?'Crowns Will Break · '+duration(selectedDays)+' · '+'<span id="loginPrice">'+rub(offer(getPlan()).amount)+'</span>':'Единый аккаунт с Novaria Launcher'}</p>
  ${!reset?`<div class="choices"><button class="choice" data-mode="login" aria-pressed="${!reg}">Вход</button><button class="choice" data-mode="register" aria-pressed="${reg}">Регистрация</button></div>`:''}
  <form id="auth" class="stack">
  ${reg?`<label>Ник<input required minlength="3" maxlength="16" name="nickname" autocomplete="nickname" pattern="[A-Za-z0-9_]{3,16}" placeholder="Player_01"><small>3–16 символов, латинские буквы, цифры и _</small></label>`:''}
@@ -1187,6 +1497,8 @@ function profileAccess(builds,until){
 
 function tabContent(){
  if(section==='staff'&&canPreview())return teamAdmin();
+ if(section==='launcher'&&canPreview())return releasesPanel();
+ if(['audit','purchases'].includes(section)&&canPreview())return auditPanel11(section==='purchases');
  if(section==="events"&&canPreview())return eventPanel()+editor6();
  if(section==='achievements')return '<div id="badges6">'+badgeView()+'</div>';
  if(section==='help')return help6();
@@ -1203,14 +1515,15 @@ function tabContent(){
  }
  if(section==='buy'){
  const p=getPlan(),o=currentOrder();
+ const sim=previewEvent!=='auto'&&active!==calendar()&&canPreview();
  let url=null;
  if(o?.checkout_url){try{const u=new URL(o.checkout_url);if(u.protocol==='https:'&&!u.username&&!u.password)url=u.href}catch{}}
  const msg=o?mail('Заказ Crowns Will Break '+o.id,'Здравствуйте! Прошу прислать ссылку на оплату заказа '+o.id+' на '+duration(o.days)+'. Сумма '+rub(o.amount)+'.'):'';
  return `<h3>Crowns Will Break</h3><div class="choices">${STUDIO.plans.map(t=>`<a class="choice ${t.days===selectedDays?'active':''}" href="#/account/buy/${t.days}">${duration(t.days)}</a>`).join('')}</div>
- ${o?`<div class="money">${rub(o.amount)}</div>${o.amount!==offer(p).amount?"<p>Для этого заказа сохранена исходная сумма. Если нужна новая цена, обратись в поддержку до оплаты.</p>":""}`:cost(p)}
+ ${o?`<div class="money">${rub(o.amount)}</div>${o.amount!==offer(p).amount?"<p>Для этого заказа сохранена исходная сумма. Если нужна новая цена, обратись в поддержку до оплаты.</p>":""}`:sim?'<small>Предпросмотр · '+e(EVENTS[active])+'</small>'+cost(p,true)+'<p>Текущая цена заказа по календарю — '+rub(offer(p).amount)+'. Для оформления верни режим «По календарю».</p>':cost(p)}
  ${o?`<p>Номер заказа</p><small>${e(o.id)}</small><p>Доступ начнётся после подтверждения оплаты студией. Если ты уже оплатил заказ, обнови статус в профиле.</p>
  ${url?`<a href="${e(url)}" class="btn primary" target="_blank" rel="noopener">Оплатить ${rub(o.amount)}</a>`:`<p>Ссылка на оплату ещё не выдана. Запроси её у студии по почте.</p><a class="btn primary" href="${e(msg)}">${icon('mail')}Запросить ссылку</a>`}
- <button class="textlink fit" data-act="reload">Обновить заказ</button>`:`<p>Заказ без автоматического списания. Ссылку на оплату выдаёт студия. После подтверждения платежа срок добавится к твоему доступу.</p><form class="stack" id="orderForm"><button class="btn primary">Оформить заказ на ${duration(p.days)}</button>${statusBox}</form>`}
+ <button class="textlink fit" data-act="reload">Обновить заказ</button>`:sim?'<a class="btn fit" href="#/account/events">К сезонным событиям</a>':`<p>Заказ без автоматического списания. Ссылку на оплату выдаёт студия. После подтверждения платежа срок добавится к твоему доступу.</p><form class="stack" id="orderForm"><button class="btn primary">Оформить заказ на ${duration(p.days)}</button>${statusBox}</form>`}
  <a class="textlink fit" href="#/account/key">У меня есть ключ</a>`;
  }
  if(section==='friends'){
@@ -1279,7 +1592,14 @@ async function handleSubmit(a){
  payload.options={data,emailRedirectTo:baseURL+'?confirmed=1'};
  }
  const res=await request(reg?db.auth.signUp(payload):db.auth.signInWithPassword(payload));
- if(!res.session){feedback(node,'Проверь почту для подтверждения регистрации. Если аккаунт уже есть, перейди ко входу.');f.reset();return}
+ if(res.session){storage('tries11',0);storage('blockedUntil11',null)}
+ if(!res.session){
+  if(!reg||!res.user){feedback(node,'Не удалось завершить вход. Проверьте почту и повторите попытку.',true);return}
+  if(user)return;
+  f.reset();authNotice='';rememberMail11(email);
+  if(route==='account'){authMode='register';render();$('#confirm11')?.focus()}else notify('Аккаунт создан! Подтвердите почту для входа.');
+  return
+ }
  storage('ref',null);authNotice='';
  await sessionChanged(res.session);
  }else if(f.id==='security'){
@@ -1287,6 +1607,7 @@ async function handleSubmit(a){
  }else if(f.id==='orderForm'){
  const uid=user.id,days=selectedDays;
  const q=await rpc6('prices');if(user?.id!==uid||!f.isConnected)return;
+ if(!validTariff(q)||q.event!==dbEvent(calendar())||q.edition!==edition6()){feedback(node,'Не удалось сверить цену. Обнови страницу или сообщи студии о необходимости проверить миграцию 011.',true);return}
  if(q?.prices?.[days]!==offer(byDays(days)).amount){quote=q;render();notify('Цена изменилась. Проверь сумму перед оформлением.');return}
  const order=await request(db.rpc('studio_order',{term_days:days}));if(user?.id!==uid)return;
  if(!order?.id)throw Error('order');orders=[order,...orders.filter(v=>v.id!==order.id)];render();
@@ -1296,7 +1617,7 @@ async function handleSubmit(a){
  f.reset();feedback(node,(gift?'Доступ подарен. ':'Код активирован. ')+prodTitle(product));
  if(!gift){await loadProfile(route==='account'&&section!=='key');if(node.isConnected)node.innerHTML+= ' <a class="textlink" href="#/account/profile">Посмотреть доступ</a>'}
  }
- }catch(err){feedback(node,f.id==='gift'&&/Activation unavailable/.test(err.message)?'Проверь код и получателя. Подарок не отправлен.':friendly(err),true)}
+ }catch(err){if(f.id==='auth'&&authMode==='login')authFailed11(err);feedback(node,f.id==='gift'&&/Activation unavailable/.test(err.message)?'Проверь код и получателя. Подарок не отправлен.':friendly(err),true)}
  finally{btn.disabled=false}
 }
 main.addEventListener('submit',handleSubmit);
@@ -1319,6 +1640,7 @@ async function loadProfile(refresh=true){
 function setName(){$('#userName').textContent=profile?.nickname||'Кабинет'}
 async function sessionChanged(session,force=false){
  const next=session?.user||null;
+ if(next)forgetMail11();
  if(!force&&authReady&&(user?.id||null)===(next?.id||null))return;
  clear6();authReady=true;user=next;if(!user)recovering=false;profile=null;adminEvents();access=[];invite=null;orders=[];accountError='';loadId++;loading=!!user;setName();
  if(user&&['#/account/register','#/account/login'].includes(location.hash))cleanAuthURL('#/account/profile');
@@ -1346,9 +1668,12 @@ async function connect(){
  if(returned){
  recovering=!!(isRecover&&data.session&&!errLink);
  if(errLink)authNotice='Ссылка больше не действует. Запроси новую.';
+ if(dest.searchParams.has('confirmed')&&!errLink&&data.session)forgetMail11();
  cleanAuthURL(recovering?'#/account/security':'#/account/profile');route='account'
  }
- prices6();await sessionChanged(data.session,true);
+ prices6();refreshHistory();
+ if(danger11(navigator.userAgent)==='scanner')signal11('scanner');
+ await sessionChanged(data.session,true);
  if(route==='support')loadGoal();if(route==='team')roster7();
  }catch{db=null;authReady=true;if(route==='team')roster7();configError='Не удалось подключиться к сервису аккаунтов. Проверь настройки Supabase и подключение к сети.';if(returned){cleanAuthURL('#/account');route='account'}if(route==='account')render()}
 }
@@ -1487,15 +1812,15 @@ function winterAurora(c,x,y,r){
   const base=-.68+.12*wave+.038*fold+.16*u*u;
   const height=.53+.13*fold+.06*Math.sin(37*u);
   const glow=c.createLinearGradient(0,(base-height)*r,0,(base+.09)*r);
-  glow.addColorStop(0,'#846aff00');glow.addColorStop(.52,'#808aff66');
-  glow.addColorStop(.84,'#53edddbf');glow.addColorStop(1,'#58deed00');
+  glow.addColorStop(0,'#846aff00');glow.addColorStop(.52,palette[2]+'66');
+  glow.addColorStop(.84,['#59edff','#52ffaf','#d8f6ff','#647fff','#dc8fff','#5eaaff'][variant]+'cf');glow.addColorStop(1,'#58deed00');
   c.globalAlpha=(.44+.07*fold+.04*Math.sin(83*u))*Math.cos(u*Math.PI/3.7)**2;
   c.fillStyle=glow;c.fillRect(u*r,(base-height)*r,1.1,(height+.09)*r)
  }
  c.restore()
 }
 function rebuildSky(){
- farField(baseCtx,W,H);planetLayer=$('#planet');if(!planetLayer)return;
+ scenery();farField(baseCtx,W,H);planetLayer=$('#planet');if(!planetLayer)return;
  if(!tex.planet)proceduralPlanet=buildPlanetTexture();
  const w=planetLayer.clientWidth,ht=planetLayer.clientHeight;if(!w||!ht)return;
  ctxSize(planetLayer,w,ht);const mobile=w<=680;
@@ -1518,16 +1843,16 @@ function rebuildSky(){
  };
  if(tex.planet){
   ct.save();
-  if(active==='winter')ct.filter='hue-rotate(-68deg) saturate(.82) brightness(1.09)';
+  tintPlanet(ct);
   addOrb(tex.planet,px,py,r,4.4,1360/1920);
   ct.restore()
  }
  else ct.drawImage(proceduralPlanet,px-r,py-r,r*2,r*2);
- if(active==='winter')winterAurora(ct,px,py,r);
+ atmosphereTint(ct,px,py,r);if(active==='winter'){frozenSky(ct,px,py,r);winterAurora(ct,px,py,r)}
 
  ct.globalCompositeOperation='lighter';
  const lx=px-.55*r,ly=py-.833*r;
- cloud(ct,lx,ly,r*.82,'#a344ff29');cloud(ct,lx,ly,r*.59,'#fac7ff74',.009);
+ cloud(ct,lx,ly,r*.82,palette[0]+'29');cloud(ct,lx,ly,r*.59,'#fac7ff74',.009);
  star(ct,lx,ly,r*.07,'#ffffff');
  const rand=rng(880);orbit=[];
  for(let i=0;i<2350;i++){
@@ -1587,7 +1912,7 @@ function drawStarDisc(c,x,y,r,t,mix){
   c.save();c.rotate(a);cloud(c,r,0,l,'#ff971446',.26);c.restore()
  }
  for(let i=0;i<9;i++){
-  c.save();c.rotate(i*2.4+t*.000036);
+  c.save();c.rotate(i*2.4+variant*.82+t*.000036);
   const h=r*(.036+.113*(.5+.5*Math.sin(t*.001+i*17))**2);
   for(let j=0;j<5;j++){
    c.strokeStyle=j?'#ffa72b52':'#ffc24b2c';c.lineWidth=j?1.1:5;c.beginPath();c.moveTo(.98*r,-.077*r);
@@ -1614,53 +1939,178 @@ function transitMoon(c,x,y,r,sx,sy,sunRadius){
  c.strokeStyle=rim;c.lineWidth=Math.max(.85,r*(.042-.012*near));c.stroke();
  c.restore()
 }
-function drawPlanetSeasonRing(c,t,frontHalf,mix=0){
- if(active==='summer'||!orbRadius)return;
- const r=orbRadius,rot=-.34+Math.sin(t*.00011+variant)*.012;
- const start=frontHalf?0:Math.PI,end=frontHalf?Math.PI:TAU;
- const colors={
-  winter:['#a9eaff','#f4fcff','#6ba9ef'],lunar:['#44d5a2','#f8d77c','#178b70'],
-  birthday:['#b66cff','#ffe19a','#7f39d5'],easter:['#8af4d0','#d8b8ff','#75c8ff'],
-  autumn:['#df8a3d','#ffc56b','#91451f'],halloween:['#b9283c','#ff9b43','#551a34']
- }[active]||['#b98aff','#f3d9ff','#7039c9'];
- c.save();c.translate(px,py);c.rotate(rot);
- const rx=r*1.68,ry=r*.48;
- // A soft atmospheric halo keeps the ring integrated with the planet texture.
- c.globalCompositeOperation='lighter';c.globalAlpha=.35*(1-mix);
- c.shadowBlur=18;c.shadowColor=colors[0];c.strokeStyle=colors[0];c.lineWidth=7;
- c.beginPath();c.ellipse(0,0,rx,ry,0,start,end);c.stroke();
- c.globalAlpha=.96;c.shadowBlur=8;c.lineWidth=2.2;c.strokeStyle=colors[1];
- c.beginPath();c.ellipse(0,0,rx,ry,0,start,end);c.stroke();
- c.globalAlpha=.72;c.shadowBlur=2;c.lineWidth=.8;c.strokeStyle=colors[2];
- c.beginPath();c.ellipse(0,0,rx*1.035,ry*1.08,0,start,end);c.stroke();
- if(active==='birthday'){c.globalAlpha=.86;c.strokeStyle=colors[1];c.lineWidth=1.35;c.shadowBlur=9;c.beginPath();c.ellipse(0,0,rx*.89,ry*.82,0,start,end);c.stroke()}
- const count=active==='birthday'?25:active==='winter'?29:active==='autumn'?18:active==='halloween'?16:20;
- for(let i=0;i<count;i++){
-  const a=start+(end-start)*(i+.5)/count,x=Math.cos(a)*rx,y=Math.sin(a)*ry;
-  c.save();c.translate(x,y);c.rotate(a+Math.PI/2);
+// Рельеф и тонкие контуры статичны, поэтому обновляются только при смене темы или размера.
+let backdropKey='';
+function scenery(){
+ const layer=$('#scenery'),h=Math.min(305,Math.round(H*.32)),key=[W,h,active,variant,devicePixelRatio].join('/');
+ if(key===backdropKey)return;
+ backdropKey=key;layer.hidden=!['winter','autumn','easter'].includes(active);
+ if(layer.hidden)return;
+ layer.style.height=h+'px';
+ const c=ctxSize(layer,W,h,Math.min(devicePixelRatio,1.5));
+ const w=Math.min(W*.46,620),rand=rng(3653+variant*551);
+ for(let side=0;side<2;side++){
+  c.save();c.translate(side?W:0,h);c.scale(side?-1:1,1);
   if(active==='winter'){
-   const col=colors[i%3];c.shadowBlur=8;c.shadowColor=col;c.fillStyle=col;
-   c.beginPath();c.ellipse(0,0,2.1,3.8,0,0,TAU);c.fill();
-   c.fillStyle='#fff';c.globalAlpha=.88;dot(c,-.55,-1,1,'#fff');
-  }else if(active==='autumn'){
-   c.globalAlpha=.9;drawSprite(c,'autumn',i+variant,Math.max(3.2,r*.027));
-  }else if(active==='halloween'){
-   c.shadowBlur=8;c.shadowColor=colors[1];dot(c,0,0,1.8+(i%3)*.35,colors[i%2]);
-   if(i%4===0){c.fillStyle='#e87532';c.beginPath();c.ellipse(0,0,4.2,3.3,0,0,TAU);c.fill();c.strokeStyle='#ffbd68';c.lineWidth=.75;c.beginPath();c.moveTo(0,-3);c.lineTo(0,3);c.moveTo(-2, -2);c.quadraticCurveTo(-1,0,-2,2);c.moveTo(2,-2);c.quadraticCurveTo(1,0,2,2);c.stroke();c.strokeStyle='#7d4925';c.beginPath();c.moveTo(0,-3);c.lineTo(1,-5);c.stroke()}
-  }else if(active==='lunar'){
-   c.strokeStyle=colors[i%3];c.lineWidth=1.2;c.beginPath();c.moveTo(-5,1);c.bezierCurveTo(-2,-5,2,-5,5,1);c.bezierCurveTo(2,5,-2,5,-5,1);c.stroke();
-   c.beginPath();c.moveTo(-2,0);c.quadraticCurveTo(0,-2,2,0);c.stroke();if(i%3===0)dot(c,0,0,1.5,'#fff0bd');
-  }else if(active==='birthday'){
-   c.shadowBlur=8;c.shadowColor=colors[i%3];dot(c,0,0,i%5===0?2.8:1.55,colors[i%3]);
-   if(i%5===0)star(c,0,0,2.4,'#fff0bf');
+   cloud(c,w*.23,-h*.35,w*.83,'#407ed831',.34);
+   const conifer=(x,y,height,tint)=>{
+    c.strokeStyle=tint;c.lineWidth=Math.max(.6,height*.017);
+    c.beginPath();c.moveTo(x,y);c.lineTo(x,y-height);
+    for(let i=0;i<height*1.35;i++){
+     const a=rand()*.91,dx=(rand()-.5)*height*(.046+.34*a),ty=y-height*(1-a);
+     c.moveTo(x,ty);c.lineTo(x+dx*.53,ty+Math.abs(dx)*.48);c.lineTo(x+dx,ty+Math.abs(dx)*.62-rand()*height*.03)
+    }
+    c.stroke();
+    if(height>26){
+     c.strokeStyle='#a5d5ff60';c.lineWidth=.72;c.beginPath();
+     for(let i=0;i<14;i++){
+      const a=rand()*.74,dx=(rand()-.42)*height*(.04+.27*a),ty=y-height*(1-a);
+      c.moveTo(x+dx*.48,ty+Math.abs(dx)*.34);c.lineTo(x+dx,ty+Math.abs(dx)*.53)
+     }
+     c.stroke()
+    }
+   };
+   for(let j=0;j<4;j++){
+    const count=Math.ceil(w),ridge=new Float32Array(count+1),peak=.09+rand()*.28;
+    const phase=rand()*6.28,amp=Math.min(h,w*.66)*[.68,.56,.27,.12][j];
+    const heights=[.32,.8,.42,1,.65,.36,.78,.31,.52,.34,.12,.05].map(a=>a*(.73+.27*rand()));
+    for(let i=0;i<=count;i++){
+     const u=i/count,k=u*10,n=Math.floor(k),f=k-n;
+     const broad=heights[n]*(1-f)+heights[n+1]*f;
+     const terrain=j<2?.36+.46*broad+.34*Math.max(0,1-Math.abs(u-peak)*6):.95+.19*Math.sin(u*11+phase);
+     ridge[i]=-amp*(1-u)**.68*(terrain+.044*Math.sin(u*42+phase)+.019*Math.sin(u*101)+rand()*.036)
+    }
+    const fill=c.createLinearGradient(0,-amp,0,0);
+    fill.addColorStop(0,['#48669899','#284970d9','#132947','#081323'][j]);fill.addColorStop(1,'#050b19');
+    c.fillStyle=fill;c.beginPath();c.moveTo(0,0);
+    ridge.forEach((v,i)=>c.lineTo(i,v));c.lineTo(w,0);c.fill();
+    if(j<2){
+     c.save();c.clip();
+     for(let i=0;i<count-1;i++){
+      const z=ridge[i],l=-z*(.09+.19*rand()+.065*Math.sin(i*.17)),dx=l*(.43+.4*Math.sin(i*.025+phase));
+      c.strokeStyle='rgba(179,219,255,'+(.03+Math.max(0,ridge[i+1]-z)*.055)+')';
+      c.lineWidth=1;c.beginPath();c.moveTo(i,z);c.lineTo(i+dx,z+l);c.stroke()
+     }
+     c.restore();c.beginPath();ridge.forEach((v,i)=>c.lineTo(i,v));
+     c.strokeStyle='#9fd8ff66';c.lineWidth=.65;c.stroke();
+     cloud(c,w*.22,-amp*.38,w*.6,'#629dda26',.15)
+    }else{
+     for(let i=0;i<count*.88;i+=1+rand()*4)conifer(i,ridge[Math.floor(i)]+3,(j===2?34:69)*(.21+rand()*.9)*(1-i/count)*Math.min(1,w/275),j===2?'#0c203bce':'#060e1e');
+     for(let k=0;k<14;k++){
+      const i=Math.floor(rand()*count*.72),y=ridge[i]-rand()*8;
+      cloud(c,i,y,5+rand()*9,'#ffb76651');dot(c,i,y,.45+rand()*.8,'#ffe0a6ce')
+     }
+    }
+   }
+  }else if(active==='easter'){
+   c.lineCap='round';c.shadowColor=palette[0];c.shadowBlur=6;
+   function branch(x,y,a,l,depth){
+    const dx=Math.cos(a)*l,dy=Math.sin(a)*l,xx=x+dx,yy=y+dy;
+    c.lineWidth=.38+depth*.23;c.strokeStyle=palette[depth%3]+'70';
+    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+dx*.47-dy*.09,y+dy*.46+dx*.09,xx,yy);c.stroke();
+    if(depth){
+     branch(xx,yy,a+rand()*.45-.15,l*.73,depth-1);
+     branch(x+dx*.67,y+dy*.67,a-.45-rand()*.52,l*.62,depth-1)
+    }else{
+     c.save();c.translate(xx,yy);c.rotate(a);
+     c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(6,-4,12,0);c.quadraticCurveTo(6,4,0,0);c.stroke();c.restore();
+     dot(c,xx,yy,1.15,'#eddbffbb')
+    }
+   }
+   for(let i=0;i<3;i++)branch(-6,8,-.25-i*.38,Math.min(w*.23,h*.29)*(.71+rand()*.4),4)
   }else{
-   c.shadowBlur=9;c.shadowColor=colors[i%3];dot(c,0,0,i%4===0?2.2:1.35,colors[i%3]);
-   if(i%5===0){c.strokeStyle=colors[1];c.lineWidth=.8;c.beginPath();c.arc(0,0,4,0,TAU);c.stroke()}
+   cloud(c,0,0,Math.min(w,h)*1.32,'#d6681f55');
+   for(let i=0;i<3;i++){
+    const x=(.05+i*.13)*w,y=-(.13+rand()*.3)*h,r=(1-i*.25)*Math.min(13,w*.05);
+    cloud(c,x,y,9*r,'#ff8b3160');cloud(c,x,y,3*r,'#ffd56ba3');cloud(c,x,y,r*.54,'#fff2a5',1.8);
+    for(let k=0;k<15;k++)dot(c,x+(rand()-.5)*r*6,y-rand()*r*6,rand()*1.35,'#ffc067a3')
+   }
   }
-  c.restore();
+  c.restore()
  }
- c.restore();
+ const fade=c.createLinearGradient(0,0,W,0);
+ for(const [p,a] of [[0,.95],[.14,.77],[.4,0],[.6,0],[.86,.77],[1,.95]])fade.addColorStop(p,'rgba(0,0,0,'+a+')');
+ c.globalCompositeOperation='destination-in';c.fillStyle=fade;c.fillRect(0,0,W,h)
 }
+function frozenSky(c,x,y,r){
+ const random=rng(741+variant*159);
+ c.save();c.translate(x,y);c.globalCompositeOperation='screen';
+ for(let group=0;group<3;group++){
+  let a=(group===1?1:-1)*r*(1.15+random()*.23),b=r*(group===2?.94:-1.19);
+  for(let i=0;i<6;i++){
+   const u=a+r*(random()-.42)*.52,v=b+r*(random()-.44)*.46;
+   c.strokeStyle=palette[1]+'47';c.lineWidth=.55;c.beginPath();c.moveTo(a,b);c.lineTo(u,v);c.stroke();
+   cloud(c,a,b,6,palette[0]+'69');dot(c,a,b,.65+random()*.75,'#eefaffd4');a=u;b=v
+  }
+ }
+ c.beginPath();c.arc(0,0,r*.987,0,TAU);c.clip();c.lineJoin='round';
+ function fissure(px,py,a,len,depth){
+  const seg=new Path2D();seg.moveTo(px,py);
+  for(let j=0;j<9;j++){
+   const angle=a+(random()-.5)*1.5;
+   px+=Math.cos(angle)*len/9;py+=Math.sin(angle)*len/9;seg.lineTo(px,py);
+   if(depth&&random()<.22)fissure(px,py,a+(random()<.5?-1:1)*.84,len*.42,depth-1)
+  }
+  c.lineWidth=depth===2?2.8:1.6;c.strokeStyle=palette[2]+'28';c.stroke(seg);
+  c.lineWidth=depth===2?.78:.4;c.strokeStyle=palette[1]+(depth===2?'91':'65');c.stroke(seg)
+ }
+ for(let i=0;i<11;i++){
+  const a=i*TAU/11+random()*.4;
+  fissure(Math.cos(a)*r,Math.sin(a)*r,a+Math.PI+(random()-.5)*1.45,r*(.2+random()*.46),2)
+ }
+ c.restore()
+}
+const planetHues={
+ winter:[-64,-106,-51,-43,-15,-54],lunar:[82,-104,19,-37,119,72],
+ easter:[-121,-8,-72,-147,137,19],autumn:[110,99,81,119,102,144],
+ birthday:[0,14,-53,-31,-29,41],halloween:[98,-8,-131,68,155,96]
+};
+function tintPlanet(c){
+ const angle=planetHues[active]?.[variant];if(angle===undefined)return;
+ const sat=active==='winter'?[.86,.88,.18,.72,.8,1.22][variant]:active==='halloween'&&variant===5?.32:1.12;
+ c.filter='hue-rotate('+angle+'deg) saturate('+sat+') brightness('+(active==='winter'?1.09:1)+')'
+}
+function atmosphereTint(c,x,y,r){
+ if(!planetHues[active])return;
+ c.save();c.translate(x,y);c.globalCompositeOperation='screen';
+ c.beginPath();c.arc(0,0,r,0,TAU);c.clip();
+ const colors={lunar:['#ff204d','#ffc24b'],easter:['#21d29d','#c190ff'],autumn:['#cb5522','#ffa635'],birthday:['#a32eff','#ffd17a'],halloween:['#ae001d','#fd6920'],winter:[palette[2],palette[0]]}[active];
+ cloud(c,.66*r,-.32*r,r*1.24,colors[0]+'6a');cloud(c,-.61*r,.55*r,r*.87,colors[1]+'6d');
+ c.restore()
+}
+function drawPlanetSeasonRing(c,t,frontHalf,mix=0){
+ if(!planetHues[active]||!orbRadius)return;
+ const r=orbRadius,a=frontHalf?0:Math.PI,b=a+Math.PI;
+ c.save();c.translate(px+(still?0:pointer.ax*8),py+(still?0:pointer.ay*6));c.rotate(-.403);
+ c.globalCompositeOperation='screen';c.globalAlpha=1-mix;
+ const arc=(rx,ry,col,thick)=>{
+  c.beginPath();c.ellipse(0,0,r*rx,r*ry,0,a,b);c.lineWidth=thick;c.strokeStyle=col;c.stroke()
+ };
+ if(active==='halloween'){
+  for(let i=0;i<56;i++){
+   const z=a+Math.PI*i/56,d=1.61+.083*Math.sin(13*z+t*.0006);
+   cloud(c,r*d*Math.cos(z),r*.49*Math.sin(z)+r*.024*Math.sin(i+t*.001),r*(.09+.08*Math.cos(z*5+t*.0009)**2),i%3?palette[4]+'44':'#98859d3b',.64)
+  }
+ }else{
+  const col={winter:palette[1],lunar:'#56f0b5',easter:'#b3ffe9',birthday:'#ffce73',autumn:'#ffad58'}[active];
+  arc(1.71,.475,col+'29',6);arc(1.71,.475,col+'df',1.18);arc(1.75,.5,palette[0]+'97',.65);
+  if(active==='birthday'){arc(1.48,.37,'#d99cff42',5);arc(1.48,.37,'#ffe2a6',1.52)}
+  if(active==='easter')arc(1.6,.43,'#d9b8ffbd',.94);
+  if(active==='autumn')for(let i=0;i<21;i++){
+   const z=a+(i/21*Math.PI+t*.00008)%Math.PI;
+   c.save();c.translate(1.71*r*Math.cos(z),.475*r*Math.sin(z));c.rotate(z*3);drawSprite(c,'autumn',i,r*(.019+.019*(i%3)));c.restore()
+  }
+ }
+ c.restore()
+}
+
+// Орбита вычисляется ровно один раз за кадр. Глубина определяет только порядок рисования.
+function moonPose(m,id,t,x,y,r){
+ const a=m.phase+t*TAU/m.period,z=Math.sin(a),u=m.a*Math.cos(a),v=m.b*z;
+ const cos=Math.cos(m.tilt),sin=Math.sin(m.tilt);
+ return {id,x:x+r*(u*cos-v*sin),y:y+r*(v*cos+u*sin),z,size:m.r*r*2.7*(1+.12*z)}
+}
+
 function paintOrbit(t){
  if(!planetLayer||!planetCache||scrollY>planetLayer.clientHeight+110)return;
  const c=planetLayer.getContext('2d'),w=planetLayer.clientWidth,h=planetLayer.clientHeight;
@@ -1668,12 +2118,7 @@ function paintOrbit(t){
  const mix=lightMix(performance.now()),r=orbRadius;
  c.clearRect(0,0,w,h);
  if(tex.shot){c.drawImage(planetCache,-16+dx,-16+dy,w+32,h+32);return}
- const moons=satellites.map(m=>{
-  const a=m.phase+t*TAU/m.period,z=Math.sin(a),u=m.a*Math.cos(a),v=m.b*z;
-  const x=px+dx*(1+.46*z)+r*(u*Math.cos(m.tilt)-v*Math.sin(m.tilt));
-  const y=py+dy*(1+.46*z)+r*(v*Math.cos(m.tilt)+u*Math.sin(m.tilt));
-  return {x,y,z,size:m.r*r*2.7*(1+.12*z),id:satellites.indexOf(m)}
- }).sort((a,b)=>a.z-b.z);
+ const moons=satellites.map((m,id)=>moonPose(m,id,t,px+dx,py+dy,r)).sort((a,b)=>a.z-b.z);
  function drawMoons(frontSide){
   for(const {x,y,z,size,id} of moons)if((z>=0)===frontSide){
    if(mix<1){
@@ -1731,7 +2176,7 @@ const editions={
    "72c0ff d8f5ff 82aaff b0e6ff 245bc4"
   ],
   [
-   "Северное сияние",
+   "Изумрудная аврора",
    "56eace b5fff4 76caff 88a9ff 106b83"
   ],
   [
@@ -1747,21 +2192,21 @@ const editions={
    "b9a2ff ece5ff 95caff cfbdff 6041bc"
   ],
   [
-   "Кобальтовый лёд",
+   "Кобальт",
    "609aff c4efff 6ddaff 93baff 2446c8"
   ]
  ],
  "lunar": [
   [
-   "Багрово-золотой",
+   "Императорский алый",
    "ff787a ffe393 ffb13d df344a a41332"
   ],
   [
-   "Нефритовый",
+   "Нефритовый рассвет",
    "55e1ad ffe6a2 76f3cb d4a648 126348"
   ],
   [
-   "Императорский пурпур",
+   "Пурпурный шёлк",
    "d990ff ffe3a1 b060ef e4b353 711691"
   ],
   [
@@ -1769,17 +2214,17 @@ const editions={
    "96a7ff ffda75 697cdd e6b856 312a85"
   ],
   [
-   "Тёплый янтарь",
+   "Янтарный фонарь",
    "ffb546 fff0b2 ff8427 eaae46 994412"
   ],
   [
-   "Шёлковый алый",
+   "Рубиновый закат",
    "ff6861 ffdda5 ffad61 e92a31 b10b20"
   ]
  ],
  "birthday": [
   [
-   "Фирменный аметист с золотом",
+   "Фирменный аметист-золото",
    "c084fc ffe29b a259ff f8bc47 7526c4"
   ],
   [
@@ -1787,12 +2232,12 @@ const editions={
    "ca86ff eed0ff 974bdb b862f9 681497"
   ],
   [
-   "Сапфирово-золотой",
+   "Сапфировый триумф",
    "77acff ffde88 4378e9 e9b640 184bb3"
   ],
   [
-   "Неоново-фиолетовый",
-   "ce7aff f9afff 994cff e879f9 7919cd"
+   "Неоновый ультрамарин",
+   "718dff dfeaff 5152ff acb8ff 3420c7"
   ],
   [
    "Звёздный индиго",
@@ -1805,27 +2250,27 @@ const editions={
  ],
  "easter": [
   [
-   "Мятный",
+   "Утренняя мята",
    "79f4ce c9ffed 69daca b0f7d8 137363"
   ],
   [
-   "Лавандовый",
+   "Лавандовый туман",
    "c9aeff f1e8ff b899ed e5d4fb 7250ab"
   ],
   [
-   "Небесно-голубой",
+   "Небесный кристалл",
    "86d8ff dbf6ff 6fc4f2 aeecfa 236798"
   ],
   [
-   "Нежно-изумрудный",
+   "Весенний изумруд",
    "85eab9 c1ffde 58d596 96f5c9 18674d"
   ],
   [
-   "Золотисто-весенний",
+   "Золотая пыльца",
    "ffe28c fff3c4 bcea85 f3c147 846114"
   ],
   [
-   "Сиреневый",
+   "Сиреневый рассвет",
    "dfa3fe f7dbff c58ae9 ebc2fc 8348a6"
   ]
  ],
@@ -1835,23 +2280,23 @@ const editions={
    "ffb548 ffebae f58326 a54315 aa4312"
   ],
   [
-   "Бирюзовый океан",
+   "Бирюзовый горизонт",
    "4de9de bcfffc 24b6ce 115b88 006e7e"
   ],
   [
-   "Золотой песок",
+   "Солнечная корона",
    "ffdb80 fff2ca eba943 ca7f29 946012"
   ],
   [
-   "Солнечный коралл",
+   "Коралловый свет",
    "ff8877 ffe1ab ff6355 d14740 b03932"
   ],
   [
-   "Тёплый персик",
-   "ffba95 ffe6ce f39768 c46844 a84d30"
+   "Золотой зенит",
+   "ffda7a fff6d2 faba43 b56323 9e5708"
   ],
   [
-   "Лазурный берег",
+   "Лазурный штиль",
    "65cfff cbfbff 339fee 11699e 075eac"
   ]
  ],
@@ -1865,7 +2310,7 @@ const editions={
    "e99b67 ffc994 b96434 914124 723219"
   ],
   [
-   "Багряная осень",
+   "Багряный закат",
    "ff7561 ffb389 e33c24 a52123 972328"
   ],
   [
@@ -1873,43 +2318,43 @@ const editions={
    "ffb93d ffe498 f99515 d97818 955008"
   ],
   [
-   "Медно-бронзовый",
+   "Бронзовый лес",
    "eb975b ffd296 c47742 a85323 803819"
   ],
   [
-   "Оливково-золотой",
+   "Оливковое золото",
    "c4cc72 ffdf75 999e42 d0a631 626019"
   ]
  ],
  "halloween": [
   [
-   "Тыквенно-оранжевый",
+   "Тыквенный огонь",
    "ff8a2e ffdb83 f55d0b be3909 9e340d"
   ],
   [
-   "Мистический фиолетовый",
+   "Мистический аметист",
    "be84ff eac6ff 9332ee 6930a9 611888"
   ],
   [
-   "Призрачно-изумрудный",
+   "Призрачный изумруд",
    "55edb3 caffea 14ca85 0c9561 096045"
   ],
   [
-   "Тёмно-рубиновый",
+   "Кровавое затмение",
    "ff526d ffadab d71c42 9d1532 7c0c28"
   ],
   [
-   "Болотно-неоновый",
+   "Болотный неон",
    "b9fa44 e8ff99 71ca11 569418 476915"
   ],
   [
-   "Ночной уголь с оранжевым",
+   "Угольная ночь",
    "ff8630 ffc475 f56e12 51454a 332a31"
   ]
  ]
 };
 let customVariant=null,variant=0,palette=[],patternAngle=0;
-const yearVariant=()=>new Date().getFullYear()%6;
+const yearVariant=()=>edition6()%6;
 const dbEvent=s=>s==='easter'?'hunt':s;
 const visualEvent=s=>s==='hunt'?'easter':s;
 function applyTheme(){
@@ -1940,13 +2385,14 @@ function updatePreview(){
  if(!panel)return;
  const desc=editions[active]?.[variant]?.[0];
  panel.textContent=EVENTS[active]+(desc?' · '+desc+' · '+(variant+1)+'/6':'');
- const pct=eventWindows[active]?.[2]||0;
- panel.textContent+=pct?' · −'+pct+'% · '+STUDIO.plans.map(p=>rub(Math.round(p.price*(100-pct)/100))).join(' / '):' · Без скидок';
+ panel.textContent+=desc?' · '+STUDIO.plans.map(p=>{const q=offer(p,true);return p.name+' '+rub(q.amount)+(q.pct?' (−'+q.pct+'%)':'')}).join(' / '):' · Без скидок';
+ editRates();
  const controls=$('#variations');if(!controls)return;
  controls.hidden=!desc;
  controls.querySelectorAll('button[data-v]').forEach(b=>{
  const v=Number(b.dataset.v);
  b.setAttribute('aria-pressed',String(v===variant));b.title=editions[active]?.[v]?.[0]||'';
+  const label=(v+1)+' · '+b.title;if(b.textContent!==label)b.textContent=label;
  const colors=editions[active]?.[v]?.[1].split(' ');
  if(colors)b.style.setProperty('--sample','linear-gradient(110deg,#'+colors[0]+',#'+colors[2]+')')
  });
@@ -1992,24 +2438,7 @@ function silkScroll(){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="46" height="28"><path d="'+ornament+'" stroke="#ffe498" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
  document.documentElement.style.setProperty('--scroll7','url("data:image/svg+xml,'+encodeURIComponent(svg)+'")')
 }
-function flag7(c,col,i){
- const d=['M-10 0L0 19L10 0Z','M-10 0V18L0 12L10 18V0Z','M-10 0V9Q0 26 10 9V0Z','M-9 0V13L0 20L9 13V0Z','M-8 0L-10 18H10L8 0Z','M-10 0L-3 15L0 10L3 15L10 0Z'][variant];
- const f=new Path2D(d),g=c.createLinearGradient(-10,0,10,0);g.addColorStop(0,col);g.addColorStop(.68,col);g.addColorStop(1,palette[4]);
- c.fillStyle=g;c.fill(f);c.strokeStyle='#ffefbc96';c.lineWidth=.85;c.stroke(f);
- if(i%2)star(c,0,6,2.1,'#fff2bb');else {c.strokeStyle='#fff1cb9f';c.beginPath();c.moveTo(-5,3);c.lineTo(0,8);c.lineTo(5,3);c.stroke()}
- if(active==='birthday'&&i%3===0){
- c.strokeStyle=palette[(i+2)%4];c.lineWidth=2.3;c.beginPath();c.moveTo(10,0);
- for(let j=1;j<=23;j++)c.lineTo(10+2.7*Math.sin(j*.55+i),j);c.stroke()
- }
-}
 
-
-// Опоры хранят локальные высоты и доли ширины. Прокрутка не смещает накопившийся слой.
-let banks=new WeakMap(),surfaces=[],ledges=[],dust=[],fallouts=[],speedX=0,speedY=0,lastMotion=0;
-function findSurfaces(){
- const sel='.btn,.card,.banner,.panel,.award6';
- surfaces=['winter','autumn','birthday'].includes(active)?$$(sel).filter(el=>!el.closest('header,footer,dialog')&&!el.classList.contains('tabs')):[]
-}
 function wind(a){
  const now=performance.now(),dt=clamp(now-lastMotion,9,65);
  if(lastMotion&&now-lastMotion<200){
@@ -2017,91 +2446,167 @@ function wind(a){
  }
  lastMotion=now
 }
+// Сугроб принадлежит элементу. Скролл и наклон карточки обрабатывает браузер.
+let banks=new Map(),ledges=[],dust=[],fallouts=[],speedX=0,speedY=0,lastMotion=0;
+const surfaceSelector='.btn,.card,.banner,.panel,.award6,.pulse,.choice';
+const bankSizer=new ResizeObserver(entries=>{
+ for(const {target} of entries){
+  const b=banks.get(target);
+  if(b)sizeBank(b)
+ }
+ measureLedges();sceneDirty=true
+});
+function measureLedges(){
+ if(active!=='autumn')return;
+ for(const b of ledges){
+  const box=b.el.getBoundingClientRect();
+  b.x=box.left;b.top=box.top+scrollY
+ }
+}
+function sizeBank(b){
+ const w=b.el.clientWidth;if(!w||b.w===w)return;
+ b.w=w;
+ if(active==='halloween'){
+  const r=Math.min(w*.32,b.el.clientHeight*.85,b.el.matches('.btn,.pulse')?44:86);
+  for(const s of b.sides){
+   s.r=r;s.canvas.style.width=s.canvas.style.height=r+'px';
+   s.c=ctxSize(s.canvas,r,r);s.dirty=true
+  }
+  return
+ }
+ const leaf=active==='autumn';
+ b.c=ctxSize(b.canvas,w,leaf?40:21);
+ const n=b.n=clamp(Math.round(w/3),16,360),rand=rng(w+variant*389);
+ const phase=rand()*TAU;
+ b.ceiling=Array.from({length:n},(_,i)=>{
+  const u=i/(n-1),edge=Math.min(u,1-u)*w;
+  return clamp((edge-4)/Math.min(18,w*.13),0,1)*(5.2+1.9*Math.sin(13*u+phase)+1.2*Math.cos(u*23-phase)+.6*Math.cos(u*w*.09)+rand()*.65)
+ });
+ b.pile=b.ceiling.slice();b.dirty=true;b.regrow=false
+}
+function findSurfaces(){
+ const enabled=['winter','autumn','halloween'].includes(active);
+ for(const [el,b] of banks){
+  if(el.isConnected&&b.kind===active&&b.nodes.every(n=>n.parentNode===el))continue;
+  bankSizer.unobserve(el);b.nodes.forEach(n=>n.remove());banks.delete(el)
+ }
+ if(!enabled){ledges=[];return}
+ for(const el of $$(surfaceSelector)){
+  if(banks.has(el)||el.closest('.tabs')||el.matches('.choice')&&active!=='winter')continue;
+  const b={el,kind:active,w:0,settled:[],nodes:[],sides:[],hoverUntil:0};
+  const attach=cls=>{
+   const node=document.createElement('canvas');node.className='trim11 '+cls;node.setAttribute('aria-hidden','true');
+   el.append(node);b.nodes.push(node);return node
+  };
+  if(active==='halloween'){
+   for(const sign of [1,-1])b.sides.push({canvas:attach('web11 '+(sign===1?'west':'east')),sign,...newThread(),dirty:true})
+  }else b.canvas=attach(active==='winter'?'snow':'leaves11');
+  banks.set(el,b);bankSizer.observe(el)
+ }
+ ledges=active==='autumn'?[...banks.values()].filter(b=>!b.el.closest('header,dialog')):[];
+ measureLedges();sceneDirty=true
+}
+let bankQueued=false;
+new MutationObserver(records=>{
+ if(bankQueued||!['winter','autumn','halloween'].includes(active))return;
+ if(!records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&!n.matches('.trim11')&&(n.matches(surfaceSelector)||n.querySelector(surfaceSelector)))))return;
+ bankQueued=true;requestAnimationFrame(()=>{bankQueued=false;findSurfaces()})
+}).observe(document.body,{subtree:true,childList:true});
+function touchBanks(a){
+ if(!banks.size)return;
+ let el=a.target.closest?.(surfaceSelector);
+ while(el){
+  const b=banks.get(el);
+  if(b?.w){
+   const box=el.getBoundingClientRect(),x=a.clientX-box.left,y=a.clientY-box.top;
+   if(active==='halloween'){
+    for(const s of b.sides){
+     const u=s.sign===1?x:b.w-x;
+     if(s.r&&Math.hypot(u,y)<s.r)pullSilk(s,u,y,s.r)
+    }
+   }else if(y<=44){
+    b.local=x;b.screenX=box.left;b.screenY=box.top;b.hoverUntil=performance.now()+240;
+    if(active==='autumn'){
+     b.settled=b.settled.filter(q=>{
+      const dx=b.w*q.u-x;if(Math.abs(dx)>64)return true;
+      if(!still)fallouts.push({...q,x:a.clientX+dx,y:box.top-6,vx:speedX*.13+Math.sign(dx)*rnd(42,136),vy:-rnd(65,150),ttl:1.55,spin:rnd(-9,9)});
+      b.dirty=true;return false
+     })
+    }
+   }
+  }
+  el=el.parentElement?.closest(surfaceSelector)
+ }
+}
+function paintDrift(b){
+ const {w,n,pile,c}=b,dx=w/(n-1);
+ c.clearRect(0,0,w,21);
+ const g=c.createLinearGradient(0,1,0,14);
+ g.addColorStop(0,'#ffffff');g.addColorStop(.59,'#e6f4ff');g.addColorStop(1,palette[2]+'cc');
+ c.beginPath();c.moveTo(0,10);
+ for(let i=1;i<n;i++)c.quadraticCurveTo((i-1)*dx,10-pile[i-1],(i-.5)*dx,10-(pile[i]+pile[i-1])*.5);
+ c.lineTo(w,10);
+ for(let i=n-2;i>0;i--){
+  const h=pile[i],xx=i*dx;
+  c.lineTo(xx,10+Math.min(h*.4,1.3+.64*Math.cos(i*.48)));
+  if(h>4&&(i*13+w)%37<2)c.lineTo(xx-1.6,10+h*(.6+.28*Math.sin(i)))
+ }
+ c.closePath();c.fillStyle=g;c.fill();
+ for(let i=3;i<n;i+=7)if(pile[i]>3)dot(c,i*dx,10-pile[i]*.72,.6,'#fff')
+}
 function refreshBanks(dt,t){
- ledges=[];
- for(const el of surfaces){
- if(!el.isConnected)continue;
- const r=el.getBoundingClientRect();
- if(r.width<42||r.top< -28||r.top>H+30||r.height<16)continue;
- let b=banks.get(el);
- if(!b){
-  const n=clamp(Math.round(r.width/5),16,192),phase=rnd(0,TAU);
-  const ceiling=Array.from({length:n},(_,i)=>{
-   const u=i/(n-1);
-   return (9+2.7*Math.cos(u*11+phase)+1.4*Math.cos(u*27-phase)+Math.random()*1.5)*Math.min(1,u*19,(1-u)*19)
-  });
-  const pile=ceiling.map((h,i)=>h*(.38+.35*Math.cos(i/(n-1)*8+phase)));
-  b={el,pile,ceiling,phase,settled:[],n};banks.set(el,b)
+ const now=performance.now();
+ for(const b of banks.values()){
+  if(!b.w||!b.el.isConnected)continue;
+  if(b.kind==='halloween'){
+   for(const s of b.sides)if(s.c&&stepThread(s,dt,now)){
+    s.c.clearRect(0,0,s.r,s.r);s.c.save();
+    if(s.sign<0){s.c.translate(s.r,0);s.c.scale(-1,1)}
+    drawSilk(s.c,s,s.r,true);s.c.restore()
+   }
+   continue
+  }
+  if(b.kind!=='winter')continue;
+  const near=now<b.hoverUntil;
+  if(!near&&!b.dirty&&(!b.regrow||now<b.next))continue;
+  if(near||b.regrow){
+   b.regrow=false;
+   for(let i=1;i<b.n-1;i++){
+    const x=i*b.w/(b.n-1),d=Math.abs(x-b.local),h=b.pile[i];
+    if(near&&d<48){
+     const k=1-d/48;
+     if(!still&&h>2&&dust.length<170&&Math.random()<k*.57)
+      dust.push({x:b.screenX+x,y:b.screenY-h,vx:(x>b.local?1:-1)*rnd(26,113)*k+speedX*.07,vy:rnd(-106,-40),ttl:rnd(.33,.64),r:rnd(.5,1.7)});
+     b.pile[i]=still?0:h*Math.exp(-dt*24*k);b.resume=now+800
+    }else if(now>=b.resume)b.pile[i]=Math.min(b.ceiling[i],h+.1);
+    if(b.pile[i]<b.ceiling[i])b.regrow=true
+   }
+   b.next=now+95
+  }
+  if(b.dirty||near||now>=b.resume){paintDrift(b);b.dirty=false}
  }
- b.x=r.left+4;b.w=r.width-8;b.y=r.top+1;
- ledges.push(b);
- const px=pointer.x-b.x,py=pointer.y-b.y,near=!dialog.open&&Math.abs(py)<33&&px>-45&&px<b.w+45;
- if(active==='winter'){
- for(let i=1;i<b.n-1;i++){
- const x=i*b.w/(b.n-1),d=near?Math.hypot(x-px,py*.85):Infinity;
- let h=b.pile[i];
- if(d<44){
- if(h>1.3&&!still){
-  const g=1-d/44;
-  dust.push({x:b.x+x,y:b.y-h,vx:(x>px?1:-1)*rnd(26,113)*g+speedX*.07,vy:rnd(-106,-40),ttl:rnd(.44,.8),r:rnd(.55,2.1)});
-  
- }
- h*=Math.pow(d/44,Math.max(1,dt*96))
- }else if(!still)h+=dt*(.24+.085*Math.sin(i+t*.001));
- b.pile[i]=Math.min(b.ceiling[i],h)
- }
- }else if(near){
- b.settled=b.settled.filter(q=>{
- const x=b.x+b.w*q.u;if(Math.abs(x-pointer.x)>56)return true;
- if(!still)fallouts.push({...q,x,y:b.y-6,vx:speedX*.13+(x>pointer.x?1:-1)*rnd(42,136),vy:-rnd(65,150),ttl:1.55,spin:rnd(-9,9)});
- return false
- })
- }
- }
- ledges.sort((a,b)=>a.y-b.y);if(dust.length>220)dust.splice(0,dust.length-220);
  if(fallouts.length>90)fallouts.splice(0,fallouts.length-90)
 }
 function land(p,oldY,kind){
- if(p.y<=oldY||!ledges.length)return false;
+ if(kind!=='autumn'||p.y<=oldY)return false;
  for(const b of ledges){
- const u=(p.x-b.x)/b.w;if(u<=0||u>=1)continue;
- const i=Math.round(u*(b.n-1)),level=b.y-(kind==='winter'?b.pile[i]:3);
- if(level<oldY||level>p.y||Math.hypot(pointer.x-p.x,pointer.y-p.y)<42)continue;
- if(kind==='winter'){
-  for(let k=Math.max(0,i-3);k<=Math.min(b.n-1,i+3);k++)b.pile[k]=Math.min(b.ceiling[k],b.pile[k]+(4-Math.abs(i-k))*.61)
- }else{
- const leaf=kind==='autumn',max=Math.max(3,Math.floor(b.w/(leaf?30:9)));
- if(b.settled.length>=max)continue;
- b.settled.push({u,leaf,rot:rnd(-1.6,1.6),id:p.id||0,color:p.col||palette[1],size:leaf?p.size:rnd(1.7,3.8)})
- }
- return true
+  const y=b.top-scrollY-3;
+  if(!b.w||y<oldY||y>p.y||b.settled.length>=Math.max(3,Math.floor(b.w/31)))continue;
+  const u=(p.x-b.x)/b.w;
+  if(u<=0||u>=1||Math.hypot(pointer.x-p.x,pointer.y-p.y)<42)continue;
+  b.settled.push({u,rot:rnd(-1.6,1.6),id:p.id,size:p.size});b.dirty=true;return true
  }
  return false
 }
 function drawPiece(c,q,x,y){
- c.save();c.translate(x,y);c.rotate(q.rot);
- if(q.leaf)drawSprite(c,'autumn',q.id,q.size);else{c.fillStyle=q.color;c.fillRect(-q.size,-1.7,q.size*2,3.4)}
- c.restore()
+ c.save();c.translate(x,y);c.rotate(q.rot);drawSprite(c,'autumn',q.id,q.size);c.restore()
 }
 function drawBanks(c,dt){
- for(const b of ledges){
- const {x,y,w,pile,n}=b;
- if(active==='winter'){
-  const dx=w/(n-1),g=c.createLinearGradient(0,y-10,0,y+3);
-  g.addColorStop(0,'#fff');g.addColorStop(.63,'#e6f4ff');g.addColorStop(1,'#93b7ec');
-  c.beginPath();c.moveTo(x,y);
-  for(let i=1;i<n;i++)c.quadraticCurveTo(x+(i-1)*dx,y-pile[i-1],x+(i-.5)*dx,y-(pile[i]+pile[i-1])/2);
-  c.lineTo(x+w,y);
-  for(let i=n-2;i>0;i--){
-   const h=pile[i],xx=x+i*dx;
-   if(h>4&&(i*13+Math.floor(b.phase*4))%19<2){
-    c.lineTo(xx+1.6,y+.8);c.lineTo(xx-.7,y+Math.min(12,h*(.78+.38*Math.cos(i))));c.lineTo(xx-1.6,y+.8)
-   }else c.lineTo(xx,y+Math.min(h*.45,1.75+.65*Math.sin(i)))
-  }
-  c.closePath();c.fillStyle=g;c.fill();
-  for(let i=2;i<n;i+=5)if(pile[i]>3)dot(c,x+i*dx,y-pile[i]*.7,.8,'#fff')
- }else for(const q of b.settled)drawPiece(c,q,x+q.u*w,y-(q.leaf?3:1))
+ for(const b of ledges)if(b.c&&b.dirty){
+  b.c.clearRect(0,0,b.w,40);for(const q of b.settled)drawPiece(b.c,q,q.u*b.w,19);
+  b.dirty=false
  }
+
  c.save();
  for(const q of dust){q.ttl-=dt;q.x+=dt*q.vx;q.y+=dt*q.vy;q.vy+=dt*258;c.globalAlpha=clamp(q.ttl*2,0,1);dot(c,q.x,q.y,q.r,'#eff8ff')}
  for(const q of fallouts){q.ttl-=dt;q.x+=dt*q.vx;q.y+=dt*q.vy;q.vy+=dt*135;q.rot+=q.spin*dt;c.globalAlpha=clamp(q.ttl,0,1);drawPiece(c,q,q.x,q.y)}
@@ -2169,16 +2674,7 @@ function paintSprite(kind,i){
  shape('M0 29V38',null,gold,2);dot(c,0,35,3.8,'#ffd366');
  for(let j=-3;j<=3;j++)shape('M0 38L'+(j*1.6)+' '+(51+v%3*3),null,j===0?'#ffce55':'#f63923',1.4);
  }else if(kind==='birthday'){
- shape('M0 30 C-14 52 15 61 -5 83',null,'#e1ddffaa',1.05);shape('M0 25L-5 34H5Z',col);
- cloud(c,0,0,51,col+'4c');c.scale([.96,.89,1,.92,.99,.86][v],1);
- const g=c.createRadialGradient(-11,-15,1,-1,0,34);
- g.addColorStop(0,'#fffaff');g.addColorStop(.2,col);g.addColorStop(.53,col);g.addColorStop(.85,palette[4]);g.addColorStop(1,'#431949');
- ellipse(0,-1,25,30,g);c.strokeStyle='#ffe9ff8a';c.lineWidth=.9;c.stroke();
- ellipse(-10,-16,3,7,'#ffffffaa',.68);ellipse(13,-15,3,2,'#ffffff74',.5);
- shape('M-15 14Q-2 31 16 15Q4 33 -15 14','#ffffff59');
- if(v===1||v===4)for(let k=0;k<6;k++)star(c,Math.cos(k*1.047)*14,Math.sin(k*1.047)*14,2,'#fff0ba');
- if(v===2||v===3)for(let k=-2;k<=2;k++)ellipse(k*8,k%2?4:9,2,2,'#fff6bacc');
- if(v===5)shape('M-13 -3L-4 3 0 -8 6 3 13 -4 9 10H-9Z','#fff1afc5');
+ orb11(c,0,0,27,false,i%2?palette[0]:'#ffce7e');
  }else{
  cloud(c,0,2,61,palette[0]+'69');c.scale([1,.92,1.1,.94,1,.95][v],[1,1.18,.88,1.09,1,.95][v]);
  shape('M-5 -20Q-11 -39 7 -39L12 -32Q3 -34 4 -21Z',grad(-6,-30,10,-32,['#493621','#bb9245','#50411c']),'#452212');
@@ -2196,10 +2692,10 @@ function paintSprite(kind,i){
 
 
 let threads=[],rockets=[];
-let witchCycle=0;
+
 function spawnSeason(){
  const size=clamp(W*H/1060000,.5,1.65),compact=W<660;
- const n=({winter:177,lunar:7,birthday:9,summer:84,autumn:62,halloween:7,easter:20})[active]||0;
+ const n=({winter:177,lunar:7,birthday:9,summer:84,autumn:84,halloween:0,easter:46})[active]||0;
  const props=['lunar','birthday','halloween'].includes(active),count=Math.round(n*size*(.92+variant*.032));
  const gutter=Math.max(16,Math.min(180,$('header .wrap')?.getBoundingClientRect().left||W*.055));
  const random=rng(439+variant*17+active.length*85);
@@ -2213,40 +2709,63 @@ function spawnSeason(){
  return {id:i,anchor:x,gutter,left:l,x:active==='halloween'&&!still?(l?-100:W+100):x,y:props?y0:rnd(-30,H),
  size:radius,enter:still?1:0,phase:random()*TAU,v:rnd(.54,1.28),vx:0,vy:0,dead:0,angle:0,spin:0,age:0}
  });
- threads=[0,1,2,3].map((id)=>({id,x:0,y:0,vx:0,vy:0}));
+ threads=[0,1,2,3].map(id=>({id,...newThread()}));
+}
+function newThread(){return {x:0,y:0,vx:0,vy:0,cut:0,heal:0,dirty:true}}
+function pullSilk(s,u,v,r){
+ if(still)return;
+ const influence=1-clamp(Math.hypot(u,v)/r,0,1);
+ s.vx+=clamp(speedX*influence*.17,-95,95);s.vy+=clamp(speedY*influence*.17,-95,95);
+ if(!s.cut&&influence>.18&&Math.hypot(speedX,speedY)>480){
+  s.cut=clamp(Math.round(Math.atan2(v,u)*16/Math.PI),1,7);s.heal=performance.now()+2400
+ }
+ s.dirty=true
+}
+function stepThread(s,dt,now){
+ if(s.cut&&now>=s.heal){s.cut=0;s.dirty=true}
+ if(!s.dirty)return false;
+ s.vx-=dt*(91*s.x+6*s.vx);s.vy-=dt*(91*s.y+6*s.vy);
+ s.x=clamp(s.x+s.vx*dt,-14,14);s.y=clamp(s.y+s.vy*dt,-14,14);
+ s.dirty=Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.vx)+Math.abs(s.vy)>.12;
+ return true
+}
+function drawSilk(c,s,r,small){
+ for(let layer=0;layer<2;layer++){
+  const point=(k,a)=>{
+   const angle=Math.PI*k/16,d=r*a*(1-.4*layer)*(.9+.08*Math.sin(variant+k*17.53)),bend=Math.sin(a*2.7)*Math.sin(angle*2);
+   return [Math.cos(angle)*d+s.x*bend,Math.sin(angle)*d+s.y*bend]
+  };
+  c.strokeStyle=layer?palette[1]+'55':'#f6ddda89';c.lineWidth=small?.52:.76;
+  for(let k=0;k<=8;k++){
+   c.beginPath();c.moveTo(0,0);
+   for(let j=1;j<=10;j++){
+    if(s.cut===k&&j===5)c.moveTo(...point(k,.82));
+    else if(s.cut!==k||j<5||j>8)c.lineTo(...point(k,j/10))
+   }c.stroke()
+  }
+  for(let a=.21;a<=1.01;a+=small?.23:.16){
+   c.beginPath();c.moveTo(...point(0,a));
+   for(let k=1;k<=8;k++){
+    if(s.cut&&Math.abs(k-s.cut-.5)<1&&a>.38&&a<.86)c.moveTo(...point(k,a));
+    else c.quadraticCurveTo(...point(k-.5,a*.86),...point(k,a))
+   }
+   c.stroke();if(!layer)dot(c,...point(Math.ceil(a*6),a),small?.74:1.04,'#ffdb98ca')
+  }
+ }
 }
 function silk(c,t,dt){
  for(const p of threads){
- const x=p.id%2?W:0,y=p.id>1?H:0,dx=pointer.x-x,dy=pointer.y-y;
- const r=Math.min(W*.25,H*.27,142+variant*9)*(p.id>1?.66:1);
- const pull=still?0:clamp(1.45-Math.hypot(dx,dy)/r,0,1)*.52;
- p.vx+=((dx*pull-p.x)*98-p.vx*8)*dt;p.vy+=((dy*pull-p.y)*98-p.vy*8)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
- c.save();c.translate(x,y);const sx=x?-1:1,sy=y?-1:1;c.scale(sx,sy);
- for(let layer=0;layer<2;layer++){
- const m=7+variant%3+layer,sz=r*(1-layer*.39);
- const point=(k,a)=>{
- const angle=(k/m)**(1+.12*Math.sin(patternAngle))*Math.PI*.5;
- const d=sz*a*(.93+.09*Math.sin(variant+k*17.53));
- const bend=Math.sin(a*2.7)*Math.sin(angle*2);
- return [Math.cos(angle)*d+sx*p.x*bend,Math.sin(angle)*d+sy*p.y*bend]
- };
- c.strokeStyle=layer?palette[1]+'55':'#f6ddda63';c.lineWidth=layer?.6:.95;
- for(let k=0;k<=m;k++){
- c.beginPath();c.moveTo(0,0);for(let n=1;n<=10;n++)c.lineTo(...point(k,n/10));c.stroke()
+  const x=p.id%2?W:0,y=p.id>1?H:0,sx=x?-1:1,sy=y?-1:1;
+  const r=Math.min(W*.25,H*.27,142+variant*9)*(p.id>1?.66:1);
+  if(!dialog.open&&Math.hypot(pointer.x-x,pointer.y-y)<r)pullSilk(p,(pointer.x-x)*sx,(pointer.y-y)*sy,r);
+  stepThread(p,dt,performance.now());c.save();c.translate(x,y);c.scale(sx,sy);drawSilk(c,p,r,false);c.restore()
  }
- for(let a=.2;a<=1.01;a+=.16){
- c.beginPath();c.moveTo(...point(0,a));
- for(let k=1;k<=m;k++)c.quadraticCurveTo(...point(k-.5,a*.86),...point(k,a));c.stroke();
- if(!layer){const [u,v]=point(Math.ceil(a*5),a);dot(c,u,v,.86+.4*Math.cos(a*33+t*.002),'#ffdfae')}
- }
- }
- c.restore()
- }
- for(let i=0;i<36;i++){
- const y=H*(1-(i*.173+t*.000046*(.8+i%4*.22))%1),x=(i%2?W:0)+(i%2?-1:1)*(W*.14*(1+Math.sin(.001*t+i*.83))*((i*3%13+1)/14)+8);
- c.save();c.globalAlpha=.48+.31*Math.cos(t*.004+i);cloud(c,x,y,8,palette[0]+'69');dot(c,x,y,1.4,palette[1]);c.restore()
+ for(let i=0;i<32;i++){
+  const y=H*(1-(i*.173+t*.000046*(.8+i%4*.22))%1),x=(i%2?W:0)+(i%2?-1:1)*(W*.13*(1+Math.sin(.001*t+i*.83))*((i*3%13+1)/14)+8);
+  c.save();c.globalAlpha=.48+.31*Math.cos(t*.004+i);cloud(c,x,y,8,'#ff6c2269');dot(c,x,y,1.26,'#ffb657');c.restore()
  }
 }
+
 // У лучей общий мягкий профиль, который строим один раз.
 let raySheet;
 function sunBeam(){
@@ -2298,7 +2817,7 @@ function ignite(dt){
  for(let j=0;j<n;j++){
  const a=j*TAU/n+patternAngle+q.k*.26;
  const v=[180,92+(j%2)*114,175+Math.sin(a*5)*63,150+j*1.4,190+75*Math.cos(6*a),125+100*Math.sin(a*4)**2][variant]*(q.k?.72:1);
- sparks.push({x:q.x,y:q.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(variant===3?78:35),col:palette[(q.k+j%2)%4],life:1,spin:0,fire:true,r:rnd(.8,2),decay:rnd(.63,1.25)})
+ sparks.push({x:q.x,y:q.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(variant===3?78:35),col:gold11[(q.k+j%2)%4],life:1,spin:0,fire:true,r:rnd(.8,2),decay:rnd(.63,1.25)})
  }
  }
  rockets=rockets.filter(q=>q.delay>0);if(sparks.length>410)sparks.splice(0,sparks.length-410)
@@ -2307,12 +2826,12 @@ function impulse(x,y){
  if(still)return;
  waves.push({x,y,r:2,power:1});if(waves.length>6)waves.shift();
  if(active==='lunar')sparkShow(x,y);
- else burst(x,y,palette.slice(0,4),active==='birthday'?22:10,active==='birthday')
+ else burst(x,y,active==='birthday'?gold11:palette.slice(0,4),active==='birthday'?22:10,active==='birthday')
 }
 function popSprite(p){
  if(p.dead)return;
  const balloon=active==='birthday';
- if(!still)burst(p.x,p.y,palette.slice(0,4),balloon?62:46,balloon);
+ if(!still)burst(p.x,p.y,gold11,balloon?62:46,balloon);
  p.dead=1.75;
 }
 
@@ -2360,57 +2879,32 @@ function sideProp(p,c,t,dt){
  }
  c.restore()
 }
-function drawBat(c,x,y,s,phase,t){
- const flap=Math.sin(t*.012+phase)*s*.36;c.save();c.translate(x,y);c.scale(s/18,s/18);
- c.fillStyle='#20162d';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-7,-8,-17,-5);c.lineTo(-13,2);c.lineTo(-17,8);c.quadraticCurveTo(-7,6,-3,3);c.lineTo(0,7);c.lineTo(3,3);c.quadraticCurveTo(7,6,17,8);c.lineTo(13,2);c.lineTo(17,-5);c.quadraticCurveTo(7,-8,0,0);c.closePath();c.fill();
- c.strokeStyle='#9a6a9c';c.lineWidth=.8;c.beginPath();c.moveTo(-3,1);c.quadraticCurveTo(-11,-flap,-16,-5);c.moveTo(3,1);c.quadraticCurveTo(11,-flap,16,-5);c.stroke();c.restore()
-}
-function drawWitch(c,t){
- const cycle=19000,phase=(t%cycle)/cycle;if(phase>.27)return;
- const u=phase/.27,ease=u*u*(3-2*u),x=-75+ease*(W+150),y=H*(.17+.045*Math.sin(u*TAU*2));
- c.save();c.translate(x,y);c.rotate(-.05+Math.sin(t*.004)*.025);
- // Broom and bristles.
- c.strokeStyle='#9a633c';c.lineWidth=3;c.beginPath();c.moveTo(-22,8);c.lineTo(37,18);c.stroke();
- c.fillStyle='#bd8549';c.beginPath();c.moveTo(34,13);c.lineTo(54,8);c.lineTo(49,25);c.lineTo(31,20);c.closePath();c.fill();
- c.fillStyle='#26162e';c.beginPath();c.moveTo(-4,-2);c.quadraticCurveTo(7,-22,19,-4);c.lineTo(8,12);c.lineTo(-10,9);c.closePath();c.fill();
- c.fillStyle='#d5a6a1';c.beginPath();c.arc(8,-15,6,0,TAU);c.fill();
- c.fillStyle='#1b1027';c.beginPath();c.moveTo(-2,-18);c.lineTo(8,-42);c.lineTo(22,-18);c.closePath();c.fill();c.beginPath();c.ellipse(8,-18,14,2.5,0,0,TAU);c.fill();
- c.strokeStyle='#8e6a9b';c.lineWidth=1;c.beginPath();c.moveTo(0,-3);c.lineTo(-12,9);c.moveTo(12,-3);c.lineTo(22,9);c.stroke();
- c.restore();
- for(let i=0;i<5;i++)drawBat(c,x-40-i*34,y-12+Math.sin(t*.002+i*2)*13,7+i%2*3,i,t)
-}
-function drawGhostLights(c,t){
- for(let i=0;i<5;i++){
-  const x=(W*(.11+i*.19)+Math.sin(t*.00035+i*2.7)*24+W)%W;
-  const y=H*(.18+(i%3)*.24)+Math.cos(t*.00048+i*1.8)*18;
-  const r=5+2*Math.sin(t*.002+i);
-  c.save();c.globalAlpha=.4+.25*Math.sin(t*.0024+i*3);cloud(c,x,y,r*3.5,i%2?'#75e8b5':'#e6a9ff');
-  c.fillStyle=i%2?'#b8ffdb':'#f2caff';c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x+r*1.2,y-r*.2,x+r*.65,y+r);c.quadraticCurveTo(x,y+r*.35,x-r*.65,y+r);c.quadraticCurveTo(x-r*1.2,y-r*.2,x,y-r);c.fill();
-  c.restore()
- }
-}
-function drawSpringCorners(c,t){
- const corners=[[14,Math.max(126,H*.28),1],[W-14,Math.max(126,H*.31),-1],[18,H-26,1],[W-18,H-24,-1]];
- for(let k=0;k<corners.length;k++){
-  const [x,y,dir]=corners[k];c.save();c.translate(x,y);c.scale(dir,1);
-  c.strokeStyle=k%2?'#8f79c7a8':'#64cba7a8';c.lineWidth=1.5;c.beginPath();c.moveTo(0,25);c.bezierCurveTo(12,8,-4,-2,9,-25);c.stroke();
-  for(let j=0;j<4;j++){
-   const yy=13-j*11,xx=5+Math.sin(t*.0007+j+k)*2;
-   c.save();c.translate(xx,yy);c.rotate(-.5+j*.3);
-   c.fillStyle=['#a6f0cf','#c9a9f4','#9ddaff','#f5d88d'][(j+k+variant)%4];c.beginPath();c.ellipse(0,0,3.2,6,0,0,TAU);c.fill();c.restore();
-  }
-  for(let j=0;j<2;j++){
-   const yy=-14+j*22;c.fillStyle=j?'#f4c9e6':'#fff0bd';c.beginPath();c.arc(8,yy,3.4,0,TAU);c.fill();
-   c.strokeStyle='#ffffffb0';c.lineWidth=1;c.beginPath();c.arc(8,yy,5,0,TAU);c.stroke();
-  }
-  c.restore()
- }
-}
 function drawSeasonEnvironment(c,t,dt){
- if(active==='halloween'){drawWitch(c,t);drawGhostLights(c,t)}
- else if(active==='easter')drawSpringCorners(c,t);
- // summer waves and autumn/lunar/birthday ornaments are already layered by sunset(),
- // seasonal ring geometry, ropeFrame() and the dedicated floaters.
+ if(active==='birthday'){
+  c.save();c.globalCompositeOperation='screen';
+  for(let side=0;side<2;side++)for(let j=0;j<7;j++){
+   c.beginPath();for(let i=0;i<=72;i++){
+    const u=i/72,x=(.028+.017*Math.sin(u*11+variant+t*.0006+j*.11))*W+4*Math.sin(u*23+j);
+    c.lineTo(side?W-x:x,u*H)
+   }
+   c.lineWidth=j===3?1.2:.67;c.strokeStyle=j===3?'#ffcd7177':palette[0]+'50';c.stroke()
+  }
+  c.restore()
+ }
+ if(active!=='halloween'||still)return;
+ const u=(t+500)%46000/9600;if(u>1)return;
+ const x=W*(.46+.56*u),y=H*(.224+.022*Math.sin(u*9)),r=Math.min(48,W*.056);
+ c.save();c.globalAlpha=Math.min(1,u*7,(1-u)*7)*.81;
+ cloud(c,W*.762,H*.205,r*2.36,'#ff853979');
+ nuanced(c,W*.762,H*.205,r,r,['#ffe3bd','#f2a876','#b75e3b']);
+ c.translate(x,y);c.scale(r/88,r/88);c.rotate(-.08);c.fillStyle='#100c1a';
+ c.fill(new Path2D('M-34 7L-17 9L34 4L34 6L-16 12L-34 18L-29 13L-40 16L-32 11L-42 9Z M-24 6Q-10 4 -4 -9L-8 -14L-15 -15L-4 -19L-5 -27L-10 -30L0 -29L6 -18L14 -15L6 -14L7 -9L3 -8L13 3L19 4L9 5L2 0L6 7L13 10L8 22L15 25L4 25L6 13L-8 9L-22 12L-16 6Z'));
+ for(let i=0;i<8;i++){
+  const flap=Math.sin(i*4+t*.014)*7;
+  c.save();c.translate(-44-i*17,-9+Math.sin(i*5+t*.002)*29);c.rotate(.35*Math.cos(i));
+  c.beginPath();c.moveTo(0,2);c.quadraticCurveTo(-5,flap-4,-13,flap);c.quadraticCurveTo(-7,flap+1,-6,5);c.quadraticCurveTo(-3,3,0,8);c.quadraticCurveTo(3,3,6,5);c.quadraticCurveTo(7,flap+1,13,flap);c.quadraticCurveTo(5,flap-4,0,2);c.fill();c.restore()
+ }
+ c.restore()
 }
 
 function seasonFrame(c,t,dt){
@@ -2430,7 +2924,7 @@ function seasonFrame(c,t,dt){
    p.vx*=Math.exp(-dt*2.76);p.vy*=Math.exp(-dt*2.68);
    p.x+=dt*(Math.sin(p.phase+t*.0011+patternAngle)*18+p.vx+(variant-2)*4+(leaf?12:0));
    p.y+=dt*(p.vy+(snow?42:leaf?39:summer?-17:-12)*p.v);
-   if((snow||leaf)&&land(p,prev,s)){p.y=-rnd(10,55);p.x=rnd(0,W);continue}
+   if(leaf&&land(p,prev,s)){p.y=-rnd(10,55);p.x=rnd(0,W);continue}
    if(p.y>H+55)p.y=-35;if(p.y< -55)p.y=H+32;
    if(p.x< -37)p.x=W+35;if(p.x>W+37)p.x=-32
   }
@@ -2443,7 +2937,7 @@ function seasonFrame(c,t,dt){
    c.scale(1,1+Math.min(3,Math.abs(p.vx)*.016));c.fillStyle=p.id%3?'#ffc856':'#ffeba0';
    c.fillRect(-.54,-p.size*1.55,1.08,p.size*2.9)
   }else if(egg){
-   c.globalAlpha*=.54;c.rotate(t*.00075+patternAngle);c.fillStyle=palette[p.id%4];c.fillRect(-1.3,-1.7,2.6,4)
+   c.globalAlpha*=.67;cloud(c,0,0,p.size*3,palette[p.id%4]+'77');dot(c,0,0,p.size*.63,palette[1])
   }else{
    if(p.size>1.8)cloud(c,0,0,p.size*3.4,'#e1f4ff4a');dot(c,0,0,p.size,'#f2fcff')
   }
@@ -2452,7 +2946,7 @@ function seasonFrame(c,t,dt){
  for(const p of sparks){
   const prev=p.y;p.life-=dt*p.decay;p.x+=p.vx*dt;p.y+=p.vy*dt;
   p.vy+=(p.confetti?345:116)*dt;p.vx*=Math.exp(-1.25*dt);
-  if(p.confetti&&s==='birthday'&&land(p,prev,'birthday')){p.life=0;continue}
+
   c.save();c.globalAlpha=clamp(p.life*1.6,0,1);
   if(p.confetti){
    c.translate(p.x,p.y);c.rotate(t*.005+p.spin);c.scale(1,.38+.62*Math.abs(Math.sin(t*.011+p.spin)));c.fillStyle=p.col;
@@ -2474,6 +2968,7 @@ function movePointer(a){
  skyTrails.push({x,y,life:1});if(skyTrails.length>24)skyTrails.shift();pointer.t=t
  }
  Object.assign(pointer,{x,y,nx:x/W*2-1,ny:y/H*2-1});
+ touchBanks(a);interactTrim(a);
  if(active==='birthday'&&!dialog.open)for(const p of floaters)if(!p.dead&&Math.hypot(x-p.x,y-p.y)<p.size*1.08)popSprite(p);
  if(!still&&a.pointerType!=='touch'){
  const card=a.target.closest('.card,.banner');
@@ -2532,68 +3027,201 @@ function starField(t,dt){
 }
 
 
-function addRope(el){
- if(el.querySelector(':scope > .rope'))return;
- const canvas=document.createElement('canvas'),head=el.tagName==='HEADER',flags=active==='autumn'||active==='birthday';
- canvas.className='rope';canvas.setAttribute('aria-hidden','true');canvas.style.cssText='position:absolute;width:100%;height:48px;left:0;top:'+(head?'-5px':'-4px')+';z-index:3;pointer-events:none;border-radius:inherit';
- el.append(canvas);garlands.push({el,canvas,head,flags,width:0,pieces:[]})
+// Орнамент на самом элементе. Рисуем только при изменении размеров или варианта.
+const trimSizer=new ResizeObserver(entries=>{
+ for(const {target} of entries)paintTrim(target)
+});
+const gold11=['#ffd580','#ffc855','#fff1bb','#cd7e28'];
+function ornamentCanvas(el,cls,w,h){
+ const canvas=document.createElement('canvas');canvas.className='orn11 '+cls;canvas.setAttribute('aria-hidden','true');
+ canvas.style.width=w+'px';canvas.style.height=h+'px';el.append(canvas);return ctxSize(canvas,w,h,Math.min(2,devicePixelRatio||1))
 }
-function ropeFrame(g,t,dt){
- const b=g.canvas.getBoundingClientRect();if(b.bottom<0||b.top>H||b.width<1)return;
- const w=g.el.clientWidth,flag=g.flags,small=w<560&&g.head;
- const depth=g.head?(small?9:13):12,length=g.head?(small?99+variant*6:160+variant*15):Math.min(166+variant*11,w);
- const segments=Math.max(1,Math.round(w/length)),step=w/segments,points=Math.max(3,Math.round(step/(flag?33:g.head?38:42)));
- const y=x=>4+depth*4*(x/step%1)*(1-x/step%1);
- if(g.width!==w){
-  g.width=w;g.ctx=ctxSize(g.canvas,w,48);g.pieces=[];
-  for(let i=0;i<points*segments;i++){
-   const x=(i+.5)*w/(points*segments);g.pieces.push({x,y:y(x),angle:0,v:0,bright:0,inZone:false})
+function nuanced(c,x,y,rx,ry,colors,rot=0){
+ c.save();c.translate(x,y);c.rotate(rot);c.scale(rx,ry);
+ const g=c.createRadialGradient(-.36,-.46,.01,0,0,1.05);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));dot(c,0,0,1,g);c.restore()
+}
+function berry(c,x,y,r){
+ nuanced(c,x,y,r,r,['#fff3c9','#ff5965','#ae112d','#3d081e'])
+}
+function flame11(c,x,y,r){
+ cloud(c,x,y,r*5,'#ff912567');cloud(c,x,y,r*2.7,'#ffbe456b');
+ nuanced(c,x,y,r*.44,r,['#ffffff','#fff8ba','#ffbb3a','#f4831b55'],.12)
+}
+function candle11(c,x,y,h){
+ const g=c.createLinearGradient(x-5,0,x+5,0);
+ ['#813d23','#ffe6ab','#f4be73','#934a24'].forEach((a,i)=>g.addColorStop(i/3,a));
+ c.fillStyle=g;c.fillRect(x-5,y-h,10,h);nuanced(c,x,y-h,5,1.9,['#fff8c4','#d37a43']);
+ c.fillStyle='#622513';c.fillRect(x-.5,y-h-5,1,6);flame11(c,x,y-h-7,5.2)
+}
+function lantern11(c,x,y,r){
+ c.save();c.translate(x,y);c.scale(r/18,r/18);cloud(c,0,2,43,'#ff701d60');
+ if(active==='autumn'){
+  c.lineWidth=1.3;c.strokeStyle='#cca05c';c.beginPath();c.arc(0,-16,5,0,TAU);c.stroke();
+  c.fillStyle='#33201c';c.fill(new Path2D('M-15 -9L-4 -18H4L15 -9Z M-12 13H12V17H-12Z'));
+  c.fillStyle='#ffae3c73';c.fillRect(-10,-9,20,22);flame11(c,0,4,8);
+  c.fillStyle='#362324';for(const dx of [-11,-7,7,10])c.fillRect(dx,-9,1.6,22)
+ }else{
+  nuanced(c,0,0,17,17.5,['#ffe080','#ef7029','#c82024','#5b071d']);
+  const metal=c.createLinearGradient(-10,0,10,0);['#87501f','#fff2ad','#ba6b18'].forEach((a,i)=>metal.addColorStop(i/2,a));
+  for(let i=-3;i<=3;i++){
+   c.strokeStyle=i%2?'#ffbf5399':'#62102199';c.lineWidth=.68;c.beginPath();c.moveTo(i*2.75,-15);
+   c.bezierCurveTo(i*6.2,-8,i*6.2,8,i*2.75,15);c.stroke()
+  }
+  for(const yy of [-18,14]){c.fillStyle=metal;c.fillRect(-9,yy,18,4)}
+  c.fillStyle='#ffad44';c.fillRect(-.65,17,1.3,8);berry(c,0,23,2.4);
+  for(let i=-3;i<=3;i++){c.strokeStyle=i%2?'#e3522d':'#ffb024';c.beginPath();c.moveTo(0,25);c.lineTo(i,35-Math.abs(i));c.stroke()}
+  flame11(c,0,4,6)
+ }
+ c.restore()
+}
+function orb11(c,x,y,r,facet,col){
+ c.save();c.translate(x,y);
+ cloud(c,0,0,r*1.95,col+'48');
+ nuanced(c,0,0,r,r,['#fff8ec',col,col+'66','#21152cbb',col]);
+ c.beginPath();c.arc(0,0,r,0,TAU);c.strokeStyle='#fff9eaad';c.lineWidth=.75;c.stroke();c.clip();
+ if(facet)for(let k=0;k<8;k++){
+  c.rotate(Math.PI/4);c.fillStyle=k%2?'#190f432b':'#ffffff41';c.fill(new Path2D('M0 0L-6 -16H6Z'))
+ }
+ c.strokeStyle='#ffffffb3';c.lineWidth=r*.11;c.beginPath();c.arc(0,0,r*.79,3.8,4.52);c.stroke();
+ c.lineWidth=.75;c.beginPath();c.arc(0,0,r*.89,.48,1.67);c.stroke();c.restore()
+}
+function cornerArt(el,index){
+ const c=ornamentCanvas(el,'corner11',96,86);
+ c.translate(5,2);cloud(c,51,59,39,'#ffd6882b',.5);
+ if(active==='winter'){
+  for(const [x,y,w,h,tone] of [[15,39,26,27,'#0e6262'],[33,46,30,22,'#ac2037']]){
+   const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,tone);g.addColorStop(1,'#23112a');
+   c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle=tone;c.fillRect(x-2,y,w+4,5);
+   c.fillStyle='#f9c96d';c.fillRect(x+w*.41,y,w*.15,h);
+   for(const s of [-1,1]){c.beginPath();c.ellipse(x+w*.48+s*5,y-3,6,2.8,s*.53,0,TAU);c.strokeStyle='#ffd575';c.lineWidth=1.4;c.stroke()}
+  }
+ }else if(active==='easter'){
+  c.strokeStyle='#daa95f';c.lineWidth=2;c.beginPath();c.arc(35,51,16,Math.PI,TAU);c.stroke();
+  for(let i=0;i<4;i++)nuanced(c,22+i*8,49+Math.sin(i*3)*4,5.4,8,['#fcffed',palette[i],palette[4]],i*.38-.6);
+  c.fillStyle='#925431';c.fill(new Path2D('M14 50H57L51 67H21Z'));
+  for(let i=0;i<6;i++){c.strokeStyle=i%2?'#ffcf83':'#c48446';c.lineWidth=1.6;c.beginPath();c.moveTo(15+i,51+i*2.8);c.lineTo(56-i,51+i*2.8);c.stroke()}
+ }else if(active==='autumn'){
+  for(let i=0;i<7;i++){
+   c.save();c.translate(49,67);c.rotate(-1.07+i*.19);c.strokeStyle='#d2a15d';c.beginPath();c.moveTo(0,0);c.lineTo(0,-48);c.stroke();
+   for(let j=0;j<10;j++)nuanced(c,j%2?2:-2,-25-j*2,1.7,4.4,['#ffe7a4','#ab6124'],j%2?.46:-.46);c.restore()
+  }
+  for(let i=0;i<15;i++)berry(c,27+Math.sin(i*12)*10,54+Math.cos(i*8)*7,3.15);
+  lantern11(c,64,48,18);return
+ }else if(active==='halloween'){
+  c.save();c.translate(36,48);drawSprite(c,'halloween',index,24);c.restore()
+ }else if(active==='lunar')return;
+ candle11(c,66,67,27);candle11(c,78,67,18);
+ if(active==='summer'||active==='birthday'){
+  candle11(c,52,67,32);
+  for(let i=0;i<13;i++)star(c,24+Math.sin(i*6.67)*19,42+Math.cos(i*3)*23,i%4===0?3:1,'#ffda8d')
+ }
+}
+function paintTrim(el){
+ const w=el.clientWidth,head=el.tagName==='HEADER',k=[w,active,variant].join('-');
+ if(!el.isConnected||!w||el.dataset.trim===k)return;
+ el.dataset.trim=k;el.querySelectorAll(':scope > .orn11').forEach(n=>n.remove());
+ if(!editions[active])return;
+ const ix=Number(el.dataset.trimIndex)||0,rand=rng(507+ix*773+variant*919);
+ const c=ornamentCanvas(el,'swag11',w,66);
+ const span=w/Math.max(1,Math.round(w/(head?210:183)));
+ const y=x=>11+(head?7:9)*Math.sin(Math.PI*x/span)**2;
+ const winter=active==='winter',spring=active==='easter',party=active==='birthday',lunar=active==='lunar';
+ if(active!=='halloween'){
+  c.lineWidth=party?5:winter?3:1.15;c.strokeStyle=winter?'#144341':spring?'#60b687':party?palette[4]:'#c38a41';
+  c.beginPath();for(let x=0;x<=w;x+=2)c.lineTo(x,y(x));c.stroke();
+  c.lineWidth=.8;c.strokeStyle=party?'#ffe9a2':'#fee2a488';c.beginPath();
+  for(let x=0;x<w;x+=2)c.lineTo(x,y(x)+(party?3:lunar?4:1));c.stroke();
+ }
+ if(winter){
+  for(let x=0;x<w;x+=1.35){
+   const tilt=(x%65<32?1:-1);
+   c.lineWidth=.55+rand()*.65;c.strokeStyle=['#073030','#24675b','#10413e','#8fcabc','#307f6d'][Math.floor(rand()*5)];
+   c.beginPath();for(let i=0;i<4;i++){c.moveTo(x,y(x));c.lineTo(x+tilt*(4+rand()*12),y(x)+rand()*17-9)}c.stroke()
+  }
+  for(let x=22;x<w;x+=58+rand()*24){berry(c,x,y(x),2.6);berry(c,x+4,y(x)+2,2.3);berry(c,x+3,y(x)-2,2.2)}
+ }
+ if(spring||active==='autumn'){
+  for(let x=9;x<w-5;x+=spring?10:29){
+   c.save();c.translate(x,y(x));
+   if(spring){
+    for(const a of [-1,1])nuanced(c,3,a*4,2.4,6,['#adfcd8','#1f795d'],a*.86);
+    if(rand()>.62){for(let j=0;j<5;j++){c.rotate(TAU/5);nuanced(c,0,4,2.8,5,['#fff7ee',j%2?'#dca0fc':'#daafdc'])}dot(c,0,0,2,'#ffd66e')}
+   }else{
+    c.rotate((rand()-.5)*.24);const g=c.createLinearGradient(-9,0,9,0);g.addColorStop(0,'#6b3114');g.addColorStop(.6,'#cb8e36');g.addColorStop(1,'#64351f');
+    c.fillStyle=g;c.strokeStyle='#f9d189b8';const path=new Path2D('M-10 0H10L0 17Z');c.fill(path);c.stroke(path)
+   }
+   c.restore()
   }
  }
- const c=g.ctx;c.clearRect(0,0,w,48);
- c.lineWidth=1.5;c.strokeStyle=flag?'#cf8744':'#7e6a9c';
- c.globalAlpha=.78;c.beginPath();c.moveTo(0,4);for(let n=0;n<segments;n++)c.quadraticCurveTo(step*(n+.5),depth*2+4,step*(n+1),4);c.stroke();c.globalAlpha=1;
- const cols=palette.slice(0,4);
- g.pieces.forEach((p,i)=>{
-  const dx=pointer.x-b.left-p.x,dy=pointer.y-b.top-p.y-8;
-  const near=dx*dx+dy*dy<720;
-  if(near&&!p.inZone&&!dialog.open){
-    p.v=dx>0?-10:10;p.bright=1;
+ if(lunar){
+  for(let x=10;x<w-11;x+=27){c.save();c.translate(x,y(x)+2);c.rotate(.7854);c.strokeStyle='#ffdb76b3';c.strokeRect(-3,-3,6,6);c.restore()}
+ }
+ if(winter||active==='summer'||party){
+  for(let x=12;x<w;x+=32+variant*2){
+   const col=winter?['#ffe68a','#ff5975','#59e5d3','#90afff','#ffbb66'][Math.floor(rand()*5)]:'#ffda7c';
+   const yy=y(x)+5;cloud(c,x,yy,12,col+'a9');nuanced(c,x,yy,2.25,3.3,['#fffceb','#fffbd1',col])
   }
-  p.inZone=near;p.v-=p.angle*76*dt;p.v*=Math.exp(-3.2*dt);p.angle+=p.v*dt;p.bright*=Math.exp(-3.9*dt);
-  const a=still?0:p.angle+Math.sin(t*.002+i)*.078;
-  c.save();c.translate(p.x,p.y);c.rotate(a);
-  const col=cols[(i+variant)%cols.length];
-  if(flag){
-    flag7(c,col,i)
-  }else{
-    c.fillStyle='#b8a3c7';c.fillRect(-1.6,0,3.2,4);
-    const y0=small?6.6:7.8,bright=.68+Math.sin(i*3.2+t*.0025+Math.cos(i*1.3))*.22;
-    c.globalCompositeOperation='lighter';c.globalAlpha=clamp(bright+p.bright,.15,1);
-    cloud(c,0,y0,(small?10:14)+p.bright*12,col+'57');
-    cloud(c,0,y0,7,col+'88');c.fillStyle=col;c.beginPath();c.ellipse(0,y0,small?2.15:2.72,small?3.2:4.15,0,0,TAU);c.fill();
-    if(variant%3===1)star(c,0,y0,4.4,col);else if(variant%3===2){c.strokeStyle=col;c.lineWidth=.85;c.beginPath();c.arc(0,y0,5,0,TAU);c.stroke()}c.globalAlpha=.97;dot(c,-.45,y0-.5,1.35,'#fff5ee');if(p.bright>.03){c.globalAlpha=p.bright;star(c,0,y0,7,'#fff8f1')}
+ }
+ if(lunar||party||winter){
+  const count=head?Math.max(2,Math.floor(w/177)):2;
+  for(let i=0;i<count;i++){
+   const x=head?(i+.5)*w/count:i===0?19:w-19;
+   const pc=ornamentCanvas(el,'hang11',54,86),s=pc.canvas;
+   s.style.left=x-27+'px';s.style.top=y(x)-10+'px';s.style.setProperty('--delay',-rand()*5+'s');
+   pc.translate(27,0);pc.strokeStyle='#ffe5a0be';pc.lineWidth=.9;pc.beginPath();pc.moveTo(0,0);pc.lineTo(0,22);pc.stroke();
+   if(head){pc.translate(0,-3);pc.scale(.46,.46)}
+   if(lunar)lantern11(pc,0,31,16);
+   else if(winter&&(i+ix+variant)%2){pc.translate(0,31);drawSprite(pc,'winter',ix,13)}
+   else orb11(pc,0,31,party?15:11,winter,(party?[palette[0],'#ecbe64']:['#dd4360','#58c5d5','#e7ac4a'])[(i+ix+variant)%(party?2:3)])
   }
-  c.restore()
+ }
+ if(!head&&w>178&&!lunar)cornerArt(el,ix)
+}
+function adorn(){
+ const targets=$$('header,.card,.banner,.account section.panel,.login,.panel:not(.tabs):not(.account *):not(.row)');
+ for(const el of trimmed11)if(!el.isConnected||!targets.includes(el)){trimSizer.unobserve(el);trimmed11.delete(el)}
+ targets.forEach((el,i)=>{
+  if(!trimmed11.has(el)){el.dataset.trimIndex=i;trimmed11.add(el);trimSizer.observe(el)}
+  paintTrim(el)
  })
+}
+const trimmed11=new Set();
+function interactTrim(ev,click=false){
+ const el=ev.target.closest?.('[data-trim]');if(!el||dialog.open)return;
+ for(const n of el.querySelectorAll(':scope>.hang11,:scope>.corner11')){
+  if(n.hidden)continue;
+  const r=n.getBoundingClientRect(),x=r.left+r.width*.5,y=r.top+r.height*.46,d=Math.hypot(ev.clientX-x,ev.clientY-y);
+  if(d>57)continue;
+  if((active==='birthday'&&n.matches('.hang11')&&d<21)||(click&&active==='halloween'&&n.matches('.corner11')&&d<33)){
+   n.hidden=true;if(!still)burst(x,y,active==='birthday'?gold11:['#ff8431','#ffc572','#ff4e21'],48,active==='birthday');
+   setTimeout(()=>{if(n.isConnected)n.hidden=false},3600);return true
+  }
+  if(!click&&!still&&n.matches('.hang11')&&!n.swing){
+   const a=clamp(speedX*.022+(ev.clientX<x?10:-10),-32,32);
+   n.swing=n.animate([0,a,-a*.66,a*.38,-a*.2,0].map(v=>({transform:'rotate('+v+'deg)'})),{duration:1540,easing:'ease-in-out'});
+   n.swing.onfinish=()=>n.swing=null
+  }
+ }
 }
 
 // Проверка прав всегда использует роль из profiles. Локальный просмотр не меняет чужие страницы.
 const canPreview=()=>Boolean(user&&['owner','admin'].includes(profile?.role)&&!profile.blocked);
 function eventPanel(){
- return `<p>По календарю сейчас — <span id="eventCalendar">${EVENTS[calendar()]}</span>. Предпросмотр действует только в этой вкладке.</p><div class="effectsList">${Object.entries(EVENTS).map(([id,title])=>`<button class="choice" data-event="${id}" aria-pressed="${previewEvent===id}">${title}</button>`).join('')}</div>
+ return `<p>По календарю сейчас — <span id="eventCalendar">${EVENTS[calendar()]}</span>. Предпросмотр действует только в этой вкладке.</p><div class="effectsList">${Object.entries(EVENTS).map(([id,title])=>`<button class="choice" data-event="${id}" aria-pressed="${previewEvent===id}">${title}${id==='birthday'?' · 20.10':''}</button>`).join('')}</div>
  <div id="variations" ${editions[active]?'':'hidden'}>
  <div class="switchRow"><b>Оформление сезона</b><label class="check"><input type="checkbox" id="yearly" ${customVariant===null?'checked':''}>По году</label></div>
  <div class="contours">${Array.from({length:6},(_,i)=>"<button type=\"button\" class=\"choice\" data-v=\""+i+'">Вариация '+(i+1)+'</button>').join('')}</div>
  <button type="button" class="textlink fit" id="resetEggs" hidden>Начать тестовую охоту заново</button></div>
- <div class="status" id="previewStatus" role="status">На сайте — ${EVENTS[season()]}</div><a class="btn primary" href="#/">Посмотреть главную</a>`;
+ <div class="status" id="previewStatus" role="status">На сайте — ${EVENTS[season()]}</div>${salePanel()}<a class="btn primary" href="#/">Посмотреть главную</a>`;
 }
 function adminEvents(){
  const wanted=canPreview();
- if(wanted){acctTabs.staff=['people','Игроки и роли'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков']}else{delete acctTabs.inbox;
+ if(wanted){
+ acctTabs.launcher=['down','Релизы лаунчера'];acctTabs.audit=['shield','Камера наблюдения и логи'];acctTabs.purchases=['coin','Покупки и заказы'];acctTabs.staff=['people','Игроки и роли'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков']}else{delete acctTabs.inbox;
  delete acctTabs.events;delete acctTabs.staff;
+ delete acctTabs.launcher;delete acctTabs.audit;delete acctTabs.purchases;
  if(previewEvent!=='auto'||customVariant!==null){previewEvent='auto';customVariant=null;switchSeason(true)}
- if(['events','inbox','staff'].includes(section))section='profile'
+ if(['events','inbox','staff','launcher','audit','purchases'].includes(section))section='profile'
  }
 }
 function selectEvent(id){
@@ -2832,11 +3460,7 @@ function reward(){
  }
 }
 function decorate(node){
- const winter=active==='winter';
- if(winter||active==='autumn'||active==='birthday'){
-  if(node===main||node===document)addRope($('header'));
-  if(winter||active==='autumn')node.querySelectorAll('.card,.banner').forEach(addRope)
- }
+ adorn();
  if(node===main||node===document)rebuildSky();
  if(node!==dialog){findSurfaces();hunt();updatePreview()}
  sceneDirty=true
@@ -2846,9 +3470,9 @@ function switchSeason(force=false){
  if($('#eventCalendar'))$('#eventCalendar').textContent=EVENTS[calendar()];
  if(!force&&active===next&&variant===(customVariant??yearVariant()))return;
  fadeScene();changeStar(next);active=next;applyTheme();silkScroll();
- $$('.rope,.snow,.easterEgg,#huntCount').forEach(el=>el.remove());
+ $$('.rope,.easterEgg,#huntCount').forEach(el=>el.remove());
  clearNests();
- eggSlots=[];garlands=[];sparks=[];waves=[];dust=[];fallouts=[];rockets=[];banks=new WeakMap();spawnSeason();decorate(document)
+ eggSlots=[];garlands=[];sparks=[];waves=[];dust=[];fallouts=[];rockets=[];spawnSeason();decorate(document)
 }
 function loop(t){
  if(document.hidden)return;
@@ -2859,8 +3483,7 @@ function loop(t){
  sceneDirty=false;
  pointer.ax+=(pointer.nx-pointer.ax)*dt*3.1;pointer.ay+=(pointer.ny-pointer.ay)*dt*3.1;
  paintOrbit(still?0:t);starField(still?0:t,dt);seasonFrame(front,still?0:t,dt);
- garlands=garlands.filter(g=>g.canvas.isConnected);
- for(const g of garlands)ropeFrame(g,still?0:t,dt)
+
 }
 function atmosphere(){
  ready=true;
@@ -2876,6 +3499,7 @@ function atmosphere(){
  
  document.addEventListener('click',a=>{
   if(a.detail===0||dialog.open)return;
+  if(interactTrim(a,true)){a.preventDefault();a.stopImmediatePropagation();return}
   impulse(a.clientX,a.clientY);
   if(a.target.closest('button,a,input,select,textarea,summary,label'))return;
   if(active==='halloween'||active==='birthday')for(const p of floaters){
@@ -2884,9 +3508,9 @@ function atmosphere(){
  },true);
  let timeout;
  addEventListener('resize',()=>{clearTimeout(timeout);timeout=setTimeout(()=>{
-  resizeSky();$$('.snow').forEach(el=>el.remove());decorate(document)
+  resizeSky();decorate(document)
  },100)});
- addEventListener('scroll',()=>{sceneDirty=true;resetTilt()},{passive:true});
+ addEventListener('scroll',()=>{sceneDirty=true;resetTilt();for(const b of banks.values())b.hoverUntil=0},{passive:true});
  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frameId);if(!document.hidden){switchSeason();sceneDirty=true;frameId=requestAnimationFrame(loop)}});
  let stamp=calendar()+yearVariant();
  function checkCalendar(){
@@ -2907,28 +3531,105 @@ function atmosphere(){
 }
 
 
-const rates=Object.fromEntries(Object.entries(eventWindows).map(([k,v])=>[k,v[2]]));
-let quote=null,quoteRequest=0;
+const defaultRates={
+ winter:[20,25,30],lunar:[8,16,22],easter:[5,15,20],summer:[10,20,25],
+ autumn:[10,12,18],birthday:[15,25,35],halloween:[13,18,23]
+};
+let quote=null,quoteRequest=0,priceChannel;
+function seasonalRate(ev,days){
+ const i=STUDIO.plans.findIndex(p=>p.days===days);
+ return quote?.seasons?.[dbEvent(ev)]?.[days]??defaultRates[ev]?.[i]??0
+}
 function offer(p,preview=false){
- const ev=preview?active:calendar(),live=!preview&&quote?.event===dbEvent(ev)&&quote.edition===edition6();
- const pct=live?quote.pct:rates[ev]||0;
- return {amount:live?quote.prices[p.days]:Math.round(p.price*(100-pct)/100),pct};
+ const ev=preview?active:calendar(),live=quote?.event===dbEvent(ev)&&quote.edition===edition6();
+ const pct=live?quote.discounts[p.days]:seasonalRate(ev,p.days);
+ return {amount:live?quote.prices[p.days]:Math.round(p.price*(100-pct)/100),pct}
 }
 function cost(p,preview=false){
  const {amount,pct}=offer(p,preview);
  return `<div class="priceRow">${pct?`<span class="rebate">−${pct}%</span><s>${rub(p.price)}</s>`:''}<strong class="money">${rub(amount)}</strong></div>`
 }
+function salePanel(){
+ return `<form id="seasonSale" class="stack" hidden>
+ <h3 id="saleTitle"></h3><div class="saleGrid">${STUDIO.plans.map(p=>`<label>${p.name} %<input name="d${p.days}" type="number" step="1" min="0" max="99" inputmode="numeric" required><output></output></label>`).join('')}</div>
+ <small>Целое число от 0 до 99. Ноль отключает скидку. Сохранённые значения действуют каждый год в даты выбранного события.</small>
+ <button type="submit" class="btn primary fit">Сохранить скидки</button>${statusBox}</form>`
+}
+function editRates(force=false){
+ const f=$('#seasonSale');if(!f)return;
+ f.hidden=!defaultRates[active]||!canPreview();
+ if(f.hidden)return;
+ const key=dbEvent(active),current=quote?.seasons?.[key],same=f.dataset.key===key;
+ if(!force&&same&&(f.dataset.dirty||f.dataset.revision===String(current?.revision??0)))return;
+ f.dataset.key=key;f.dataset.revision=current?.revision??0;delete f.dataset.dirty;
+ $('#saleTitle').textContent='Скидки · '+EVENTS[active];
+ const inputs=[...f.querySelectorAll('input')],msg=f.querySelector('.status'),btn=f.querySelector('button');
+ feedback(msg,'');
+ function amounts(){
+  inputs.forEach((input,i)=>{
+   const p=STUDIO.plans[i];
+   input.nextElementSibling.textContent=input.validity.valid?rub(Math.round(p.price*(100-input.valueAsNumber)/100)):'—'
+  })
+ }
+ inputs.forEach((input,i)=>input.value=seasonalRate(active,STUDIO.plans[i].days));amounts();
+ f.oninput=()=>{f.dataset.dirty='1';amounts();feedback(msg,'')};
+ f.onsubmit=async ev=>{
+  ev.preventDefault();
+  if(!db||!canPreview()||btn.disabled||active!==visualEvent(key)||!f.reportValidity())return;
+  const [p_week,p_month,p_year]=inputs.map(i=>i.valueAsNumber);
+  const uid=user.id,revision=Number(f.dataset.revision);
+  btn.disabled=true;inputs.forEach(i=>i.readOnly=true);feedback(msg,'Сохраняем…');
+  try{
+   if(!revision){
+    await prices6();
+    if(!quote?.seasons?.[key])throw {code:'PGRST202'};
+    if(f.dataset.key===key){editRates(true);feedback(msg,'Загружены актуальные ставки. Проверь их перед сохранением.')}
+    return
+   }
+   const data=await request(db.rpc('studio_set_discounts',{p_event:key,p_week,p_month,p_year,p_revision:revision}));
+   if(!data?.seasons?.[key]||!validTariff(data))throw Error('tariff');
+   ++quoteRequest;acceptTariff(data);
+   priceChannel?.postMessage('refresh');
+   if(user?.id!==uid||!canPreview())return;
+   if(f.isConnected&&f.dataset.key===key){editRates(true);feedback(msg,'Скидки сохранены. Для созданных заказов сумма остаётся прежней.')}
+   notify('Скидки сохранены · '+EVENTS[visualEvent(key)])
+  }catch(err){
+   if(!f.isConnected||f.dataset.key!==key)return;
+   if(err.code==='40001'){await prices6();if(f.dataset.key!==key)return;editRates(true)}
+   feedback(msg,err.code==='40001'?'Скидки изменил другой администратор. Проверь актуальные значения.':
+    err.code==='42501'?'Недостаточно прав для изменения скидок.':
+    err.code==='PGRST202'?'Проверь подключение к Supabase и установку миграции 011.':'Не удалось подтвердить сохранение. Проверь подключение и повтори попытку.',true)
+  }finally{btn.disabled=false;inputs.forEach(i=>i.readOnly=false)}
+ }
+}
+function validTariff(q){
+ return !!q&&STUDIO.plans.every(({days,price})=>{
+  const pct=q.discounts?.[days];
+  return Number.isInteger(pct)&&pct>=0&&pct<=99&&q.prices?.[days]===Math.round(price*(100-pct)/100)
+ })
+}
+function acceptTariff(data){
+ const before=STUDIO.plans.map(p=>offer(p,true).amount+':'+offer(p).amount);
+ quote=data;
+ const changed=STUDIO.plans.some((p,i)=>before[i]!==offer(p,true).amount+':'+offer(p).amount);
+ if(route==='account'&&section==='events')updatePreview();
+ if(changed&&(route==='plans'||(route==='account'&&section==='buy'&&user)))render();
+ else if($('#loginPrice'))$('#loginPrice').textContent=rub(offer(getPlan()).amount)
+}
 async function prices6(){
  if(!db)return;
  const token=++quoteRequest;
  try{
- const data=await request(db.rpc('studio_prices'));
- if(token!==quoteRequest||!data?.prices||data.event!==dbEvent(calendar()))return;
- const change=STUDIO.plans.some(p=>offer(p).amount!==data.prices[p.days]);
- quote=data;
- if(change&&(route==='plans'||(route==='account'&&section==='buy')))render()
+  const data=await request(db.rpc('studio_prices'));
+  if(token===quoteRequest&&validTariff(data))acceptTariff(data)
  }catch{}
 }
+try{
+ priceChannel=new BroadcastChannel('novaria-prices');
+ priceChannel.onmessage=ev=>ev.data==='releases'?refreshHistory():prices6()
+}catch{}
+setInterval(()=>{if(!document.hidden&&(route==='plans'||route==='account'&&['buy','events'].includes(section)))prices6()},30000);
+
 Object.assign(paths,{
  trophy:'<path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 3v5m-5 1h10"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
@@ -3097,13 +3798,17 @@ document.addEventListener('click',ev=>{
 function route6(){
  if(route==='account'&&user&&profile&&!profile.blocked){
  if(section==='staff')bindTeam();
+ if(section==='launcher'&&canPreview())bindReleases();
+ if(['audit','purchases'].includes(section)&&canPreview())bindAudit11(section==='purchases');
+ if(['buy','events'].includes(section))prices6();
  if(section==='profile')updateNickLimit();
  if(['profile','achievements','events'].includes(section))sync6();
  if(['inbox','help'].includes(section))tickets6()
  }
  if(route==='team')roster7()
+ if(route==='plans')prices6();
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){prices6();sync6()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){prices6();refreshHistory();sync6()}});
 setInterval(()=>{if(!document.hidden&&user&&route==='account'&&['profile','achievements'].includes(section))sync6()},60000);
 
 
@@ -3119,6 +3824,7 @@ function render(){
  document.title=route?titles[route]+' — Novaria Studio':'Novaria Studio — Создаём. Развиваем. Воплощаем.';
  main.innerHTML=({'':home,projects,news,support,plans,team,faq,account})[route]();
  decorate(main);
+ clockMail11();if($('#resend11'))$('#resend11').onclick=resendMail11;
  if(route==='news'||route==='projects')loadContent();
  if(route==='support')loadGoal();route6();
 }
@@ -3128,9 +3834,10 @@ document.addEventListener('click',a=>{
  if(!a.defaultPrevented&&t.matches('a[href^="#/"]')&&location.hash===t.hash){if(dialog.open)dialog.close();window.scrollTo(0,0)}
  if(t.dataset.event){selectEvent(t.dataset.event);return}
  const {act,idx,mode,amount:n}=t.dataset;
- if(mode){authMode=mode;authNotice='';render();return}
+ if(mode){if(confirmation11)forgetMail11();authMode=mode;authNotice='';render();return}
  if(n){$('#sum').value=n;recalc();return}
  switch(act){
+ case 'versions':modal('История версий','<div id="releases11">'+historyMarkup()+'</div>');refreshHistory();break;
  case 'about':$('#about').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});break;
  case 'pulse':pulse();break;
  case 'magic':particleBoost=performance.now()+3600;dialog.close();notify('Ядро откликнулось');break;
