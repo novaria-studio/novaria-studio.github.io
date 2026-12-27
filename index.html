@@ -710,6 +710,16 @@ html[data-season=lunar] header .hang11{display:block;transform-origin:50% 0}
 html[data-season=halloween] header{overflow:visible}
 html[data-season=halloween] .web11{opacity:.83}
 
+.reward14 .r14caption{display:grid;gap:3px;min-width:0}
+.r14meta,.r14tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.r14meta span{color:var(--metal);font-size:.84rem}
+.r14rule{border-top:1px solid #ffffff24;padding-top:10px;font-size:.92rem;overflow-wrap:anywhere}
+.r14tools{margin-top:auto}.r14tools .choice{font-size:.85rem}
+.reward14[data-rarity=exclusive]{border-color:#e1ad62a0}
+.r14pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.r14results{display:grid;gap:6px;max-height:210px;overflow:auto}
+#inside .r14form input,#inside .r14form select,#inside .r14form textarea{width:100%;min-width:0}
+#inside .r14form .symbols6 input{width:100%}
 </style>
 </head>
 <body>
@@ -3628,7 +3638,7 @@ async function sync6(){
  if(!user||!profile||profile.blocked||!db){if(profile?.blocked||accountError){statsError=true;refresh6()}return}
  const seq=++serial6;
  try{
- const b=await rpc6('achievements');
+ const b=await rpc14('catalog');
  if(seq!==serial6)return;
  if(!Array.isArray(b?.badges)||!Array.isArray(b?.collection)||!Array.isArray(b?.items))throw Error('catalog');
  book6=easterLabels(b);statsError=false;
@@ -3662,34 +3672,186 @@ function badgeView(){
  <small>${note}</small>${b.earned?`<small>Открыто ${new Date(b.earned).toLocaleDateString('ru-RU')}</small>`:''}</article>`
  }).join('')}</div><button data-six="refresh" class="textlink fit">Обновить статистику</button></div>`
 }
-function item6(r){
- return `<article class="award6 got souvenir"><div class="row"><span class="medal">${icon(r.icon)}</span><small>${e(EVENTS[visualEvent(r.event)])} · ${r.edition}</small></div><b>${e(r.title)}</b><p>${e(r.details)}</p><small>${e(method6[r.method])}${r.earned?' · '+new Date(r.earned).toLocaleDateString('ru-RU'):''}</small></article>`
+const methods14={sale:'Покупка по акции',days:'Тариф от N дней',amount:'Покупка от X ₽',top:'Топ-донатер',donation:'Сумма донатов от X ₽',beta:'Закрытый бета-тест',bug:'Найденный баг',contribution:'Вклад в разработку',manual:'Выдача по нику',custom:'Своё условие',hunt:'Сбор 10 пасхальных яиц'};
+const rarity14={rare:'Редкая',epic:'Эпическая',legendary:'Легендарная',exclusive:'Эксклюзивная'};
+const numeric14={days:['Минимальный срок, дней',30,3650],amount:['Сумма одной покупки, ₽',1000,100000000],donation:['Сумма донатов за сезон, ₽',1000,100000000],top:['Место в рейтинге не ниже',1,10000]};
+const rpc14=(p_action,p_data={})=>rpc6('rewards14',{p_action,p_data});
+const stamp14=r=>({id:r.id,revision:r.revision});
+const season14=r=>(EVENTS[visualEvent(r.event)]||'Сезон')+' · '+r.edition;
+function condition14(r){
+ const n=fmt(r.threshold);
+ const desc={sale:'Покупка по акции этого сезона',days:'Тариф на '+n+' дней или дольше',
+ amount:'Одна покупка от '+n+' ₽',top:'Место в топ-'+n+' по сумме донатов',
+ donation:'Донаты за сезон от '+n+' ₽',beta:'Участие в закрытом бета-тесте',bug:'Найденный баг',
+ contribution:'Вклад в разработку',manual:'Персональная выдача студией',custom:r.criterion,
+ hunt:'Сбор десяти пасхальных яиц'}[r.method]||'Награда студии';
+ const rule=desc+(r.criterion&&r.method!=='custom'?' · '+r.criterion:'');
+ return r.source==='admin'&&r.reason?r.reason:rule
+}
+function item6(r,admin=false){
+ const rare=r.rarity||(r.method==='manual'?'exclusive':'rare');
+ const symbol=Object.hasOwn(paths,r.icon)?r.icon:'trophy';
+ return `<article class="award6 got souvenir reward14" data-rarity="${e(rare)}">
+ <div class="row"><span class="medal">${icon(symbol)}</span><div class="r14caption"><small>${e(season14(r))}</small><b>${e(r.title)}</b></div></div>
+ <div class="row r14meta"><span>${e(rarity14[rare]||'Лимитная')}</span>${admin?`<small>${r.active?'Активна':'Скрыта'} · Получили ${fmt(r.owners)}</small>`:''}</div>
+ <p>${e(r.details)}</p><div class="r14rule"><small>${admin?'Условие':r.earned?'За что получена':'Как получить'}</small><div>${e(condition14(r))}</div></div>
+ ${r.earned?'<small>Получена '+e(new Date(r.earned).toLocaleDateString('ru-RU'))+'</small>':''}
+ ${admin?`<div class="r14tools" data-rid="${e(r.id)}">
+ <button class="choice" data-r14="give" ${r.active?'':'disabled'}>Выдать по нику</button>
+ <button class="choice" data-r14="revoke" ${r.owners?'':'disabled'}>Отозвать у игрока</button>
+ <button class="choice" data-r14="edit">Редактировать</button>
+ <button class="choice danger10" data-r14="delete">Удалить награду</button></div>`:''}
+ </article>`
 }
 function collection6(){
  if(!book6)return unavailable6();
  const owned=book6.collection,available=book6.items.filter(r=>r.method!=='manual'&&!owned.some(x=>x.id===r.id));
- return `<div class="stack">${owned.length?`<div class="tiles6">${owned.map(item6).join('')}</div>`:'<p>Здесь появятся твои сезонные награды.</p>'}
- ${available.length?`<b>Можно получить сейчас</b><div class="tiles6">${available.map(item6).join('')}</div>`:''}
+ return `<div class="stack">${owned.length?`<div class="tiles6">${owned.map(r=>item6(r)).join('')}</div>`:'<p>Здесь появятся твои сезонные награды.</p>'}
+ ${available.length?`<b>Можно получить сейчас</b><div class="tiles6">${available.map(r=>item6(r)).join('')}</div>`:''}
  <a class="textlink fit" href="#/account/achievements">Мои достижения →</a></div>`
 }
 function adminList(){
  if(!canPreview())return '';
  if(!book6)return unavailable6();
- return book6.items.length?book6.items.map(r=>item6(r)+(r.method==='manual'?`<form class="stack" data-form6="give"><input type="hidden" name="reward_id" value="${e(r.id)}"><label>Ник получателя<input required pattern="[A-Za-z0-9_]{3,16}" name="player_nick" maxlength="16"></label><button class="btn fit">Выдать награду</button>${statusBox}</form>`:'')).join(''):'<p>Для этого праздника наград пока нет.</p>'
+ if(!Array.isArray(book6.managed14))return '<div class="status">Для управления наградами нужна миграция 014. <button data-six="refresh" class="textlink">Обновить</button></div>';
+ return book6.managed14.length?book6.managed14.map(r=>item6(r,true)).join(''):'<p>Наград пока нет.</p>'
 }
 function editor6(){
- const s=calendar();
- return `<hr><h3>Лимитные награды</h3><p>${e(EVENTS[s])} · ${edition6()} по Москве. Предпросмотр не меняет сезон выдачи.</p>${s==='stars'?'<p>Создание наград откроется в день следующего события.</p>':`
- <form class="stack" data-form6="make">
- <input type="hidden" name="intended_event" value="${dbEvent(s)}">
- <label>Уникальное название<input name="reward_name" required minlength="2" maxlength="64" placeholder="Например, Северное сияние · ${edition6()}"></label>
- <div class="symbols6">${Object.entries(icons6).map(([k,t],i)=>`<label title="${t}"><input type="radio" name="symbol" value="${k}" aria-label="${t}" ${!i?'checked':''}><span>${icon(k)}</span></label>`).join('')}</div>
- <label>Описание<textarea name="description_text" minlength="3" maxlength="320" required rows="3"></textarea></label>
- <label>Как получить<select name="mode_name">${Object.entries(method6).filter(([k])=>k!=='hunt'||s==='easter').map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
- <small>При создании награду также получат участники, уже выполнившие условие в этом сезоне.</small>
- <button class="btn primary">Создать награду</button>${statusBox}</form>
- <div class="stack" id="rewardList6">${adminList()}</div>`}`
+ return `<hr><div class="row between"><h3>Лимитные награды</h3><button type="button" class="btn primary" data-r14="create">${icon('gem')}Создать награду</button></div>
+ <p class="small">Все сезоны · ${e(EVENTS[calendar()])} сейчас по календарю студии. Предпросмотр не влияет на выдачу.</p>
+ <div class="stack" id="rewardList6">${adminList()}</div>`
 }
+function options14(values,selected){
+ return Object.entries(values).map(([v,label])=>`<option value="${e(v)}"${String(selected)===v?' selected':''}>${e(label)}</option>`).join('')
+}
+function changeFields14(f,r){
+ const method=f.elements.method.value,limits=numeric14[method],same=r?.method===method;
+ const auto=['sale','days','amount','hunt'].includes(method);
+ const notes={beta:'Название теста',bug:'Какой баг найден',contribution:'Какой вклад внесён',manual:'За что выдаётся награда',custom:'Условие получения'};
+ const season=f.elements.event;
+ if(method==='hunt')season.value='hunt';
+ season.disabled=method==='hunt';
+ f.querySelector('[data-fields14]').innerHTML=
+  (limits?`<label>${limits[0]}<input name="threshold" type="number" step="1" min="1" max="${limits[2]}" required value="${e(same?r.threshold:limits[1])}"></label>`:'')+
+  (notes[method]?`<label>${notes[method]}${method==='custom'?'':' (необязательно)'}<input name="criterion" maxlength="240" ${method==='custom'?'required minlength="3"':''} value="${e(same?r.criterion:'')}"></label>`:'')+
+  '<small>'+(auto?(method==='hunt'?'Выдача автоматическая после сбора всех десяти яиц.':'Засчитываются оплаченные заказы выбранного сезона и года, в том числе прошлые.'):'Подтвердите выполнение условия и нажмите «Выдать по нику» на карточке. '+(['top','donation'].includes(method)?'Донаты проверяются вручную, без связи с CloudTips.':''))+'</small>'
+}
+function error14(err){
+ return ({'42501':'У вас нет прав на это действие.','23505':'Название занято или игрок уже получил награду.',
+ '23514':'Проверьте условие, длину текста и значение порога.','40001':'Награду изменили. Закройте окно и откройте её заново.',
+ 'P0002':'Игрок или награда не найдены. Обновите список.','22023':'Проверьте сезон, год и статус награды.',
+ 'CONTRACT':'Примените миграцию 014 и обновите страницу.'})[err?.code]||'Не удалось подтвердить действие. Проверьте соединение и обновите список.'
+}
+function submit14(f,action,collect){
+ const who=user.id;
+ f.onsubmit=async ev=>{
+  ev.preventDefault();
+  if(!canPreview()||who!==user?.id||f.dataset.busy)return;
+  const note=f.querySelector('.status'),data=collect();
+  if(!data)return;
+  f.dataset.busy='1';const enabled=[...f.elements].filter(el=>!el.disabled);enabled.forEach(el=>el.disabled=true);
+  feedback(note,'Сохраняем…');
+  try{
+   await rpc14(action,data);
+   if(who!==user?.id)return;
+   if(f.isConnected&&dialog.open)dialog.close();
+   notify(({create:'Награда создана',edit:'Изменения сохранены',give:'Награда выдана',revoke:'Награда отозвана',delete:'Награда удалена'})[action]);
+   await sync6()
+  }catch(err){
+   if(who!==user?.id)return;
+   feedback(note,error14(err),true);
+   if(['40001','P0002','23505'].includes(err?.code))await sync6()
+  }finally{delete f.dataset.busy;enabled.forEach(el=>el.disabled=false)}
+ }
+}
+function rewardEditor14(r){
+ const year=edition6(),editing=!!r;
+ const event=r?.event||dbEvent(active==='stars'?calendar()==='stars'?'winter':calendar():active);
+ const seasons=Object.fromEntries(Object.keys(eventWindows).map(k=>[dbEvent(k),EVENTS[k]+(k===calendar()?' · сейчас':'')]));
+ if(event==='stars')seasons.stars=EVENTS.stars;
+ const years=Object.fromEntries([year-1,year,year+1,year+2,r?.edition||year].map(n=>[n,n]));
+ const symbols={...icons6,egg:'Писанка'};
+ modal(editing?'Редактировать награду':'Новая награда',`<form class="stack r14form" id="edit14">
+ <label>Название<input name="title" required minlength="2" maxlength="64" value="${e(r?.title)}"></label>
+ <div class="r14pair"><label>Сезон<select name="event">${options14(seasons,event)}</select></label>
+ <label>Год сезона<select name="edition">${options14(years,r?.edition||year)}</select></label></div>
+ <div class="r14pair"><label>Редкость<select name="rarity">${options14(rarity14,r?.rarity||'rare')}</select></label>
+ <label>Статус<select name="active">${options14({yes:'Активна',no:'Скрыта'},r?.active===false?'no':'yes')}</select></label></div>
+ <div class="symbols6" role="radiogroup" aria-label="Значок награды">${Object.entries(symbols).map(([k,t])=>`<label title="${e(t)}"><input type="radio" name="icon" value="${k}" aria-label="${e(t)}" ${(r?.icon||'trophy')===k?'checked':''}><span>${icon(k)}</span></label>`).join('')}</div>
+ <label>Описание<textarea name="details" minlength="3" maxlength="320" required rows="2">${e(r?.details)}</textarea></label>
+ <label>Как получить<select name="method">${options14(methods14,r?.method||'sale')}</select></label>
+ <div class="stack" data-fields14></div>
+ <small data-state14></small>${statusBox}
+ <div class="row"><button class="btn primary" type="submit">${editing?'Сохранить изменения':'Создать награду'}</button><button type="button" data-six="stay" class="textlink">Отмена</button></div></form>`);
+ const f=$('#edit14'),x=f.elements;
+ x.method.onchange=()=>changeFields14(f,r);
+ x.active.onchange=()=>f.querySelector('[data-state14]').textContent=x.active.value==='no'?'Скрытая награда не видна в профилях. Выдачи сохранены.':editing?'Уже полученные награды сохранятся.':'';
+ x.method.onchange();x.active.onchange();
+ submit14(f,editing?'edit':'create',()=>({
+  ...(r?stamp14(r):{}),title:x.title.value.trim(),details:x.details.value.trim(),icon:x.icon.value,
+  event:x.event.value,edition:Number(x.edition.value),method:x.method.value,
+  active:x.active.value==='yes',rarity:x.rarity.value,
+  threshold:x.threshold?Number(x.threshold.value):null,criterion:x.criterion?.value.trim()||''
+ }))
+}
+function recipient14(r,grant){
+ const caption=grant?'Выдать по нику':'Отозвать у игрока';
+ modal(caption,`<form class="stack r14form" id="recipient14">
+ <b>${e(r.title)}</b><small>${e(condition14(r))}</small>
+ <label>${grant?'Найти игрока':'Получатели награды'}<input type="search" autocomplete="off" name="term" maxlength="64" placeholder="${grant?'Ник или прежний ник':'Ник получателя'}"></label>
+ <div class="r14results" aria-live="polite"></div>
+ ${grant?`<label>За что выдана награда (необязательно)<input name="reason" maxlength="240" placeholder="Увидит игрок в профиле"></label>`:'<small>После отзыва автоматическая выдача этому игроку не повторится. Вернуть награду можно вручную.</small>'}
+ ${statusBox}<div class="row"><button class="btn primary" type="submit" disabled>${grant?'Выдать награду':'Отозвать награду'}</button><button type="button" class="textlink" data-six="stay">Отмена</button></div></form>`);
+ const f=$('#recipient14'),input=f.elements.term,box=f.querySelector('.r14results'),btn=f.querySelector('[type=submit]');
+ let timer,seq=0,picked=null;
+ function search(){
+  clearTimeout(timer);const term=input.value.trim(),requestId=++seq;
+  btn.disabled=true;picked=null;feedback(f.querySelector('.status'),'');
+  if(!term&&grant){box.textContent='Начните вводить ник игрока.';return}
+  box.textContent='Ищем…';
+  timer=setTimeout(async()=>{
+   if(!dialog.open||!f.isConnected||!canPreview())return;
+   try{
+    const rows=grant?await request(siteRpc13('list_admin_players',{p_term:term,p_offset:0,p_limit:12})):
+      await rpc14('holders',{...stamp14(r),term});
+    if(requestId!==seq||!f.isConnected||!dialog.open)return;
+    if(!rows.length){box.textContent='Игроки не найдены.';return}
+    box.innerHTML=rows.map((p,i)=>`<button type="button" class="choice" aria-pressed="false" data-index="${i}">${e(p.nickname)}${p.previous_nickname?' (ранее: '+e(p.previous_nickname)+')':''}</button>`).join('');
+    box.onclick=ev=>{
+     const node=ev.target.closest('button[data-index]');
+     if(!node||requestId!==seq||f.dataset.busy)return;
+     picked=rows[Number(node.dataset.index)];
+     for(const el of box.children)el.setAttribute('aria-pressed',String(node===el));
+     btn.textContent=(grant?'Выдать · ':'Отозвать · ')+picked.nickname;btn.disabled=false
+    }
+   }catch(err){if(requestId===seq)box.textContent=error14(err)}
+  },term?275:0)
+ }
+ input.oninput=search;search();input.focus();
+ submit14(f,grant?'give':'revoke',()=>picked?{...stamp14(r),player:picked.id,reason:f.elements.reason?.value.trim()||''}:null)
+}
+function deleteReward14(r){
+ modal('Удалить награду?',`<form class="stack r14form" id="delete14">
+ <p>«${e(r.title)}» исчезнет из каталога и у всех получателей. Получили награду — ${fmt(r.owners)}. Восстановить её нельзя.</p>
+ ${statusBox}<div class="row"><button type="button" class="btn" data-six="stay">Отмена</button>
+ <button class="choice danger10" type="submit">Удалить навсегда</button></div></form>`);
+ submit14($('#delete14'),'delete',()=>stamp14(r))
+}
+main.addEventListener('click',ev=>{
+ const btn=ev.target.closest('[data-r14]');
+ if(!btn||btn.disabled||!canPreview()||section!=='events')return;
+ if(!Array.isArray(book6?.managed14)){notify('Для управления наградами нужна миграция 014.');return}
+ if(btn.dataset.r14==='create')return rewardEditor14(null);
+ const id=btn.closest('[data-rid]')?.dataset.rid;
+ const r=book6.managed14.find(x=>x.id===id);
+ if(!r)return;
+ switch(btn.dataset.r14){
+  case 'edit':rewardEditor14(r);break;
+  case 'give':recipient14(r,true);break;
+  case 'revoke':recipient14(r,false);break;
+  case 'delete':deleteReward14(r);break;
+ }
+});
 
 function help6(){
  return `<form class="stack" data-form6="help"><p>Укажи версию проекта, опиши, что произошло и после каких действий возникла проблема. Не отправляй пароли, ключи или коды входа.</p>
