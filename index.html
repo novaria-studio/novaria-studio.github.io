@@ -720,6 +720,26 @@ html[data-season=halloween] .web11{opacity:.83}
 .r14results{display:grid;gap:6px;max-height:210px;overflow:auto}
 #inside .r14form input,#inside .r14form select,#inside .r14form textarea{width:100%;min-width:0}
 #inside .r14form .symbols6 input{width:100%}
+/* Seasonal corner ornaments */
+.corner15{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}
+.orn15{position:absolute;top:-3px;width:51px;height:47px;overflow:visible;pointer-events:none}
+.orn15.left{left:4px}.orn15.right{right:4px}
+.corner15[data-kind=halloween] .orn15.right{transform:scaleX(-1)}
+header .corner15[data-kind=lunar] .orn15{width:63px;height:57px;top:0}
+header .corner15[data-kind=lunar] .left{left:14px}
+header .corner15[data-kind=lunar] .right{right:14px}
+.swing15{transform-origin:32px 0;animation:sway15 5s ease-in-out infinite alternate}
+.right .swing15{animation-delay:-2.3s}
+.glow15,.flame15{animation:glow15 2.8s ease-in-out infinite alternate}
+.flame15{transform-origin:center}
+.spark15{fill:#ffce72;opacity:0}
+.flare15 .spark15{animation:spark15 .75s var(--delay,0ms) ease-out both}
+.flare15 .flame15{animation:flash15 .65s ease-out both}
+@keyframes sway15{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes glow15{from{opacity:.76}to{opacity:1}}
+@keyframes spark15{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes flash15{0%,100%{filter:none}35%{filter:brightness(1.7)}}
+@media(prefers-reduced-motion:reduce){.corner15 *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -3122,7 +3142,7 @@ function paintTrim(el){
    c.save();c.translate(x,y(x)+2);c.rotate(Math.PI/4);c.strokeStyle='#ffcd68c9';c.lineWidth=.9;
    c.strokeRect(-2.8,-2.8,5.6,5.6);dot(c,0,0,.85,'#ffe9a8');c.restore()
   }
-  if(head)for(const side of ['left','right']){
+  if(head&&active!=='lunar')for(const side of ['left','right']){
    const p=ornamentCanvas(el,'hang11',42,68),node=p.canvas;
    node.style[side]='clamp(-8px,1vw,22px)';node.style.top='2px';
    p.strokeStyle='#f9c566';p.lineWidth=.9;p.beginPath();p.moveTo(21,0);p.lineTo(21,18);p.stroke();
@@ -3148,12 +3168,84 @@ function paintTrim(el){
 }
 
 
+// Seasonal corner ornaments. Each SVG is attached to its own surface.
+let ornamentSeq15=0;
+function cornerOrnament15(el){
+ const wanted=active==='lunar'||active==='halloween'&&el.tagName!=='HEADER';
+ const kind=wanted?active:'';
+ const existing=el.querySelector(':scope > .corner15');
+ if(existing&&existing.dataset.kind===kind)return;
+ existing?.remove();
+ if(!wanted)return;
+ const layer=document.createElement('span');
+ layer.className='corner15';layer.dataset.kind=kind;layer.setAttribute('aria-hidden','true');
+ for(let side=0;side<2;side++){
+  const id='orn15_'+(++ornamentSeq15);
+  const defs=`<defs>
+   <radialGradient id="${id}halo"><stop stop-color="#ffae55" stop-opacity=".48"/><stop offset="1" stop-color="#ff7021" stop-opacity="0"/></radialGradient>
+   <linearGradient id="${id}body" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#f8a348"/><stop offset=".48" stop-color="#ce5a19"/><stop offset="1" stop-color="#64250e"/></linearGradient>
+   <radialGradient id="${id}fire"><stop stop-color="#fff5a8"/><stop offset=".45" stop-color="#ffbd44"/><stop offset="1" stop-color="#f47717"/></radialGradient>
+   <linearGradient id="${id}silk"><stop stop-color="#651128"/><stop offset=".28" stop-color="#ce3140"/><stop offset=".53" stop-color="#ff7850"/><stop offset=".78" stop-color="#c62b3e"/><stop offset="1" stop-color="#651128"/></linearGradient>
+  </defs>`;
+  const pumpkin=`<g class="flame15">
+   <ellipse cx="32" cy="33" rx="31" ry="24" fill="url(#${id}halo)" class="glow15"/>
+   <path d="M29 22q4-6 2-12l5-2q3 7-1 14" fill="#70512c" stroke="#a58044" stroke-width="1"/>
+   <path d="M32 22C20 16 8 24 9 35s12 17 23 14c12 3 23-5 23-16S44 17 32 22Z" fill="url(#${id}body)" stroke="#ae632e" stroke-width=".8"/>
+   <path d="M28 22C17 23 16 41 26 48M36 22c11 1 13 19 3 26M23 23c-7 5-9 16-2 22M42 24c8 5 9 14 4 20" fill="none" stroke="#762908" opacity=".58"/>
+   <path d="M19 31l9 3-7 3Zm25 0-9 3 7 3ZM22 40l6 2 4-2 5 2 6-3-4 6-7-1-5 1Z" fill="url(#${id}fire)" class="flame15"/>
+  </g>`;
+  const lantern=`<g class="swing15">
+   <path d="M32 0v9m-4 4q4-8 8 0" fill="none" stroke="#d6a652" stroke-width="1.2"/>
+   <ellipse cx="32" cy="27" rx="25" ry="22" fill="url(#${id}halo)" class="glow15"/>
+   <path d="M25 14Q13 17 16 27q1 10 16 12 15-2 16-12 3-10-9-13Z" fill="url(#${id}silk)" stroke="#de684b" stroke-width=".8"/>
+   <g fill="none" stroke="#ffba62" stroke-width=".65" opacity=".72">
+    <path d="M27 15q-10 12 0 23M37 15q10 12 0 23M32 15v23"/>
+   </g>
+   <path d="M25 13h14v3H25zm0 24h14v3H25z" fill="#edb558"/>
+   <path d="M32 40v5m-3 1q3-4 6 0l2 9-5-2-5 2z" fill="#d94238" stroke="#ecad55" stroke-width=".9"/>
+  </g>`;
+  const sparks=Array.from({length:8},(_,i)=>{
+   const a=i*Math.PI/4+.2;
+   return `<circle class="spark15" cx="32" cy="33" r="${i%2?1:1.55}" style="--dx:${Math.cos(a)*25}px;--dy:${Math.sin(a)*22-9}px;--delay:${i%3*24}ms"/>`
+  }).join('');
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 64 58');svg.setAttribute('class','orn15 '+(side?'right':'left'));
+  svg.innerHTML=defs+(active==='halloween'?pumpkin+sparks:lantern);
+  layer.append(svg)
+ }
+ el.append(layer)
+}
+let near15=null;
+function touchOrnaments15(ev,click=false){
+ const el=ev.target.closest?.('header,.card,.panel,.banner,.login');
+ const layer=el?.querySelector(':scope > .corner15');
+ let hit=null;
+ if(layer)for(const svg of layer.children){
+  const r=svg.getBoundingClientRect();
+  if(Math.abs(ev.clientX-r.left-r.width/2)<r.width*.62&&ev.clientY>=r.top-8&&ev.clientY<r.bottom+10){hit=svg;break}
+ }
+ if(!click&&hit===near15)return;
+ near15=hit;
+ if(!hit||still)return;
+ const group=hit.querySelector('.swing15');
+ if(group){
+  const r=hit.getBoundingClientRect(),angle=ev.clientX<r.left+r.width/2?15:-15;
+  group.getAnimations().forEach(a=>a.cancel());
+  group.animate([0,1,-.7,.45,-.22,0].map(v=>({transform:'rotate('+v*angle+'deg)'})),{duration:1500,easing:'ease-in-out'})
+ }else{
+  hit.classList.remove('flare15');void hit.getBoundingClientRect();hit.classList.add('flare15')
+ }
+}
+document.addEventListener('pointermove',ev=>{if(active==='halloween'||active==='lunar')touchOrnaments15(ev)},{passive:true});
+document.addEventListener('click',ev=>{if(active==='halloween'||active==='lunar')touchOrnaments15(ev,true)},{capture:true,passive:true});
+
 function adorn(){
  const targets=$$('header,.card,.banner,.account section.panel,.login,.panel:not(.tabs):not(.account *):not(.row)');
  for(const el of trimmed11)if(!el.isConnected||!targets.includes(el)){trimSizer.unobserve(el);trimmed11.delete(el)}
  targets.forEach((el,i)=>{
   if(!trimmed11.has(el)){el.dataset.trimIndex=i;trimmed11.add(el);trimSizer.observe(el)}
   paintTrim(el)
+  cornerOrnament15(el)
  })
 }
 const trimmed11=new Set();
