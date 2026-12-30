@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="ru" data-build="012">
+<html lang="ru" data-build="017">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Novaria Studio — Создаём. Улучшаем. Воплощаем.</title>
+<title>Novaria Studio (Новариа) — независимая студия разработки игр</title>
 <meta name="theme-color" content="#080611">
-<meta name="description" content="Novaria Studio — независимая игровая студия. Скачайте Novaria Launcher, познакомьтесь с Crowns Will Break и следите за разработкой.">
+<meta name="description" content="Novaria Studio (Новариа) создаёт игры, собственные технологии и единую игровую экосистему. Создаём. Улучшаем. Воплощаем.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Novaria Studio">
+<meta property="og:title" content="Novaria Studio (Новариа) — независимая студия разработки игр">
+<meta property="og:description" content="Novaria Studio (Новариа) создаёт игры, собственные технологии и единую игровую экосистему. Создаём. Улучшаем. Воплощаем.">
+<meta property="og:url" content="https://novaria-studio.github.io/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 const SUPABASE_URL = "https://supabase.co"; // Базовый домен. Запросы направляются в проект ниже.
@@ -742,7 +748,20 @@ header .corner15[data-kind=lunar] .right{right:14px}
 @media(prefers-reduced-motion:reduce){.corner15 *{animation:none!important}}
 #actions15 .row>*{flex:1 1 92px;min-width:0}#actions15 input,#actions15 select{min-width:0;width:100%}#apps15 article{overflow-wrap:anywhere}#keys15 textarea{font-family:monospace}
 </style>
-</head>
+<style>
+#progress17 progress{width:100%;height:8px;accent-color:#b796ff}
+#friends17 .info{gap:10px;flex-wrap:wrap}
+.presence17[data-state="game"]{color:#d5b5ff}
+.presence17[data-state="online"]{color:#89efd0}
+.presence17:not(:empty)::before{content:'●';margin-right:6px}
+.entry17{white-space:normal;overflow-wrap:anywhere}
+.entry17 p{white-space:pre-wrap}
+#catalog17:not(:empty){margin-block:20px}
+#editor17 .row{align-items:flex-end;flex-wrap:wrap}
+#editor17 label{flex:1;min-width:0}
+#accountLink .roleTag{font-size:11px;white-space:nowrap;line-height:1.25}
+@media(max-width:1180px){#accountLink .roleTag{display:none}}
+</style></head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
 
@@ -821,7 +840,7 @@ $('#accountLink').insertAdjacentHTML('afterbegin',icon('user'));
 $('#give12').insertAdjacentHTML('afterbegin',icon('heart'));
 menu.innerHTML=icon('menu');
 $('.close').innerHTML=icon('x');
-$('#social').innerHTML=`<a href="#/team">В команду</a><a href="#/help">Помощь</a><a href="#/faq">FAQ</a><a href="#/support" class="btn give12">${icon('heart')}Поддержать нас</a>`+[['discord','Discord'],['yt','YouTube']].map(([i,v])=>`<span class="soon">${icon(i)}${v} <em>Скоро</em></span>`).join('');
+$('#social').innerHTML=`<a href="#/team">В команду</a><a href="#/help">Помощь</a><a href="#/faq">FAQ</a><a href="#/support" class="btn give12">${icon('heart')}Поддержать нас</a>`+[['discord','Discord'],['yt','YouTube']].map(([i,v])=>`<a href="${i==='discord'?'https://discord.gg/ctGUJ3E2b':'https://www.youtube.com/@Novario_Studio'}" target="_blank" rel="noopener noreferrer">${icon(i)}${v}</a>`).join('');
 $('#email').href='mailto:'+STUDIO.email;
 $('#email').textContent=STUDIO.email;
 $('#copyright').textContent='© '+new Date().getFullYear()+' Novaria Studio';
@@ -1036,7 +1055,7 @@ function authFailed11(err){
 function logDetail15(row){
  const detail=String(row.detail||'');
  if(!['Смена роли','Изменение профиля','Заявка в команду','Решение по заявке'].includes(row.action))return detail;
- return detail.replace(/\b(creator|co_owner|owner|admin|moderator|art|media|tester|player)\b/g,k=>k==='owner'?'Создатель':roles[k])
+ return detail.replace(/\b(creator|co_owner|curator|owner|admin|moderator|art|media|tester|player)\b/g,k=>k==='owner'?'Создатель':roles[k])
 }
 function logRows(list){
  return list.map(r=>`<article class="info"><div class="row between"><b>${e(labels11[r.action]||r.action)}${r.occurrences>1?' × '+Number(r.occurrences):''}</b><small>${e(time(r.created_at))}</small></div>
@@ -1052,18 +1071,19 @@ async function dossier11(id){
  modal('Досье игрока','<div id="dossier11" class="stack">Загрузка…</div>');
  const box=$('#dossier11');
  try{
- const d=await control15('file',{player:id});
+ const d=await online17('file',{player:id});
  if(!box.isConnected||!canList13())return;
  const p=d.profile;
  box.innerHTML=`<div class="row between"><b>${e(p.nickname)}</b>${roleTag(p.role)}</div>
- <small>${p.blocked?'Заблокирован':'Активен'} · ${p.access_until?'Подписка до '+e(time(p.access_until)):'Нет подписки'} ${e(access15(p.role))}</small>
+ <small>Регистрация · ${p.created_at?e(time(p.created_at)):'—'} · Аккаунт: ${p.blocked?'заблокирован':'активен'} · Онлайн: ${p.online_blocked?'заблокирован':'без блокировки'}</small>
+ <small>${p.access_until?(Date.parse(p.access_until)>Date.now()?'Подписка до ':'Подписка истекла ')+e(time(p.access_until)):'Нет подписки'} ${e(access15(p.role))}</small>
  ${d.grants.map(g=>'<small>'+e(prodTitle(g.slug))+' · '+(g.expires_at?e(time(g.expires_at)):'Бессрочный доступ')+'</small>').join('')}
  ${manage15(id,p,d.extras)}
  ${canPreview()?`<details><summary>Заказы · ${d.orders.length}</summary>${d.orders.map(orderRow11).join('')}</details>
  <details><summary>Достижения · ${d.badges.length}</summary>${d.badges.map(b=>'<p>'+e(b.title)+'</p>').join('')}</details>
  <details><summary>Последние события</summary>${logRows(d.logs)}</details>`:''}`;
  bindDossier15(id,p)
- }catch{box.textContent='Не удалось открыть досье. Проверьте права и миграцию 015.'}
+ }catch{box.textContent='Не удалось открыть досье. Проверьте права и миграцию 017.'}
 }
 document.addEventListener('click',ev=>{
  const btn=ev.target.closest('[data-dossier]');if(btn&&canList13()){ev.stopPropagation();dossier11(btn.dataset.dossier)}
@@ -1131,11 +1151,11 @@ const fallbackNews=[
  {title:'Присоединяйся к Novaria Studio',kind:'announcement',body:'Ищем тестировщиков, модераторов и художников. Если тебе близка идея живого средневекового мира, расскажи о себе и о том, чем хотел бы заняться. На странице команды можно подготовить письмо.',art:2}
 ];
 const kinds={roadmap:'Разработка',announcement:'Объявление',news:'Новости',patch:'Обновление',maintenance:'Технические работы'};
-const roleWeight=Object.freeze({creator:100,co_owner:90,admin:80,moderator:50,media:30,art:30,tester:30,player:10});
-const roles={creator:'Создатель',co_owner:'Совладелец',admin:'Администратор',moderator:'Модератор',media:'Медиа',art:'Контент / 3D',tester:'Тестер',player:'Игрок'};
-const channels={player:'Релиз',tester:'Тестовая сборка',admin:'Разработка'};
+const roleWeight=Object.freeze({creator:100,co_owner:90,curator:85,admin:80,moderator:50,media:30,art:30,tester:30,player:10});
+const roles={creator:'Создатель',co_owner:'Совладелец',curator:'Куратор',admin:'Администратор',moderator:'Модератор',media:'Медиа',art:'Контент / 3D',tester:'Тестер',player:'Игрок'};
+const channels={public:'Публичный релиз',early:'Ранний релиз (Медиа и Контент)',test:'Закрытый тест',private:'Скрытый черновик',player:'Публичный релиз',tester:'Закрытый тест',admin:'Скрытый черновик'};
 const flagship=`<article class="panel banner stack">${emblem("crown")}<span class="badge">Minecraft · Сборка</span><h2>Crowns Will Break</h2><p>Средневековый мир, в котором жители сами создают поселения. Наблюдай за ростом городов, знакомься с их обитателями и решай, чью сторону занять.</p><div class="row"><button class="btn primary" data-act="cwb">${icon('castle')}О проекте</button><a class="btn" href="#/news">Новости</a></div></article>`;
-function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Флагманская сборка Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`)}
+function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Флагманская сборка Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><div id="cwb17" class="stack"></div><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`);catalog17($('#cwb17'),'cwb')}
 let displayedNews=[],newsCount=6;
 function newsCards(list){
  displayedNews=list;
@@ -1165,8 +1185,8 @@ async function loadContent(){
  }catch{if(!node.isConnected)return;html='<div class="status">Не удалось загрузить '+(isNews?'новости':'список сборок')+'. <button class="textlink" data-act="retry">Повторить</button></div>'+(isNews?newsCards(fallbackNews):'')}
  if(node.isConnected){node.innerHTML=html;decorate(node)}
 }
-function projects(){return page('Проекты','',flagship+'<div class="stack spaced"><h2>Мои сборки</h2><div class="stack" id="feed">Загрузка…</div></div>')}
-function news(){return page('Новости','', '<div id="feed" class="stack">Загрузка…</div>')}
+function projects(){return page('Проекты','',flagship+'<div class="stack spaced" id="catalog17"></div><div class="stack spaced"><h2>Мои сборки</h2><div class="stack" id="feed">Загрузка…</div></div>')}
+function news(){return page('Новости','', '<div class="stack" id="catalog17"></div><div id="feed" class="stack">Загрузка…</div>')}
 function article(i){
  const n=displayedNews[i];if(!n)return;
  modal(n.title,`<div class="row"><span class="badge">${e(kinds[n.kind]||'Новости')}</span>${n.stage?'<small>'+e(n.stage)+'</small>':''}</div><p class="newsText">${e(n.body)}</p><a href="#/${n.art===2?'team':'projects'}" class="btn">${n.art===2?'В команду':'К проектам'}</a>`);
@@ -1179,10 +1199,10 @@ const jobs=[
  ['Медиа','pad','Снимай ролики или веди стримы по проектам Novaria Studio на YouTube, Twitch или TikTok. Рассматриваем каналы с живой аудиторией и стабильным онлайном (начинающие каналы без аудитории не рассматриваются).']
 ];
 function roleTag(role){
- return `<span class="badge roleTag">${icon(({creator:'crown',co_owner:'crown',admin:'crown',tester:'shield',moderator:'people',media:'pad',art:'art'})[role]||'user')}${e(roles[role]||'Игрок')}</span>`
+ return `<span class="badge roleTag">${icon(({creator:'crown',co_owner:'crown',curator:'shield',admin:'crown',tester:'shield',moderator:'people',media:'pad',art:'art'})[role]||'user')}${e(roles[role]||'Игрок')}</span>`
 }
 function team(){
- return page('Команда','Выбери направление и расскажи о своём опыте.',`<div class="grid jobs7">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>
+ return page('Команда','Выбери направление и расскажи о своём опыте.',`<div class="stack" id="catalog17"></div><div class="grid jobs7">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>
 `)
 }
 
@@ -1321,7 +1341,7 @@ function bindTeam(){
 
 function mail(subject,body){return 'mailto:'+STUDIO.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
 const control15=(op,d={})=>rpc6('control15',{op,d});
-const access15=role=>role==='tester'?'Общие и тестовые сборки по роли':roleWeight[role]>=30?'Все опубликованные сборки по роли':'';
+const access15=role=>roleWeight[role]>=90?'Все каналы по роли':roleWeight[role]>=50?'Публичный релиз по роли':role==='tester'?'Закрытый тест по роли':['media','art'].includes(role)?'Ранний релиз по роли':'';
 function manage15(id,p,extra={}){
  if(!canList13()||user.id===id||!(roleWeight[profile.role]>roleWeight[p.role]))return '<small>Изменения запрещены иерархией</small>';
  return `<div id="actions15" class="stack">
@@ -1335,10 +1355,11 @@ function manage15(id,p,extra={}){
  <details><summary>Настройки игрока</summary><div class="stack">
  <label>Заметка<textarea id="note15" maxlength="2000">${e(extra.note)}</textarea></label><button class="choice" data-change="note">Сохранить заметку</button>
  <select id="cloak15">${options14({'':'Без плаща',beta:'Плащ тестера',founder:'Плащ основателя'},extra.cloak||'')}</select><button class="choice" data-change="cloak">Сохранить плащ</button>
- <select id="channel15">${options14({release:'Общие',beta:'Тестовые',admin:'Закрытые'},extra.channel)}</select><button class="choice" data-change="channel">Сменить канал</button>
+
  <button class="choice" data-change="hwid">Отвязать компьютер</button></div></details>`:''}
- ${p.blocked?'':'<input id="reason15" maxlength="300" placeholder="Причина блокировки" aria-label="Причина блокировки">'}
- <button class="choice danger10" data-change="${p.blocked?'unban':'ban'}">${p.blocked?'Разблокировать':'Заблокировать'} аккаунт</button>${statusBox}</div>`
+ <button class="choice" data-change="online">${p.online_blocked?'Разблокировать онлайн':'Заблокировать онлайн'}</button>
+ <small>Блокировка онлайна не затрагивает одиночную игру.</small> ${p.blocked?'':'<input id="reason15" maxlength="300" placeholder="Причина блокировки" aria-label="Причина блокировки">'}
+ <button class="choice danger10" data-change="${p.blocked?'unban':'ban'}">${p.blocked?'Разблокировать аккаунт':'Полный бан аккаунта'}</button>${statusBox}</div>`
 }
 function bindDossier15(id,p){
  const root=$('#actions15');if(!root)return;
@@ -1356,7 +1377,8 @@ function bindDossier15(id,p){
   if(mode==='role'&&role==='creator'?!confirmCreator15(p.nickname):!confirm(p.nickname+' · '+title+'?'))return;
   root.inert=true;
   try{
-   if(['note','cloak','channel','hwid'].includes(mode))await control15('extras',{field:mode,value:$('#'+mode+'15')?.value,player:id});
+   if(mode==='online')await online17('online_ban',{player:id,blocked:!p.online_blocked});
+   else if(['note','cloak','hwid'].includes(mode))await control15('extras',{field:mode,value:$('#'+mode+'15')?.value,player:id});
    else if(mode==='role')await request(siteRpc13('admin_set_role',{p_user:id,p_role:role}));
    else if(mode==='ban'||mode==='unban')await request(siteRpc13(mode==='ban'?'admin_set_blacklist':'admin_lift_blacklist',mode==='ban'?{p_user:id,p_reason:reason}:{p_user:id}));
    else await control15('access',{player:id,mode,days,date});
@@ -1406,7 +1428,7 @@ async function content15(){
 function apply(i){
  if(!user){location.hash='/account/login';notify('Войдите и повторно выберите вакансию.');return}
  const job=['tester','moderator','art','media'][i];
- modal(jobs[i][0],`<form id="apply" class="stack"><b>${e(profile?.nickname)}</b><label>Контакты<input name="contacts" required minlength="2" maxlength="200" placeholder="Почта или имя в Discord"></label><label>Опыт, примеры работ и ссылки<textarea name="story" required minlength="10" maxlength="1500" rows="5"></textarea></label><button class="btn primary">Отправить заявку</button>${statusBox}</form>`);
+ modal(jobs[i][0],`<form id="apply" class="stack"><small>Команда получит уведомление в Discord с ником и текстом анкеты.</small><b>${e(profile?.nickname)}</b><label>Контакты<input name="contacts" required minlength="2" maxlength="200" placeholder="Почта или имя в Discord"></label><label>Опыт, примеры работ и ссылки<textarea name="story" required minlength="10" maxlength="1500" rows="5"></textarea></label><button class="btn primary">Отправить заявку</button>${statusBox}</form>`);
  $('#apply').onsubmit=async ev=>{
   ev.preventDefault();const f=ev.target;if(f.inert)return;f.inert=true;
   try{await control15('apply',{job,...Object.fromEntries(new FormData(f))});dialog.close();notify('Заявка отправлена')}
@@ -1769,6 +1791,7 @@ function profileAccess(builds,until){
 }
 
 function tabContent(){
+ if(section==='projects17'&&canPreview())return '<div class="stack" id="editor17">Загрузка…</div>';
  if(section==='staff'&&canList13())return teamAdmin();
  if(section==='launcher'&&canPreview())return releasesPanel();
  if(['audit','purchases'].includes(section)&&canPreview())return auditPanel11(section==='purchases');
@@ -1789,7 +1812,8 @@ function tabContent(){
  return `<div class="row"><div class="avatar" id="profileInitial">${e((profile?.nickname||'?')[0].toUpperCase())}</div><div><h3 class="profileHeading"><span id="profileNick">${e(profile?.nickname||'Профиль не загружен')}</span>${purchaseMark()}</h3>${profile&&!profile.blocked?roleTag(profile.role):''}</div></div>
  <div class="info"><small>Электронная почта</small><p>${e(user.email)}</p></div>${profile?.blocked?'<div class="status error">Аккаунт заблокирован. Свяжись со студией.</div>':''}
  ${nicknameForm()}
- <a class="textlink fit" href="#/account/achievements">Мои достижения и награды</a>
+ <div class="info stack" id="progress17">${progress17()}</div>
+ ${profile&&!profile.blocked?'<section class="stack" id="friends17"></section>':''}
  <h3>Доступ к сборкам</h3>${profile&&!profile.blocked&&access15(profile.role)?'<p>'+e(access15(profile.role))+'</p>':''}${licenses||(accountError||access15(profile?.role)?'':'<p>Нет активных подписок.</p>')}
  `;
  }
@@ -1954,14 +1978,14 @@ async function loadProfile(refresh=true){
  }catch{if(seq===loadId)accountError='Проблема соединения с сервером.'}
  finally{if(seq===loadId){loading=false;setName();if(refresh&&route==='account')render()}}
 }
-function setName(){$('#userName').textContent=profile?.nickname||'Кабинет'}
+function setName(){$('#userName').textContent=profile?.nickname||'Кабинет';$('#accountLink .roleTag')?.remove();if(profile?.role)$('#accountLink').insertAdjacentHTML('beforeend',roleTag(profile.role));if(profile)ping17()}
 async function sessionChanged(session,force=false){
  const next=session?.user||null;
  if(next)forgetMail11();
  if(!force&&authReady&&(user?.id||null)===(next?.id||null)){if(next&&!loading&&!profile)await loadProfile();return}
  clear6();authReady=true;user=next;if(!user)recovering=false;profile=null;adminEvents();access=[];invite=null;orders=[];accountError='';loadId++;loading=!!user;setName();
  if(user&&['#/account/register','#/account/login'].includes(location.hash))cleanAuthURL('#/account/profile');
- if(['account','projects','news','faq','help'].includes(route)||active==='easter')render();
+ if(['account','projects','team','news','faq','help'].includes(route)||active==='easter')render();
  if(user){await loadProfile();if(route!=='account'){sync6();route6()}}
 }
 async function connect(){
@@ -3433,8 +3457,8 @@ function swingLantern(ev){
 
 
 // Проверка прав всегда использует роль из profiles. Локальный просмотр не меняет чужие страницы.
-const canList13=()=>Boolean(user&&profile&&!profile.blocked&&['creator','co_owner','admin','moderator'].includes(profile.role));
-const canPreview=()=>Boolean(user&&['creator','co_owner','admin'].includes(profile?.role)&&!profile.blocked);
+const canList13=()=>Boolean(user&&profile&&!profile.blocked&&['creator','co_owner','curator','admin','moderator'].includes(profile.role));
+const canPreview=()=>Boolean(user&&['creator','co_owner','curator','admin'].includes(profile?.role)&&!profile.blocked);
 function eventPanel(){
  return `<p>По календарю сейчас — <span id="eventCalendar">${EVENTS[calendar()]}</span>. Предпросмотр действует только в этой вкладке.</p><div class="effectsList">${Object.entries(EVENTS).map(([id,title])=>`<button class="choice" data-event="${id}" aria-pressed="${previewEvent===id}">${title}${id==='birthday'?' · 20.10':''}</button>`).join('')}</div>
  <div id="variations" ${editions[active]?'':'hidden'}>
@@ -3446,12 +3470,12 @@ function eventPanel(){
 function adminEvents(){
  const wanted=canPreview();
  if(wanted){
- acctTabs.launcher=['down','Релизы лаунчера'];acctTabs.audit=['shield','Камера наблюдения и логи'];acctTabs.purchases=['coin','Покупки и заказы'];acctTabs.staff=['people','Игроки и роли'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков'];acctTabs.codes=['key','Генератор ключей'];acctTabs.content=['book','Новости, промокоды и сборки']}else{delete acctTabs.inbox;delete acctTabs.codes;delete acctTabs.content;
+ acctTabs.launcher=['down','Релизы лаунчера'];acctTabs.projects17=['book','Проекты и анонсы'];acctTabs.audit=['shield','Камера наблюдения и логи'];acctTabs.purchases=['coin','Покупки и заказы'];acctTabs.staff=['people','Игроки и роли'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков'];acctTabs.codes=['key','Генератор ключей'];acctTabs.content=['book','Новости, промокоды и сборки']}else{delete acctTabs.projects17;delete acctTabs.inbox;delete acctTabs.codes;delete acctTabs.content;
  delete acctTabs.events;delete acctTabs.staff;
  delete acctTabs.launcher;delete acctTabs.audit;delete acctTabs.purchases;
  if(previewEvent!=='auto'||customVariant!==null){previewEvent='auto';customVariant=null;switchSeason(true)}
  if(canList13())acctTabs.staff=['people','Игроки и роли'];
- if(['events','inbox','launcher','audit','purchases','codes','content'].includes(section)||(section==='staff'&&!canList13()))section='profile'
+ if(['projects17','events','inbox','launcher','audit','purchases','codes','content'].includes(section)||(section==='staff'&&!canList13()))section='profile'
  }
  if(canList13())acctTabs.desk=['mail','Обращения поддержки'];else{delete acctTabs.desk;if(section==='desk')section='profile'}
 }
@@ -3913,6 +3937,7 @@ async function sync6(){
 }
 
 function refresh6(){
+ if($('#progress17'))$('#progress17').innerHTML=progress17();
  if($('#badges6'))$('#badges6').innerHTML=badgeView();
  if($('#collection6'))$('#collection6').innerHTML=collection6();
  if($('#rewardList6'))$('#rewardList6').innerHTML=adminList();
@@ -4122,6 +4147,7 @@ function help6(){
  return `<form class="stack" data-form6="help"><p>Укажи версию проекта, опиши, что произошло и после каких действий возникла проблема. Не отправляй пароли, ключи или коды входа.</p>
  <label>Тема<input name="topic" required minlength="3" maxlength="100"></label>
  <label>Сообщение<textarea rows="5" required name="message_text" minlength="12" maxlength="2000"></textarea></label>
+ ${user?' <label>Версия лаунчера (если известна)<input name="app" maxlength="48"></label><label>Процессор, видеокарта и память (по желанию)<input name="pc" maxlength="180"></label><small>Текст и указанные характеристики увидит команда поддержки в Discord.</small>':''}
  <button class="btn primary">${user?'Отправить обращение':'Подготовить письмо'}</button>${statusBox}</form>
  ${user?`<div class="row between"><b>Мои обращения</b><button class="textlink" data-six="tickets">Обновить</button></div><div class="stack" id="tickets6"></div>`:'<small>Откроется почтовое приложение. Отправь письмо в нём или войди в аккаунт для отслеживания ответа на сайте.</small>'}`
 }
@@ -4148,7 +4174,7 @@ document.addEventListener('submit',async ev=>{
  if(!user||(!canPreview()&&op!=='help'&&!(op==='reply'&&canList13()))||!['give','make','reply','help'].includes(op))return;
  btn.disabled=true;feedback(node,'Отправляем…');
  try{
- const out=op==='help'?await control15('help',v):op==='reply'&&f.dataset.legacy!=='1'?await control15('reply',{id:v.ticket_id,text:v.reply_text}):await rpc6(({give:'present',make:'make_reward',reply:'reply',help:'help'})[op],v);
+ const out=op==='help'?await online17('help',v):op==='reply'&&f.dataset.legacy!=='1'?await control15('reply',{id:v.ticket_id,text:v.reply_text}):await rpc6(({give:'present',make:'make_reward',reply:'reply',help:'help'})[op],v);
  if(!f.isConnected)return;
  f.reset();const msg=({give:out?'Награда выдана.':'У игрока уже есть эта награда.',make:'Награда создана.',help:'Обращение принято. Ответ появится в кабинете.',reply:out?'Ответ отправлен.':'Ответ уже был отправлен.'})[op];
  feedback(node,msg);notify(msg);
@@ -4186,7 +4212,123 @@ document.addEventListener('click',ev=>{
  }
 });
 
+const stages17={development:'В разработке',test:'Закрытый тест',soon:'Скоро выйдет',maintenance:'Технические работы',available:'Доступен'}
+const postStages17={draft:'Черновик',announced:'Анонсировано',released:'Вышло'}
+const online17=(op,d={})=>request(db.rpc('studio_online17',{op,d}))
+const date17=v=>v?new Date(v+'T12:00:00').toLocaleDateString('ru'):'Скоро'
+const progress17=()=>{
+ const total=book6?.badges.filter(x=>x.earned).length
+ return `<div class="row between"><b>Достижения: ${total??'…'} / 30</b><a href="#/account/achievements" class="btn">Открыть достижения</a></div><progress max="30" ${total==null?'':`value="${total}"`}></progress>`
+}
+async function friends17(root){
+ root.innerHTML=`<h3>Друзья</h3><input type="search" aria-label="Найти игрока по нику" placeholder="Поиск по нику" maxlength="16"><div class="stack" data-hits></div><div class="stack" data-people></div><small role="status"></small>`
+ const input=root.querySelector('input'),msg=root.querySelector('small'),hits=root.querySelector('[data-hits]'),people=root.querySelector('[data-people]')
+ let list=[],timer,seq=0,rev=0
+ const row=m=>{
+  const label=m.state==='friend'?({offline:'Не в сети',online:'В сети',game:'В игре'})[m.presence]:m.state==='sent'?'Заявка отправлена':m.state?'Входящая заявка':''
+  const button=(op,name)=>`<button type="button" class="choice" data-friend="${op}" data-id="${e(m.id)}">${name}</button>`
+  return `<div class="info row"><b>${e(m.nickname)}</b>${roleTag(m.role)}<span class="presence17" data-state="${e(m.presence||'')}">${e(label)}</span>${m.state==='received'?button('accept','Принять')+button('reject','Отклонить'):m.state?button('remove',m.state==='sent'?'Отменить':'Убрать из друзей'):button('send','Добавить в друзья')}</div>`
+ }
+ const load=async()=>{
+  const id=++rev
+  try{
+   const data=await online17('friends')
+   if(!root.isConnected||id!==rev)return
+   list=data
+   people.innerHTML=list.map(row).join('')||'<small>Найди друга по нику и отправь приглашение.</small>'
+  }catch{msg.textContent='Не удалось загрузить друзей.'}
+ }
+ root.refresh17=load
+ input.oninput=()=>{
+  const id=++seq,term=input.value.trim();clearTimeout(timer);hits.innerHTML='';msg.textContent=''
+  if(term.length<2)return
+  timer=setTimeout(async()=>{
+   if(!root.isConnected)return
+   try{
+    const found=await online17('search',{term})
+    if(id===seq)hits.innerHTML=found.filter(x=>!list.some(y=>y.id===x.id)).map(row).join('')||'<small>Нет новых совпадений</small>'
+   }catch{msg.textContent='Поиск пока недоступен.'}
+  },275)
+ }
+ root.onclick=async ev=>{
+  const b=ev.target.closest('[data-friend]');if(!b||root.inert)return
+  root.inert=true
+  try{
+   await online17(b.dataset.friend,{player:b.dataset.id})
+   input.value='';input.oninput();await load()
+  }catch(err){msg.textContent=err.code==='23505'?'Заявка уже существует.':'Не удалось изменить список друзей.'}
+  finally{root.inert=false}
+ }
+ await load()
+}
+function ping17(){
+ if(!db||!user||!profile||profile.blocked||document.hidden)return
+ online17('ping',{source:'web'}).catch(()=>{})
+ $('#friends17')?.refresh17?.()
+}
+setInterval(ping17,30000)
+document.addEventListener('visibilitychange',ping17)
+function editor17(root,model,slug=model.projects[0]?.slug||'',id=''){
+ if(!canPreview())return
+ const p=model.projects.find(x=>x.slug===slug),posts=model.posts.filter(x=>x.slug===slug),a=posts.find(x=>x.id===id)
+ const field=(title,key,value,max,type='text')=>`<label>${title}<input type="${type}" name="${key}" value="${e(value||'')}" maxlength="${max}" ${type==='date'?'':'required'}></label>`
+ const area=(title,key,value,max,required=true)=>`<label>${title}<textarea rows="4" name="${key}" maxlength="${max}" ${required?'required':''}>${e(value||'')}</textarea></label>`
+ const select=(title,name,options,selected)=>`<label>${title}<select name="${name}">${options14(options,selected)}</select></label>`
+ const choices=arr=>Object.fromEntries(arr.map(x=>[x.slug||x.id,x.title]))
+ root.innerHTML=`${select('Проект','pick',{...choices(model.projects),'':'Новый проект'},slug)}
+ <form class="stack info" data-edit="project">
+ <label>Код проекта<input required pattern="[a-z0-9][a-z0-9\\-]{0,60}" name="slug" value="${e(slug)}" ${p?'readonly':''}></label>
+ ${field('Название','title',p?.title,120)}
+ <div class="row">${select('Статус','stage',stages17,p?.stage)}${field('Дата выхода','release_date',p?.release_date,10,'date')}</div>
+ ${area('Описание','description',p?.description,3000,false)}
+ <button class="btn primary">Сохранить проект</button></form>
+ ${p?`<h3>Анонсы обновлений</h3>${select('Анонс','pickPost',{'':'Новый анонс',...Object.fromEntries(posts.map(x=>[x.id,x.version+' · '+x.title]))},id)}
+ <form class="stack info" data-edit="post"><input type="hidden" name="slug" value="${e(slug)}"><input type="hidden" name="id" value="${e(id)}">
+ ${field('Заголовок','title',a?.title,160)}${field('Версия','version',a?.version,64)}
+ <div class="row">${field('Дата (пусто — скоро)','release_date',a?.release_date,10,'date')}${select('Статус','stage',postStages17,a?.stage)}</div>
+ ${area('Что нового','features',a?.features,3000)}${area('Список изменений','changes',a?.changes,6000)}
+ <button class="btn primary">Сохранить анонс</button></form>`:''}`
+ root.onchange=ev=>{
+  if(ev.target.name==='pick')editor17(root,model,ev.target.value)
+  if(ev.target.name==='pickPost')editor17(root,model,slug,ev.target.value)
+ }
+ root.onsubmit=async ev=>{
+  ev.preventDefault();if(root.inert||!canPreview())return
+  const form=ev.target,op=form.dataset.edit,values=Object.fromEntries(new FormData(form))
+  root.inert=true
+  try{
+   const saved=await online17(op,values)
+   notify('Сохранено')
+   await catalog17(root,'admin',values.slug,op==='post'?saved:'')
+  }catch(err){notify(err.message||'Не удалось сохранить изменения')}
+  finally{root.inert=false}
+ }
+}
+async function catalog17(root,kind,slug,id){
+ if(!db||!root)return
+ try{
+  const c=await request(db.rpc('studio_catalog17'))
+  if(!root.isConnected)return
+  if(kind==='admin')return editor17(root,c,slug,id)
+  if(kind==='team'){
+   root.innerHTML=c.team.length?'<h2>Команда студии</h2><div class="grid">'+c.team.map(x=>`<div class="info row"><b>${e(x.nickname)}</b>${roleTag(x.role)}</div>`).join('')+'</div>':''
+   return
+  }
+  const posts=c.posts.filter(t=>t.stage!=='draft')
+  const post=t=>`<article class="panel stack entry17"><div class="row between"><span class="badge">${postStages17[t.stage]} · ${e(t.version)}</span><small>${e(c.projects.find(p=>p.slug===t.slug)?.title)} · ${date17(t.release_date)}</small></div><h3>${e(t.title)}</h3><p>${e(t.features)}</p><details><summary>Список изменений</summary><p>${e(t.changes)}</p></details></article>`
+  root.innerHTML=kind==='news'?posts.map(post).join(''):c.projects.filter(p=>kind!=='cwb'||p.slug==='crowns-will-break').map(p=>`<section class="info stack entry17"><h3>${e(p.title)}</h3><div class="row"><span class="badge">${stages17[p.stage]}</span><small>${date17(p.release_date)}</small></div><p>${e(p.description)}</p>${posts.filter(t=>t.slug===p.slug).map(post).join('')}</section>`).join('')
+ }catch{if(kind==='admin')root.textContent='Не удалось открыть редактор. Проверьте подключение и миграцию 017.'}
+}
+function mount17(){
+ if(!db)return
+ if($('#friends17')&&user&&profile&&!profile.blocked)friends17($('#friends17'))
+ if($('#editor17')&&canPreview())catalog17($('#editor17'),'admin')
+ if($('#catalog17'))catalog17($('#catalog17'),route)
+}
+
+
 function route6(){
+ mount17();
  if(route==='account'&&user&&profile&&!profile.blocked){
  if(section==='staff')bindTeam();
  if(section==='launcher'&&canPreview())bindReleases();
@@ -4216,7 +4358,7 @@ function render(){
  if(lastPath!==location.hash){authMode=parts[1]==='register'?'register':'login';newsCount=6;lastPath=location.hash}
  if(dialog.open)dialog.close();setMenu(false);
  $$('#nav a,#accountLink,#give12').forEach(a=>{if(a.hash==='#/'+(route==='faq'?'help':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=route?titles[route]+' — Novaria Studio':'Novaria Studio — Создаём. Улучшаем. Воплощаем.';
+ document.title=route?titles[route]+' — Novaria Studio':'Novaria Studio (Новариа) — независимая студия разработки игр';
  main.innerHTML=({'':home,projects,news,help:faq,support,plans,team,faq,account})[route]();
  decorate(main);
  clockMail11();if($('#resend11'))$('#resend11').onclick=resendMail11;
