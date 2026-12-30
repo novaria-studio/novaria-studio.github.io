@@ -776,7 +776,7 @@ header .corner15[data-kind=lunar] .right{right:14px}
 <footer><div class="wrap">
 <div class="row between"><a href="#/" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsIiB4Mj0iLjI4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZjZjVmZiIvPjxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjZDVhY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODYyN2ViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Im0iIHgyPSIuOSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjMTgxZmYiLz48c3RvcCBvZmZzZXQ9Ii42MyIgc3RvcC1jb2xvcj0iIzhlMzVmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzOTlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjbCkiIGQ9Ik00IDQ3VjdoMTB2MzN6bTI5LTM1IDEwLTZ2NDBIMzN6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQgN2gxMmwyNyAzOUgzMXoiLz48cGF0aCBmaWxsPSIjZWZkNWZmIiBkPSJNNCA3aDEybDEzIDE5TDE1IDl6Ii8+PHBhdGggZmlsbD0iI2ZiZWNmZiIgZD0ibTQzIDAgMS44IDYuMUw1MSA4bC02LjIgMS43TDQzIDE2bC0yLTYuM0wzNSA4bDYtMS45eiIvPjwvc3ZnPgo=" alt="">Novaria Studio</a>
 <div class="links" id="social"></div></div>
-<div class="row between small smallFoot"><span id="copyright"></span><a id="email"></a></div>
+<div class="row between small smallFoot"><span id="copyright">© 2026 Novaria Studio</span><a id="email"></a></div>
 </div></footer>
 <dialog id="dialog" aria-labelledby="modalTitle"><button class="iconBtn close" aria-label="Закрыть"></button><div class="stack" id="inside"></div></dialog>
 <div role="status" id="note" hidden></div>
@@ -843,7 +843,7 @@ $('.close').innerHTML=icon('x');
 $('#social').innerHTML=`<a href="#/team">В команду</a><a href="#/help">Помощь</a><a href="#/faq">FAQ</a><a href="#/support" class="btn give12">${icon('heart')}Поддержать нас</a>`+[['discord','Discord'],['yt','YouTube']].map(([i,v])=>`<a href="${i==='discord'?'https://discord.gg/ctGUJ3E2b':'https://www.youtube.com/@Novario_Studio'}" target="_blank" rel="noopener noreferrer">${icon(i)}${v}</a>`).join('');
 $('#email').href='mailto:'+STUDIO.email;
 $('#email').textContent=STUDIO.email;
-$('#copyright').textContent='© '+new Date().getFullYear()+' Novaria Studio';
+$('#copyright').textContent='© '+Math.max(2026,new Date().getFullYear())+' Novaria Studio';
 function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.innerHTML=icon(open?'x':'menu')}
 menu.onclick=()=>setMenu(!nav.classList.contains('open'));
 // Ограничения интерфейса. Ввод, вставка и обычное копирование в полях остаются доступными.
@@ -2424,7 +2424,7 @@ function paintOrbit(t){
 }
 
 function resizeSky(){
- W=document.documentElement.clientWidth;H=innerHeight;
+ W=Math.max(1,document.documentElement.clientWidth||window.innerWidth);H=Math.max(1,window.innerHeight);
  ctxSize(space,W,H);ctxSize(sky,W,H,Math.min(1.35,devicePixelRatio));ctxSize(fx,W,H,Math.min(1.45,devicePixelRatio));
  const random=rng(488);
  stars=Array.from({length:Math.min(760,Math.max(135,Math.round(W*H/1900)))},(_,i)=>{
@@ -2994,32 +2994,66 @@ function paintSprite(kind,i){
 
 let rockets=[];
 
-// The air column is wider than the viewport. A gust can move particles
-// through either edge without emptying the upwind side.
-function fallMargin(){return clamp(W*.085,32,144)}
-function distributeFall(p,i,count){
- const pad=fallMargin(),span=W+2*pad;
- const depth=Math.random(),snow=active==='winter';
- p.depth=depth;
- p.x=-pad+span*(i+Math.random())/count;
- p.y=rnd(-22,H+22);
- p.size=snow?(depth>.84?3.2+(depth-.84)*19:.65+depth*2.35):6+depth*11;
- p.v=.52+depth*.79+rnd(-.07,.07);
- p.flutter=rnd(.74,1.42);
- // Only the surface layer deposits. The foreground can reach the lower corners.
- p.settles=i%5<3
+// Rain of snow and leaves uses viewport CSS pixels, independent of the side decorations.
+let fallClock=0,fallLane=0;
+function seedFall(p,snow,u,initial){
+ const z=Math.random();
+ p.depth=z;
+ p.x=W*(-.2+1.4*u);
+ p.y=initial?rnd(-16,H+10):-rnd(20,54);
+ p.v=.55+.8*z+rnd(-.045,.045);
+ p.size=snow?(z>.8?3.2+(z-.8)*16:.65+z*2.35):6.5+z*10;
+ p.phase=rnd(0,TAU);
+ p.rate=rnd(.8,1.65);
+ p.turn=rnd(.6,1.35)*(Math.random()<.5?-1:1);
+ p.vx=0;p.vy=0;p.spin=0;
+ return p
 }
-function resetFall(p){
- p.y=-rnd(18,48);p.vx=p.vy=p.spin=0;
- // Rotate spawn lanes on every pass; a small jitter prevents visible rows.
- const span=W+2*fallMargin();
- p.x=-fallMargin()+((p.x+fallMargin()+span*.618034+rnd(-16,16))%span+span)%span
+function spawnFall(snow){
+ // Stratify the entire overscan band, including the first frame after a resize.
+ const density=clamp(W*H/1060000,.5,1.8);
+ const count=Math.ceil((snow?265:84)*density*1.4);
+ fallLane=Math.random();
+ floaters=Array.from({length:count},(_,i)=>
+  seedFall({id:i,settles:i%5<3},snow,(i+Math.random())/count,true))
+}
+function moveFall(p,snow,dt,breeze){
+ const prev=p.y,phase=fallClock*p.rate+p.phase;
+ const dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.max(.5,Math.hypot(dx,dy));
+ const u=clamp(1-d/200,0,1);
+ // Smoothly approach the local air speed. Cursor impulses decay into the same flow.
+ const target=breeze*(.56+.64*p.depth)+7*Math.sin(phase*.52+p.y*.003);
+ p.vx+=(target-p.vx)*(1-Math.exp(-dt*(1.9+p.depth)));
+ p.vy*=Math.exp(-dt*2.68);
+ if(snow){
+  field(p,dt,1.36);
+  p.vx+=u*speedX*dt*1.3
+ }else{
+  p.vx+=dt*u*(speedX*1.1-dy/d*910);
+  p.vy+=dt*u*(speedY+dx/d*670);
+  p.spin+=u*dt*8
+ }
+ const sway=(snow?13:32)*Math.sin(phase)+5*Math.sin(phase*1.83);
+ p.x+=dt*(p.vx+sway);
+ p.y+=dt*(p.vy+(snow?65:44)*p.v*(1+(snow?.08:.23)*Math.cos(phase*1.6)));
+ // Wrap horizontally offscreen without sending a drifting particle back to the top.
+ if(p.x<-.2*W||p.x>1.2*W){
+  const span=1.4*W;
+  p.x=((p.x+.2*W)%span+span)%span-.2*W
+ }
+ // The front layer passes the cards so the bottom of the viewport stays populated.
+ if(p.y>H+36||p.y< -70||(p.settles&&(snow?catchSnow(p,prev):land(p,prev,'autumn')))){
+  fallLane=(fallLane+.61803398875)%1;
+  seedFall(p,snow,fallLane,false);
+  return false
+ }
+ return true
 }
 function spawnSeason(){
+ if(active==='winter'||active==='autumn')return spawnFall(active==='winter');
  const size=clamp(W*H/1060000,.5,1.65),compact=W<660;
- const n=({winter:265,lunar:7,birthday:9,summer:84,autumn:84,halloween:7,easter:46})[active]||0;
- const props=['lunar','birthday','halloween'].includes(active),fall=active==='winter'||active==='autumn';
- const count=Math.round(n*size*(.92+variant*.032)*(fall?1+2*fallMargin()/Math.max(1,W):1));
+ const n=({lunar:7,birthday:9,summer:84,halloween:7,easter:46})[active]||0;
+ const props=['lunar','birthday','halloween'].includes(active),count=Math.round(n*size*(.92+variant*.032));
  const gutter=Math.max(16,Math.min(180,$('header .wrap')?.getBoundingClientRect().left||W*.055));
  const random=rng(439+variant*17+active.length*85);
  floaters=Array.from({length:count},(_,i)=>{
@@ -3028,11 +3062,9 @@ function spawnSeason(){
  const x=props?l?gutter*band:W-gutter*band:rnd(0,W);
  const y0=95+(Math.floor(i/2)+.18+random()*.56)*Math.max(65,H-165)/Math.ceil(count/2);
  const radius=props?Math.min(rnd(22,35),Math.max(compact?13:18,gutter*.318)):
- active==='autumn'?rnd(8,16):active==='winter'?(i%6===0?rnd(3.2,6):rnd(.6,2.4)):rnd(.6,2.5);
- const p={id:i,anchor:x,gutter,left:l,x:active==='halloween'&&!still?(l?-100:W+100):x,y:props?y0:rnd(-30,H),
- size:radius,enter:still?1:0,phase:random()*TAU,v:rnd(.54,1.28),vx:0,vy:0,dead:0,angle:0,spin:0,age:0};
- if(fall)distributeFall(p,i,count);
- return p
+ rnd(.6,2.5);
+ return {id:i,anchor:x,gutter,left:l,x:active==='halloween'&&!still?(l?-100:W+100):x,y:props?y0:rnd(-30,H),
+ size:radius,enter:still?1:0,phase:random()*TAU,v:rnd(.54,1.28),vx:0,vy:0,dead:0,angle:0,spin:0,age:0}
  });
 
 }
@@ -3175,40 +3207,32 @@ function seasonFrame(c,t,dt){
  if((active==='winter'||active==='autumn')&&performance.now()>=nextEdgeCheck){measureLedges();nextEdgeCheck=performance.now()+140}
  refreshBanks(dt,t);ignite(dt);
  const snow=s==='winter',leaf=s==='autumn',summer=s==='summer',egg=s==='easter';
-
-
- const sec=t*.001,margin=fallMargin(),span=W+2*margin;
- const breeze=(leaf?13:7)+20*Math.sin(sec*.39+patternAngle)+9*Math.sin(sec*.87+1.6);
+ const falling=snow||leaf;
+ if(falling&&!still)fallClock+=dt;
+ const breeze=falling?(leaf?14:8)+31*Math.sin(.46*fallClock+patternAngle+.65)+12*Math.sin(.94*fallClock+1.7):0;
  speedX*=Math.exp(-dt*5);speedY*=Math.exp(-dt*5);
  for(const p of floaters){
-  if(!(snow||leaf||summer||egg)){sideProp(p,c,t,dt);continue}
-  const prev=p.y,dx=p.x-pointer.x,dy=p.y-pointer.y,d=Math.max(.5,Math.hypot(dx,dy)),u=clamp(1-d/200,0,1);
-  if(!still){
-   if(snow){field(p,dt,1.36);p.vx+=u*speedX*dt*1.3}
-   if(leaf){p.vx+=dt*u*(speedX*1.1-dy/d*910);p.vy+=dt*u*(speedY+dx/d*670);p.spin+=u*dt*8}
-   if(summer||egg){p.vx+=dt*u*speedX*1.4;p.vy+=dt*u*speedY}
-   p.vx*=Math.exp(-dt*2.76);p.vy*=Math.exp(-dt*2.68);
-   if(snow||leaf){
-    const sway=sec*p.flutter+p.phase;
-    const windSpeed=breeze*(.62+.58*p.depth)+(leaf?26:10)*Math.sin(sway)+5*Math.sin(sway*1.85);
-    p.x+=dt*(p.vx+windSpeed);
-    if(p.x< -margin||p.x>W+margin)p.x=((p.x+margin)%span+span)%span-margin;
-    p.y+=dt*(p.vy+(leaf?44:62)*p.v*(1+(leaf?.23:.09)*Math.cos(sway*1.7)));
-    if(p.y>H+30||p.y< -65||(p.settles&&(snow?catchSnow(p,prev):land(p,prev,s)))){
-     resetFall(p);continue
-    }
-   }else{
+  if(falling){
+   if(!still&&!moveFall(p,snow,dt,breeze))continue;
+   if(p.x< -p.size*2||p.x>W+p.size*2)continue
+  }else if(summer||egg){
+   if(!still){
+    const u=clamp(1-Math.hypot(p.x-pointer.x,p.y-pointer.y)/200,0,1);
+    p.vx=(p.vx+dt*u*speedX*1.4)*Math.exp(-dt*2.76);
+    p.vy=(p.vy+dt*u*speedY)*Math.exp(-dt*2.68);
     p.x+=dt*(Math.sin(p.phase+t*.0011+patternAngle)*18+p.vx+(variant-2)*4);
     p.y+=dt*(p.vy+(summer?-17:-12)*p.v);
     if(p.y>H+55)p.y=-35;if(p.y< -55)p.y=H+32;
     if(p.x< -37)p.x=W+35;if(p.x>W+37)p.x=-32
    }
-  }
+  }else{sideProp(p,c,t,dt);continue}
   c.save();c.translate(p.x,p.y);
-  c.globalAlpha=leaf?.56+.42*p.depth:(.33+.36*p.v)*(.87+.13*Math.cos(t*.001+p.phase));
+  c.globalAlpha=leaf?.55+.4*p.depth:(.33+.36*p.v)*(.87+.13*Math.cos(t*.001+p.phase));
   if(leaf||snow&&p.size>2.8){
-   c.rotate(p.phase+sec*p.flutter*(leaf?1.26:.48)+p.spin+(leaf?.48*Math.sin(sec*1.63+p.phase):0));
-   if(leaf)c.scale(.21+.79*Math.abs(Math.cos(sec*p.flutter*1.7+p.phase)),1);drawSprite(c,s,p.id,p.size)
+   const phase=fallClock*p.rate+p.phase;
+   c.rotate(p.phase+fallClock*p.turn*(leaf?1.35:.52)+p.spin+(leaf?.52*Math.sin(phase):0));
+   if(leaf)c.scale(.22+.78*Math.abs(Math.cos(phase*1.33)),1);
+   drawSprite(c,s,p.id,p.size)
   }else if(summer){
    c.rotate(patternAngle+Math.sin(t*.00078+p.phase)*.36+Math.atan2(-p.vx,30));
    c.scale(1,1+Math.min(3,Math.abs(p.vx)*.016));c.fillStyle=p.id%3?'#ffc856':'#ffeba0';
