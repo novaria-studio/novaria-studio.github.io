@@ -2994,10 +2994,32 @@ function paintSprite(kind,i){
 
 let rockets=[];
 
+// The air column is wider than the viewport. A gust can move particles
+// through either edge without emptying the upwind side.
+function fallMargin(){return clamp(W*.085,32,144)}
+function distributeFall(p,i,count){
+ const pad=fallMargin(),span=W+2*pad;
+ const depth=Math.random(),snow=active==='winter';
+ p.depth=depth;
+ p.x=-pad+span*(i+Math.random())/count;
+ p.y=rnd(-22,H+22);
+ p.size=snow?(depth>.84?3.2+(depth-.84)*19:.65+depth*2.35):6+depth*11;
+ p.v=.52+depth*.79+rnd(-.07,.07);
+ p.flutter=rnd(.74,1.42);
+ // Only the surface layer deposits. The foreground can reach the lower corners.
+ p.settles=i%5<3
+}
+function resetFall(p){
+ p.y=-rnd(18,48);p.vx=p.vy=p.spin=0;
+ // Rotate spawn lanes on every pass; a small jitter prevents visible rows.
+ const span=W+2*fallMargin();
+ p.x=-fallMargin()+((p.x+fallMargin()+span*.618034+rnd(-16,16))%span+span)%span
+}
 function spawnSeason(){
  const size=clamp(W*H/1060000,.5,1.65),compact=W<660;
  const n=({winter:265,lunar:7,birthday:9,summer:84,autumn:84,halloween:7,easter:46})[active]||0;
- const props=['lunar','birthday','halloween'].includes(active),count=Math.round(n*size*(.92+variant*.032));
+ const props=['lunar','birthday','halloween'].includes(active),fall=active==='winter'||active==='autumn';
+ const count=Math.round(n*size*(.92+variant*.032)*(fall?1+2*fallMargin()/Math.max(1,W):1));
  const gutter=Math.max(16,Math.min(180,$('header .wrap')?.getBoundingClientRect().left||W*.055));
  const random=rng(439+variant*17+active.length*85);
  floaters=Array.from({length:count},(_,i)=>{
@@ -3007,8 +3029,10 @@ function spawnSeason(){
  const y0=95+(Math.floor(i/2)+.18+random()*.56)*Math.max(65,H-165)/Math.ceil(count/2);
  const radius=props?Math.min(rnd(22,35),Math.max(compact?13:18,gutter*.318)):
  active==='autumn'?rnd(8,16):active==='winter'?(i%6===0?rnd(3.2,6):rnd(.6,2.4)):rnd(.6,2.5);
- return {id:i,anchor:x,gutter,left:l,x:active==='halloween'&&!still?(l?-100:W+100):x,y:props?y0:rnd(-30,H),
- size:radius,enter:still?1:0,phase:random()*TAU,v:rnd(.54,1.28),vx:0,vy:0,dead:0,angle:0,spin:0,age:0}
+ const p={id:i,anchor:x,gutter,left:l,x:active==='halloween'&&!still?(l?-100:W+100):x,y:props?y0:rnd(-30,H),
+ size:radius,enter:still?1:0,phase:random()*TAU,v:rnd(.54,1.28),vx:0,vy:0,dead:0,angle:0,spin:0,age:0};
+ if(fall)distributeFall(p,i,count);
+ return p
  });
 
 }
@@ -3153,6 +3177,8 @@ function seasonFrame(c,t,dt){
  const snow=s==='winter',leaf=s==='autumn',summer=s==='summer',egg=s==='easter';
 
 
+ const sec=t*.001,margin=fallMargin(),span=W+2*margin;
+ const breeze=(leaf?13:7)+20*Math.sin(sec*.39+patternAngle)+9*Math.sin(sec*.87+1.6);
  speedX*=Math.exp(-dt*5);speedY*=Math.exp(-dt*5);
  for(const p of floaters){
   if(!(snow||leaf||summer||egg)){sideProp(p,c,t,dt);continue}
@@ -3162,17 +3188,27 @@ function seasonFrame(c,t,dt){
    if(leaf){p.vx+=dt*u*(speedX*1.1-dy/d*910);p.vy+=dt*u*(speedY+dx/d*670);p.spin+=u*dt*8}
    if(summer||egg){p.vx+=dt*u*speedX*1.4;p.vy+=dt*u*speedY}
    p.vx*=Math.exp(-dt*2.76);p.vy*=Math.exp(-dt*2.68);
-   p.x+=dt*(Math.sin(p.phase+t*.0011+patternAngle)*18+p.vx+(variant-2)*4+(leaf?12:0));
-   p.y+=dt*(p.vy+(snow?68:leaf?39:summer?-17:-12)*p.v);
-   if(snow&&catchSnow(p,prev)){p.y=-rnd(5,35);p.x=rnd(0,W);p.vx=p.vy=0;continue}
-   if(leaf&&land(p,prev,s)){p.y=-rnd(10,55);p.x=rnd(0,W);continue}
-   if(p.y>H+55)p.y=-35;if(p.y< -55)p.y=H+32;
-   if(p.x< -37)p.x=W+35;if(p.x>W+37)p.x=-32
+   if(snow||leaf){
+    const sway=sec*p.flutter+p.phase;
+    const windSpeed=breeze*(.62+.58*p.depth)+(leaf?26:10)*Math.sin(sway)+5*Math.sin(sway*1.85);
+    p.x+=dt*(p.vx+windSpeed);
+    if(p.x< -margin||p.x>W+margin)p.x=((p.x+margin)%span+span)%span-margin;
+    p.y+=dt*(p.vy+(leaf?44:62)*p.v*(1+(leaf?.23:.09)*Math.cos(sway*1.7)));
+    if(p.y>H+30||p.y< -65||(p.settles&&(snow?catchSnow(p,prev):land(p,prev,s)))){
+     resetFall(p);continue
+    }
+   }else{
+    p.x+=dt*(Math.sin(p.phase+t*.0011+patternAngle)*18+p.vx+(variant-2)*4);
+    p.y+=dt*(p.vy+(summer?-17:-12)*p.v);
+    if(p.y>H+55)p.y=-35;if(p.y< -55)p.y=H+32;
+    if(p.x< -37)p.x=W+35;if(p.x>W+37)p.x=-32
+   }
   }
   c.save();c.translate(p.x,p.y);
-  c.globalAlpha=leaf?.92:(.33+.36*p.v)*(.87+.13*Math.cos(t*.001+p.phase));
+  c.globalAlpha=leaf?.56+.42*p.depth:(.33+.36*p.v)*(.87+.13*Math.cos(t*.001+p.phase));
   if(leaf||snow&&p.size>2.8){
-   c.rotate(p.phase+t*(leaf?.0014:.00048)+p.spin);if(leaf)c.scale(.4+.62*Math.abs(Math.cos(t*.001+p.phase)),1);drawSprite(c,s,p.id,p.size)
+   c.rotate(p.phase+sec*p.flutter*(leaf?1.26:.48)+p.spin+(leaf?.48*Math.sin(sec*1.63+p.phase):0));
+   if(leaf)c.scale(.21+.79*Math.abs(Math.cos(sec*p.flutter*1.7+p.phase)),1);drawSprite(c,s,p.id,p.size)
   }else if(summer){
    c.rotate(patternAngle+Math.sin(t*.00078+p.phase)*.36+Math.atan2(-p.vx,30));
    c.scale(1,1+Math.min(3,Math.abs(p.vx)*.016));c.fillStyle=p.id%3?'#ffc856':'#ffeba0';
