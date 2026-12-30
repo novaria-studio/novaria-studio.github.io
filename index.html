@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Novaria Studio — Создаём. Развиваем. Воплощаем.</title>
+<title>Novaria Studio — Создаём. Улучшаем. Воплощаем.</title>
 <meta name="theme-color" content="#080611">
 <meta name="description" content="Novaria Studio — независимая игровая студия. Скачайте Novaria Launcher, познакомьтесь с Crowns Will Break и следите за разработкой.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1119,7 +1119,7 @@ function home(){
  return `<section class="hero"><canvas id="planet" aria-hidden="true"></canvas><div class="wrap heroText">
  <button class="pulse" data-act="pulse">${icon('pulse')}Импульс Ядра</button>
  <h1>Novaria <span class="gradient">Studio</span></h1>
- <p class="motto">Создаём<b>.</b> Развиваем<b>.</b> Воплощаем<b>.</b></p>
+ <p class="motto">Создаём<b>.</b> Улучшаем<b>.</b> Воплощаем<b>.</b></p>
  <div class="row actions"><a class="btn primary" id="download" href="${e(installer)}" target="_blank" rel="noopener">${icon('down')}Скачать лаунчер</a><a class="btn secondary" href="#/projects">${icon('pad')}Наши проекты</a></div>
  <div class="meta">${icon('win')}Windows 10 / 11 (x64)<span id="release">${e(releaseMeta)}</span><button class="midDot textlink" data-act="versions">История версий</button></div>
  </div><button class="down" data-act="about" aria-label="О студии">${icon('chevron')}</button></section>
@@ -4216,7 +4216,7 @@ function render(){
  if(lastPath!==location.hash){authMode=parts[1]==='register'?'register':'login';newsCount=6;lastPath=location.hash}
  if(dialog.open)dialog.close();setMenu(false);
  $$('#nav a,#accountLink,#give12').forEach(a=>{if(a.hash==='#/'+(route==='faq'?'help':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=route?titles[route]+' — Novaria Studio':'Novaria Studio — Создаём. Развиваем. Воплощаем.';
+ document.title=route?titles[route]+' — Novaria Studio':'Novaria Studio — Создаём. Улучшаем. Воплощаем.';
  main.innerHTML=({'':home,projects,news,help:faq,support,plans,team,faq,account})[route]();
  decorate(main);
  clockMail11();if($('#resend11'))$('#resend11').onclick=resendMail11;
