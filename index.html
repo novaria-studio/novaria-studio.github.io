@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-build="017">
+<html lang="ru" data-build="018">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -86,7 +86,7 @@ button:disabled{opacity:.55;cursor:progress}
 [hidden]{display:none!important}
 ::selection{background:#7735cb;color:white}
 .wrap{width:min(86.7%,1380px);margin-inline:auto}
-.row,.btn,.brand,.pulse,nav,.top,.meta,.lineTitle,.iconBtn,.choice,label.check,.heading,.links,.chips{display:flex;align-items:center}
+.row,.btn,.brand,nav,.top,.meta,.lineTitle,.iconBtn,.choice,label.check,.heading,.links,.chips{display:flex;align-items:center}
 .row{gap:14px;flex-wrap:wrap}
 .between{justify-content:space-between}
 .i{display:inline-block;width:1.35em;height:1.35em;vertical-align:middle;flex:none;color:inherit;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -110,10 +110,10 @@ nav a{height:100%;display:flex;align-items:center;position:relative}
 nav a:hover,.links a:hover{color:white}
 nav a[aria-current]{color:var(--lilac)}
 nav a[aria-current]:after{content:'';position:absolute;bottom:0;left:1px;right:1px;height:2px;background:#b276ff;box-shadow:0 -1px 14px 2px #ad59ffaa;border-radius:4px}
-.btn,.iconBtn,.choice,.pulse{position:relative;justify-content:center;gap:10px;font-weight:700;line-height:1.3;border-radius:12px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s}
+.btn,.iconBtn,.choice{position:relative;justify-content:center;gap:10px;font-weight:700;line-height:1.3;border-radius:12px;border:1px solid var(--line);transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s}
 .btn{padding:0 23px;min-height:50px;background:#1a152bbf;text-align:center}
 .btn:hover,.choice:hover,.iconBtn:hover{background-color:#2a2141;border-color:#c995ff88;transform:translateY(-2px)}
-.btn:active,.choice:active,.pulse:active{transform:translateY(1px)}
+.btn:active,.choice:active:active{transform:translateY(1px)}
 .primary{background:linear-gradient(112deg,#7134ec 0%,#9135eb 48%,#ac44f4);color:#fff;border-color:#cc95ff7a;box-shadow:inset 0 1px 0 #f1dfff3d,0 6px 25px #891bfb47,0 0 35px #8e46f921}
 .primary:hover{box-shadow:0 3px 32px #9635ff8a;filter:brightness(1.08)}
 .top .btn{font-size:.94rem;padding:0 19px;min-height:44px;border-radius:11px;background:linear-gradient(115deg,#231637,#170f27);border-color:#a867e687;gap:9px}
@@ -126,9 +126,9 @@ main{position:relative;min-height:calc(100svh - var(--head) - 125px);isolation:i
 canvas#particles{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.85;width:100%;height:100%}
 .hero{min-height:clamp(515px,42.6vw,830px);position:relative;display:grid;align-items:center;isolation:isolate;background:#090716}
 .heroText{padding:50px 0 77px}
-.pulse{min-height:36px;border-radius:99px;background:linear-gradient(105deg,#39165c9e,#221138a6);color:#d3afff;border-color:#aa60fc69;padding:0 16px 0 13px;font-size:.885rem;letter-spacing:.005em;gap:9px}
-.pulse .i{color:#d38cff;filter:drop-shadow(0 0 6px #b700ff);font-size:1.1rem}
-.pulse:hover{border-color:var(--lilac);background-color:#512d83;box-shadow:0 0 30px #9537df4a}
+
+
+
 .hero h1{font-size:clamp(3.8rem,6.1vw,6.15rem);line-height:1.1;letter-spacing:-.061em;margin:23px 0 14px;white-space:nowrap;width:fit-content}
 .gradient{color:#bc7aff;background:linear-gradient(108deg,#ad70ff 3%,#ca8dff 55%,#e6a1ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .motto{font-size:clamp(1.3rem,1.93vw,1.925rem);color:#eeeaf9;letter-spacing:-.027em;line-height:1.4}
@@ -267,13 +267,13 @@ nav a[aria-current]:after{display:none}
 
 
 .heroText{padding:0 0 36px;display:flex;align-items:center;flex-direction:column;text-align:center}
-.hero h1{font-size:11.05vw;margin:19px 0 10px}.motto{font-size:4.19vw}.pulse{font-size:.81rem;min-height:34px;background-color:#100820db}.actions{margin-top:27px;gap:10px;justify-content:center;flex-wrap:nowrap;width:100%}.actions .btn{font-size:clamp(.79rem,3.3vw,.98rem);padding:0 12px;min-height:51px;gap:8px;white-space:nowrap;border-radius:11px}.actions .primary{flex:1.22}.actions .secondary{flex:1}.meta{font-size:.79rem;justify-content:center;gap:7px;margin-top:15px}.meta span:not(:empty):before{padding-right:7px}.down{display:none}
+.hero h1{font-size:11.05vw;margin:19px 0 10px}.motto{font-size:4.19vw}.actions{margin-top:27px;gap:10px;justify-content:center;flex-wrap:nowrap;width:100%}.actions .btn{font-size:clamp(.79rem,3.3vw,.98rem);padding:0 12px;min-height:51px;gap:8px;white-space:nowrap;border-radius:11px}.actions .primary{flex:1.22}.actions .secondary{flex:1}.meta{font-size:.79rem;justify-content:center;gap:7px;margin-top:15px}.meta span:not(:empty):before{padding-right:7px}.down{display:none}
 .lineTitle{gap:14px}.lineTitle i{width:16vw}.heading{gap:11px}.heading .i{width:25px}h3{font-size:1.26rem}
 .about{padding-top:12px}.newsRow{grid-template-columns:1fr}.newsRow .cardBody{padding:19px 23px 26px}
 .page{padding:40px 0 62px}.intro p{font-size:1rem}.intro{margin-bottom:28px}.choices .choice{font-size:.9rem;padding:12px 9px}.account .tabs{gap:3px}
 footer .links{width:100%;margin-top:7px}.smallFoot{align-items:flex-start;gap:9px;flex-direction:column}
 }
-@media(max-width:420px){.top .btn{font-size:0;gap:0;min-width:38px;padding:0}.top .btn .i{font-size:1rem}.top .brand{font-size:1.08rem}.actions .btn{padding:0 8px;gap:6px}.actions .i{width:18px}.planNav .choice,.choices .choice{padding:11px 6px;font-size:.855rem}.tabs .choice{font-size:.85rem}.panel{padding:21px}.account .tabs{padding:10px}.pulse{min-height:32px}.btn{padding-inline:16px}.meta{font-size:.75rem}}
+@media(max-width:420px){.top .btn{font-size:0;gap:0;min-width:38px;padding:0}.top .btn .i{font-size:1rem}.top .brand{font-size:1.08rem}.actions .btn{padding:0 8px;gap:6px}.actions .i{width:18px}.planNav .choice,.choices .choice{padding:11px 6px;font-size:.855rem}.tabs .choice{font-size:.85rem}.panel{padding:21px}.account .tabs{padding:10px}.btn{padding-inline:16px}.meta{font-size:.75rem}}
 @media(max-width:345px){.actions{flex-direction:column}.actions .btn{width:100%}.meta{font-size:.7rem}.actions .btn{font-size:.94rem}.motto{font-size:4.05vw}}
 @media(max-width:480px){.meta:has(#release:not(:empty)) .midDot{display:none}.meta{font-size:.81rem}}
 @media(max-width:800px){.account .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px}.account .tabs .choice{height:100%;padding:10px 8px;gap:7px}.account .tabs button{grid-column:span 2;border-top:1px solid var(--line);border-radius:0;justify-content:center}.account .tabs .i{width:18px}}
@@ -316,9 +316,9 @@ main>.hero,main>.page,.about{animation:appear .38s cubic-bezier(.15,.55,.3,1)}
 @keyframes shineDot{0%,100%{opacity:.54}50%{opacity:1;filter:brightness(1.42) drop-shadow(0 0 7px rgba(var(--a),.75))}}
 .hero{width:100%;background:none;min-height:clamp(555px,44.7vw,795px);position:relative;display:grid;align-items:center}
 .heroText{padding:clamp(52px,4.9vw,100px) 0 clamp(58px,5vw,110px)}
-.pulse{border:1px solid rgba(var(--a),.45);box-shadow:inset 0 1px 9px rgba(var(--a),.12);color:var(--lilac);background:rgba(var(--a),.102);backdrop-filter:blur(9px);font-size:.88rem;min-height:36px;font-weight:700;letter-spacing:.015em;padding:0 16px 0 13px;gap:10px}
-.pulse:hover{border-color:var(--lilac);background:rgba(var(--a),.22)}
-.pulse .i{width:24px;color:var(--accent);animation:shineDot 2.8s infinite}
+
+
+
 .hero h1{text-transform:uppercase;letter-spacing:-.042em;font-weight:700;font-size:clamp(4.5rem,6.15vw,6.6rem);line-height:1.015;margin:26px 0 19px;color:#fffdff}
 .hero h1 .gradient{display:block;width:fit-content;background-image:var(--title);line-height:1.07;padding-right:5px;text-shadow:0 0 45px rgba(var(--a),.14)}
 .motto{font-size:clamp(1.2rem,1.76vw,1.85rem);letter-spacing:.005em;color:#e3def0;text-shadow:0 2px 6px #080611;word-spacing:.05em}
@@ -470,7 +470,7 @@ nav{height:auto;gap:3px}nav a{font-size:1rem}
 .hero h1{font-size:12vw;line-height:1.07;letter-spacing:-.037em;margin:19px 0 13px}
 .hero h1 .gradient{margin:auto;padding:0}
 .motto{font-size:clamp(.86rem,4.12vw,1.38rem);letter-spacing:0}
-.pulse{font-size:.81rem;min-height:32px;padding-inline:13px;background:#1a0a30c7}
+
 .actions{margin-top:26px;gap:11px}
 .actions .btn{font-size:clamp(.78rem,3.32vw,.95rem);padding:0 9px;height:50px;min-height:50px;gap:7px}
 .meta{font-size:.8rem;margin-top:15px}.meta .i{font-size:.77rem}
@@ -571,7 +571,7 @@ input[type=radio]{appearance:auto}
 .oldSeason{position:fixed;inset:0;pointer-events:none;z-index:11;animation:thaw7 1.2s ease-in-out both}
 @keyframes thaw7{to{opacity:0}}
 html:not([data-still]) :is(#sky,#planet,#cosmos){transition:filter 1.2s ease-in-out}
-html:not([data-still]) :is(.primary,.card,.panel,.pulse,nav a,.accent){transition:background-color 1.2s,border-color 1.2s,box-shadow 1.2s,color 1.2s,transform .24s}
+html:not([data-still]) :is(.primary,.card,.panel,nav a,.accent){transition:background-color 1.2s,border-color 1.2s,box-shadow 1.2s,color 1.2s,transform .24s}
 html:not([data-still]) .rope{animation:appear7 1.2s ease both}
 @keyframes appear7{from{opacity:0}to{opacity:1}}
 html:not([data-season=stars]) .primary{background:var(--cta);border-color:color-mix(in srgb,var(--sw0) 84%,white);isolation:isolate}
@@ -761,7 +761,72 @@ header .corner15[data-kind=lunar] .right{right:14px}
 #editor17 label{flex:1;min-width:0}
 #accountLink .roleTag{font-size:11px;white-space:nowrap;line-height:1.25}
 @media(max-width:1180px){#accountLink .roleTag{display:none}}
-</style></head>
+</style><style>
+
+/* Компактные разделы управления */
+.admin18,.admin18 .stack,.admin18 .row,.admin18 label,.admin18 .info,.admin18 .panel{min-width:0}
+.admin18 [hidden],#shared18[hidden],#task18[hidden],#generated18[hidden],.faq [hidden],#listKeys18[hidden],[data-claim18][hidden]{display:none!important}
+.admin18 .tabs,.account .tabs{gap:4px;padding:14px}
+.account .tabs .choice{min-height:34px;padding:7px 10px;font-size:.86rem;justify-content:flex-start;gap:8px}
+.account .adminLabel11{margin:2px 0;padding:8px 8px 2px;font-size:.72rem;letter-spacing:.065em;text-transform:uppercase}
+.account .tabs .i,.admin18 .heading .i{width:17px;height:17px}
+.account .adminLabel11:first-child{border:0}
+.admin18>.stack>.panel{padding:clamp(16px,2.1vw,27px);gap:14px;overflow-wrap:anywhere}
+.admin18 h2.heading{font-size:clamp(1.12rem,2.1vw,1.52rem);margin:0}
+.admin18 h3,#actions15 h3{font-size:1.04rem}
+.admin18 :is(p,label,summary,.info,.choice,.textlink),#actions15 :is(.choice,.btn,label),#dossier11{font-size:.89rem;line-height:1.45}
+.admin18 :is(.stack,.row),#actions15 .row,#actions15{gap:9px}
+.admin18 .info,.admin18 details{padding-block:10px}
+.admin18 :is(input:not([type=checkbox]),select,textarea,.btn,.choice),#actions15 :is(input,select,.choice,.btn){padding:8px 11px;min-height:36px;font-size:.88rem}
+.admin18 .row{flex-wrap:wrap}
+.admin18 .row>label,.admin18 .row>select{flex:1 1 152px;min-width:0}
+.admin18 .row>label :is(select,input){width:100%;min-width:0}
+.admin18 .row.info>b{flex:1 1 170px}
+.admin18 .status:empty,#actions15 .status:empty{display:none}
+.admin18 fieldset{margin:0;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.admin18 :is(.row,.info,.stack) small,.player18 small,.audit18 small{font-size:.79rem;line-height:1.4;color:var(--muted)}
+.admin18 .player18{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.player18 small{display:block;margin-top:3px}
+.player18 b,.audit18 b{font-size:.9rem}
+.admin18 .player18 .row{gap:5px}
+.admin18 .player18 .choice,.admin18 #filters11 .choice,.admin18 .pages18 .choice{font-size:.79rem;min-height:32px;padding:6px 9px;border-radius:9px}
+.admin18 .roleTag{font-size:.74rem;line-height:1.2;padding:4px 8px}
+.admin18 .roleTag .i{width:13px;height:13px}
+.admin18 .roleGuide18{padding:0}
+.roleGuide18 dl{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:9px 14px;font-size:.83rem;margin-top:12px}
+.roleGuide18 dd{margin:0;color:var(--muted)}
+.audit18{display:grid;grid-template-columns:minmax(112px,.85fr) minmax(130px,1.2fr) auto;gap:5px 13px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.audit18 .detail18{grid-column:1/-1;color:var(--muted);font-size:.8rem;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.audit18 time{font-size:.76rem;color:var(--muted);white-space:nowrap}
+#memberResult[aria-busy=true]{opacity:.64}
+#actions15 .row{align-items:end;flex-wrap:wrap}
+#actions15 .row>label{flex:2 1 168px}
+#actions15 .row>button{flex:1 1 110px}
+#actions15 .danger10{color:#ffa5b4}
+#dossier11{gap:12px}
+#dossier11 details{padding:9px 0}
+#dossier11 .info{padding-block:8px}
+.links .soon18{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;color:var(--muted)}
+.soon18 small{font-size:.7rem;border:1px solid var(--line);padding:3px 6px;border-radius:7px}
+.fit18{align-self:start;overflow-wrap:anywhere}
+.faq .heading{font-size:1.23rem}
+@media(min-width:1000px){.admin18{grid-template-columns:235px minmax(0,1fr);gap:20px}}
+@media(max-width:1090px){.admin18 .player18{grid-template-columns:1fr}}
+@media(max-width:700px){.audit18{grid-template-columns:1fr auto}.audit18>span{grid-row:2;grid-column:1/-1}.admin18 .row>select{flex-basis:125px}}
+
+.admin18 .tabs .choice{line-height:1.28}
+.admin18 .roleGuide18 summary{font-size:.82rem;color:var(--lilac)}
+.admin18 .heading+.small{line-height:1.5}
+.admin18 #keys15 textarea{font-size:.86rem}
+.admin18 #keys15 textarea[name=result]{font-family:monospace}
+#social{flex-wrap:wrap}
+footer .smallFoot{flex-wrap:wrap;row-gap:7px}
+#actions15 .row>label{display:grid;gap:6px}
+#dossier11 .roleTag{max-width:100%}
+@media(min-width:1000px){.admin18 .tabs{position:sticky;top:96px;align-self:start;max-height:calc(100dvh - 112px);overflow-y:auto;scrollbar-width:thin}}
+
+</style>
+</head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
 
@@ -776,7 +841,7 @@ header .corner15[data-kind=lunar] .right{right:14px}
 <footer><div class="wrap">
 <div class="row between"><a href="#/" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsIiB4Mj0iLjI4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZjZjVmZiIvPjxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjZDVhY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODYyN2ViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Im0iIHgyPSIuOSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjMTgxZmYiLz48c3RvcCBvZmZzZXQ9Ii42MyIgc3RvcC1jb2xvcj0iIzhlMzVmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzOTlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjbCkiIGQ9Ik00IDQ3VjdoMTB2MzN6bTI5LTM1IDEwLTZ2NDBIMzN6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQgN2gxMmwyNyAzOUgzMXoiLz48cGF0aCBmaWxsPSIjZWZkNWZmIiBkPSJNNCA3aDEybDEzIDE5TDE1IDl6Ii8+PHBhdGggZmlsbD0iI2ZiZWNmZiIgZD0ibTQzIDAgMS44IDYuMUw1MSA4bC02LjIgMS43TDQzIDE2bC0yLTYuM0wzNSA4bDYtMS45eiIvPjwvc3ZnPgo=" alt="">Novaria Studio</a>
 <div class="links" id="social"></div></div>
-<div class="row between small smallFoot"><span id="copyright">© 2026 Novaria Studio</span><a id="email"></a></div>
+<div class="row between small smallFoot"><span id="copyright">© 2026 Novaria Studio</span><span>Дата основания — 20.10.2026</span><a id="email"></a></div>
 </div></footer>
 <dialog id="dialog" aria-labelledby="modalTitle"><button class="iconBtn close" aria-label="Закрыть"></button><div class="stack" id="inside"></div></dialog>
 <div role="status" id="note" hidden></div>
@@ -790,7 +855,7 @@ const paths={
  user:'<circle cx="12" cy="7" r="4"/><path d="M4.5 21v-2a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6v2"/>',
  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
  x:'<path d="m6 6 12 12M6 18 18 6"/>',
- pulse:'<path d="M1 12h5l3-9 5 18 3-9h6"/>',
+
  down:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
  chevron:'<path d="m6 9 6 6 6-6"/>',
  pad:'<path d="M7.5 5h9c2.6 0 3.9 1.8 4.5 4l1.5 7.5c.6 3.6-2.5 4.5-4.6 2.2l-2.2-2.5H8.3l-2.2 2.5C4 21 1 20.1 1.5 16.5L3 9c.6-2.2 1.9-4 4.5-4Z"/><path d="M6 10.5h4M8 8.5v4M15 11.6h.1M18 9.5h.1" stroke-width="2.1"/>',
@@ -832,7 +897,7 @@ paths.egg='<path d="M12 2C8 2 4 10 4 14a8 8 0 0 0 16 0c0-4-4-12-8-12ZM5 11l4 2 3
 paths.spark='<path d="M9 4q0 8-7 9 7 0 7 9 1-9 8-9-7-1-8-9ZM19 2v7m-3-3.5h6"/>';
 
 
-const navItems={'':'Главная',projects:'Проекты',news:'Новости',help:'Помощь',plans:'Тарифы',team:'Команда'};
+const navItems={'':'Главная',projects:'Проекты',news:'Новости',help:'Поддержка',plans:'Тарифы',team:'Команда'};
 const titles={...navItems,support:'Поддержать нас',faq:'Частые вопросы',account:'Личный кабинет'};
 const main=$('#main'),dialog=$('#dialog'),menu=$('.menu'),nav=$('#nav');
 nav.innerHTML=Object.entries(navItems).map(([k,v])=>`<a href="#/${k}">${v}</a>`).join('');
@@ -840,10 +905,10 @@ $('#accountLink').insertAdjacentHTML('afterbegin',icon('user'));
 $('#give12').insertAdjacentHTML('afterbegin',icon('heart'));
 menu.innerHTML=icon('menu');
 $('.close').innerHTML=icon('x');
-$('#social').innerHTML=`<a href="#/team">В команду</a><a href="#/help">Помощь</a><a href="#/faq">FAQ</a><a href="#/support" class="btn give12">${icon('heart')}Поддержать нас</a>`+[['discord','Discord'],['yt','YouTube']].map(([i,v])=>`<a href="${i==='discord'?'https://discord.gg/ctGUJ3E2b':'https://www.youtube.com/@Novario_Studio'}" target="_blank" rel="noopener noreferrer">${icon(i)}${v}</a>`).join('');
+$('#social').innerHTML=`<a href="#/team">В команду</a><a href="#/help">Техподдержка</a><a href="#/faq">FAQ</a><a href="#/support" class="btn give12">${icon('heart')}Поддержать нас</a>`+[['discord','Discord'],['yt','YouTube']].map(([i,v])=>`<a href="${i==='discord'?'https://discord.gg/ctGUJ3E2b':'https://www.youtube.com/@Novario_Studio'}" target="_blank" rel="noopener noreferrer">${icon(i)}${v}</a>`).join('')+'<span class="soon18" aria-label="Telegram, скоро"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 11 22 3l-4 18-7-6-4 3v-5l10-6-8 7Z"/></svg>Telegram <small>Скоро</small></span>';
 $('#email').href='mailto:'+STUDIO.email;
 $('#email').textContent=STUDIO.email;
-$('#copyright').textContent='© '+Math.max(2026,new Date().getFullYear())+' Novaria Studio';
+
 function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.innerHTML=icon(open?'x':'menu')}
 menu.onclick=()=>setMenu(!nav.classList.contains('open'));
 // Ограничения интерфейса. Ввод, вставка и обычное копирование в полях остаются доступными.
@@ -870,26 +935,154 @@ let noteTimer;
 function notify(msg){const n=$('#note');n.textContent=msg;n.hidden=false;clearTimeout(noteTimer);noteTimer=setTimeout(()=>n.hidden=true,3400)}
 function feedback(target,msg,err=false){if(!target)return;target.textContent=msg;target.classList.toggle('error',err)}
 const statusBox='<div class="status" role="status"></div>';
-const facts=[
- 'Novaria Studio разрабатывает Crowns Will Break для Minecraft 1.20.1. За развитие поселений отвечает Medieval Evolution.',
- 'В Medieval Evolution сто исторических лет укладываются в 30 часов симуляции. Один год длится 18 минут.',
- 'При выборе места для лагеря жители сравнивают рельеф, проходы и количество материалов на опоры.',
- 'В Medieval Evolution знакомство имеет значение. Только после знакомства игрок видит имя и фамилию жителя.',
- 'В Crowns Will Break мы объединяем авторские моды с работами других разработчиков. Один из наших модов отвечает за самостоятельную жизнь поселений.'
-];
-let fact=-1;
-function pulse(){
- const prev=fact; do{fact=Math.floor(Math.random()*facts.length)}while(fact===prev);
- modal('Импульс Ядра',`<div class="secret">${emblem("gem")}</div><p>${facts[fact]}</p><button class="btn primary" data-act="pulse">${icon('pulse')}Ещё один факт</button>`);
- if($('#inside .primary'))$('#inside .primary').focus();
+
+const site18=(op,d={})=>request(db.rpc('studio_site18',{op,d}))
+const missing18=err=>['PGRST202','42883'].includes(err?.code)
+function issue18(err){
+ if(missing18(err))return 'Для этого действия нужно применить обновление базы 018.'
+ if(err?.code==='42501')return 'У этой роли нет прав на действие.'
+ if(err?.code==='23505')return 'Такая запись уже существует.'
+ if(err?.code==='P0001')return err.message
+ return 'Не удалось получить ответ сервера'+(err?.code?' ('+err.code+')':'')+'. Повторите попытку.'
 }
-let logoClicks=[];
-$('#logo').onclick=event=>{
- const t=performance.now();if(t-(logoClicks.at(-1)??0)>600)logoClicks=[];logoClicks.push(t);
- if(logoClicks.length>=5){event.preventDefault();
-  logoClicks=[];modal('Секретный узел',`<div class="secret">${emblem("gem")}</div><h3>Связь с Ядром установлена</h3><p>Ты открыл скрытый узел Novaria. Отправь импульс, чтобы изменить движение звёзд.</p><button data-act="magic" class="btn primary">${icon('gem')}Послать импульс</button>`);
+function date18(v){
+ if(!v||!Number.isFinite(Date.parse(v)))return ''
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date(v))
+}
+const tabs18={
+ launcher:'Загрузка и публикация установщика Windows.',
+ staff:'Ищите по нику, прежнему нику или почте. Действия доступны только для младших ролей.',
+ projects17:'Карточки проектов, даты выхода и анонсы на сайте и в лаунчере.',
+ content:'Публикации студии, промокоды и видимость версий проектов.',
+ codes:'Индивидуальные ключи, раздачи для аудитории и проверка заданий.',
+ audit:'Входы, решения команды и изменения доступа.',
+ purchases:'Заказы и состояние оплаты.',
+ events:'Оформление, скидки и лимитные награды.',
+ inbox:'Анкеты кандидатов и назначение ролей.',
+ desk:'Обращения пользователей и ответы команды.'}
+function tabsMarkup18(){
+ const groups=[['Кабинет',['profile','achievements','friends','security']],['Доступ',['buy','key','gift','help']],['Администрация',['staff','inbox','desk','audit']],['Публикации',['projects17','content','launcher','events']],['Продажи и выдачи',['codes','purchases']]]
+ return groups.map(([title,ids])=>{
+  const links=ids.filter(id=>acctTabs[id]).map(id=>{
+   const [ic,name]=acctTabs[id]
+   return `<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''} title="${e(tabs18[id]||name)}">${icon(ic)}${e(name)}</a>`
+  })
+  return links.length?`<span class="adminLabel11">${title}</span>${links.join('')}`:''
+ }).join('')
+}
+let logoClicks=[]
+$('#logo').onclick=async ev=>{
+ const t=performance.now()
+ if(t-(logoClicks.at(-1)??0)>600)logoClicks=[]
+ logoClicks.push(t)
+ if(logoClicks.length<5||!db)return
+ ev.preventDefault();logoClicks=[]
+ try{
+  const secret=await request(db.rpc('studio_secret18'))
+  if(secret?.heading&&secret.body)modal(secret.heading,`<div class="secret">${emblem('gem')}</div><p class="newsText">${e(secret.body)}</p>`)
+ }catch{}
+}
+function teamAdmin(){
+ return `<form id="memberSearch" class="stack">
+ <div class="row"><input type="search" name="term" placeholder="Ник, прежний ник или почта" aria-label="Поиск игроков" maxlength="254" autocomplete="off"><button class="btn primary">Найти</button></div>
+ <div class="row"><select name="role" aria-label="Роль">${options14({'':'Все роли',...roles},'')}</select>
+ <select name="status" aria-label="Статус">${options14({'':'Все статусы',blocked:'Бан аккаунта',online:'Бан онлайна',active:'Подписка активна',expired:'Подписка истекла'},'')}</select>
+ <select name="limit" aria-label="Строк на странице"><option value="10">По 10</option><option value="20" selected>По 20</option><option value="50">По 50</option></select></div></form>
+ <details class="roleGuide18"><summary>Кто за что отвечает</summary><dl>${Object.entries({creator:'Все разделы и назначение Создателей.',co_owner:'Управление студией и всеми младшими ролями.',curator:'Контроль команды, модерации и заявок.',admin:'Управление проектами, доступами, заявками и ключами.',moderator:'Досье, блокировки и поддержка.',media:'Материалы для аудитории и ранний доступ.',art:'Графика, модели и ранний доступ.',tester:'Закрытые тесты и отчёты об ошибках.',player:'Доступ по тарифу или ключу.'}).map(([k,v])=>`<dt>${roles[k]}</dt><dd>${v}</dd>`).join('')}</dl></details>
+ <div id="memberResult" class="stack" aria-live="polite"></div>`
+}
+function memberRow(m,i){
+ const movable=m.id!==user.id&&roleWeight[profile.role]>roleWeight[m.role]
+ const status=[access15(m.role),m.access_until?(Date.parse(m.access_until)>Date.now()?'До ':'Истёк ')+date18(m.access_until):'',m.granted?'Выдан доступ':'',m.blocked?'Бан аккаунта':'',m.online_blocked?'Бан онлайна':''].filter(Boolean).join(' · ')||'Нет подписки'
+ const quick=(key,label)=>`<button type="button" class="choice" data-quick="${key}" aria-label="${e(m.nickname)} · ${label}">${label}</button>`
+ return `<article class="player18" data-row="${i}"><div><div class="row"><b>${e(m.nickname)}</b>${roleTag(m.role)}</div>
+ ${m.previous_nickname?`<small>(ранее: ${e(m.previous_nickname)})</small>`:''}<small>${e(status)}</small></div>
+ <div class="row">${canManage(m)?quick('access','Доступ')+quick('role','Роль'):''}${movable?quick('block',m.blocked||m.online_blocked?'Разбан':'Бан'):''}${quick('','Досье')}</div></article>`
+}
+function bindTeam(){
+ const form=$('#memberSearch'),out=$('#memberResult')
+ if(!form||!canList13())return
+ let page=0,seq=0,timer,rows=[]
+ const actor=user.id,live=()=>out.isConnected&&canList13()&&user.id===actor
+ async function load(){
+  if(!live())return
+  clearTimeout(timer)
+  const id=++seq,{term,role,status,limit:n}=Object.fromEntries(new FormData(form)),limit=Number(n),offset=page*limit
+  out.setAttribute('aria-busy','true')
+  try{
+   let result
+   try{result=await site18('players',{term:term.trim(),role,status,offset,limit})}
+   catch(err){
+    if(!missing18(err)||role||status)throw err
+    result=await request(siteRpc13('list_admin_players',{p_term:term.trim(),p_offset:offset,p_limit:limit+1}))
+   }
+   if(id!==seq||!live())return
+   if(page&&!result.length){page--;return load()}
+   rows=result.slice(0,limit)
+   const nav=`<div class="row between pages18"><button class="choice" data-step="-1" ${page?'':'disabled'}>Назад</button><small>Стр. ${page+1} · ${offset+1}–${offset+rows.length}</small><button class="choice" data-step="1" ${result.length>limit?'':'disabled'}>Далее</button></div>`
+   out.innerHTML=rows.length?nav+rows.map(memberRow).join('')+(rows.length>7?nav:''):'Ничего не найдено.'
+  }catch(err){
+   if(id===seq&&live())out.innerHTML=e(issue18(err))+' <button class="textlink" data-step="0">Повторить</button>'
+  }finally{if(id===seq)out.removeAttribute('aria-busy')}
  }
-};
+ form.onsubmit=ev=>{ev.preventDefault();page=0;load()}
+ form.oninput=ev=>{
+  if(ev.isComposing)return
+  ++seq;clearTimeout(timer);page=0
+  timer=setTimeout(load,ev.target.name==='term'?275:0)
+ }
+ form.oncompositionend=()=>{clearTimeout(timer);page=0;timer=setTimeout(load,275)}
+ form.reload18=load
+ out.onclick=ev=>{
+  const b=ev.target.closest('button')
+  if(!live()||!b||b.disabled)return
+  if(b.dataset.step!=null){page=Math.max(0,page+Number(b.dataset.step));load();form.scrollIntoView({block:'nearest'});return}
+  const m=rows[b.closest('[data-row]')?.dataset.row]
+  if(m)dossier11(m.id,b.dataset.quick)
+ }
+ load()
+}
+function manage15(id,p,extra={},focus='',grants=[]){
+ if(!canList13()||user.id===id||!(roleWeight[profile.role]>roleWeight[p.role]))return '<small>Изменения запрещены иерархией</small>'
+ const can=canPreview(),show=k=>!focus||focus===k
+ return `<div id="actions15" class="stack">
+ ${can&&show('role')?`<div class="row"><label>Роль<select id="rank15"><option value="">Выберите роль</option>${Object.entries(roles).filter(([r])=>assignable(r)&&r!==p.role).map(([v,n])=>`<option value="${v}">${e(n)}</option>`).join('')}</select></label><button class="btn" data-change="role">Назначить</button></div>`:''}
+ ${can&&show('access')?`<div class="info stack">
+ <label>Проект<select id="accessProject18"><option value="crowns-will-break">Crowns Will Break</option></select></label>
+ <div class="row"><label>До конца дня по Москве<input type="date" id="date15" value="${date18(p.access_until)}"></label><button class="btn primary" data-change="date">Сохранить дату</button></div>
+ <small>Новая дата заменит срок. Доступ по роли сохранится.</small>
+ <button class="textlink fit danger10" data-change="revoke">Отозвать доступ к проекту</button></div>`:''}
+ ${can&&!focus?`<details><summary>Заметка, плащ и устройство</summary><div class="stack">
+ <label>Заметка<textarea id="note15" maxlength="2000">${e(extra.note||'')}</textarea></label><button class="choice" data-change="note">Сохранить заметку</button>
+ <select id="cloak15">${options14({'':'Без плаща',beta:'Плащ тестера',founder:'Плащ основателя'},extra.cloak||'')}</select><button class="choice" data-change="cloak">Сохранить плащ</button>
+ <button class="choice" data-change="hwid">Отвязать компьютер</button></div></details>`:''}
+ ${show('block')?`<details ${focus?'open':''}><summary>Блокировки</summary><div class="stack">
+ <button class="choice" data-change="online">${p.online_blocked?'Разблокировать онлайн':'Заблокировать онлайн'}</button>
+ <small>Запрет онлайна сохраняет доступ к одиночной игре.</small>
+ ${p.blocked?'':'<input id="reason15" maxlength="300" placeholder="Причина полной блокировки" aria-label="Причина блокировки">'}
+ <button class="choice danger10" data-change="${p.blocked?'unban':'ban'}">${p.blocked?'Разблокировать аккаунт':'Полный бан аккаунта'}</button></div></details>`:''}
+ ${statusBox}</div>`
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const releaseBase='https://github.com/'+STUDIO.repo+'/releases';
 let installer=releaseBase+'/latest/download/'+encodeURIComponent(STUDIO.installer), releaseMeta='';
 const bucket11='novaria-installers',chunk11=6*1024*1024;
@@ -932,7 +1125,7 @@ function releasesPanel(){
  <label>Что нового (список изменений)<textarea name="notes" rows="5" required maxlength="4000" placeholder="Каждое изменение с новой строки"></textarea></label>
  <progress hidden max="100" value="0" aria-label="Загрузка установщика"></progress>${statusBox}
  <button class="btn primary" ${publishing11?'disabled':''}>Опубликовать обновление</button></form>
- <h3>История версий</h3><div id="releases11">${historyMarkup()}</div>`
+ <h3>Опубликованные установщики</h3><div id="releases11">${historyMarkup()}</div>`
 }
 async function verifyInstaller(file){
  if(!file||!file.name.toLowerCase().endsWith('.exe')||file.size<64)throw Error('file');
@@ -1057,32 +1250,85 @@ function logDetail15(row){
  if(!['Смена роли','Изменение профиля','Заявка в команду','Решение по заявке'].includes(row.action))return detail;
  return detail.replace(/\b(creator|co_owner|curator|owner|admin|moderator|art|media|tester|player)\b/g,k=>k==='owner'?'Создатель':roles[k])
 }
+
 function logRows(list){
- return list.map(r=>`<article class="info"><div class="row between"><b>${e(labels11[r.action]||r.action)}${r.occurrences>1?' × '+Number(r.occurrences):''}</b><small>${e(time(r.created_at))}</small></div>
- <small>${r.source==='server'?'Сервер':'Сигнал браузера'} · ${e(r.actor||(r.actor_id?'Аккаунт':r.source==='server'?'Система':'Гость'))}${r.player_id&&r.player_id!==r.actor_id?' → '+e(r.player||'Игрок'):''}</small>
- ${r.detail?'<p>'+e(logDetail15(r))+'</p>':''}</article>`).join('')||'<p>Событий пока нет.</p>'
+ const name=(id,nick,empty)=>id?`<button class="textlink" data-dossier="${e(id)}">${e(nick||'Аккаунт')}</button>`:e(nick||empty)
+ return list.map(r=>{
+  const stamp=new Date(r.created_at).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})
+  const person=name(r.actor_id,r.actor,r.source==='browser'?'Гость':'Система')
+  return `<article class="audit18"><b>${e(labels11[r.action]||r.action)}${r.occurrences>1?' × '+Number(r.occurrences):''}</b>
+  <span>${person}${r.player_id&&r.player_id!==r.actor_id?' → '+name(r.player_id,r.player,'Игрок'):''}${r.source==='browser'?' · сигнал браузера':''}</span>
+  <time title="Московское время">${e(stamp)}</time>${r.detail?'<p class="detail18">'+e(logDetail15(r))+'</p>':''}</article>`
+ }).join('')||'<p>Событий пока нет.</p>'
 }
+
+
+function auditPager18(){
+ const box=$('#rows11'),next=$('#more11'),term=$('#auditTerm15')
+ const line=document.createElement('div')
+ line.className='row between pages18'
+ line.innerHTML='<button class="choice" type="button" disabled>Назад</button><small></small>'
+ next.before(line);line.append(next)
+ next.textContent='Далее';next.className='choice';next.hidden=false
+ const back=line.querySelector('button'),label=line.querySelector('small')
+ let seq=0,kind='',pages=[null],tail=null,timer
+ async function load(reset=false){
+  if(!canPreview()||!box.isConnected)return
+  const token=++seq
+  clearTimeout(timer)
+  if(reset)pages=[null]
+  next.disabled=back.disabled=true
+  box.textContent='Загружаем журнал…'
+  try{
+   const data=await control15('logs',{category:kind,before:pages.at(-1),term:term.value.trim()})
+   if(!box.isConnected||token!==seq||!canPreview())return
+   if(!data.length&&pages.length>1){pages.pop();return load()}
+   box.innerHTML=logRows(data)
+   tail=data.at(-1)?.id
+   next.disabled=data.length<40||tail==null
+   label.textContent='Страница '+pages.length
+  }catch(err){
+   if(token===seq)box.textContent=issue18(err)
+  }finally{if(token===seq)back.disabled=pages.length===1}
+ }
+ term.oninput=()=>{clearTimeout(timer);++seq;next.disabled=back.disabled=true;timer=setTimeout(()=>load(true),275)}
+ $$('#filters11 [data-kind]').forEach(btn=>btn.onclick=()=>{
+  kind=btn.dataset.kind
+  $$('#filters11 [data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+  load(true)
+ })
+ $('#refresh11').onclick=()=>load(true)
+ back.onclick=()=>{if(pages.length>1){pages.pop();load();term.scrollIntoView({block:'nearest'})}}
+ next.onclick=()=>{if(tail!=null){pages.push(tail);load();term.scrollIntoView({block:'nearest'})}}
+ load(true)
+}
+
+
+
+
+
 function orderRow11(o){
  return `<div class="info"><div class="row between"><b>${duration(o.days)} · ${rub(o.amount)}</b><span class="badge">${e(({paid:'Оплачен',pending:'Ожидает оплаты',cancelled:'Отменён'})[o.status])}</span></div>
  <small>${e(time(o.created_at))} · <span data-copyable>${e(o.id)}</span></small></div>`
 }
-async function dossier11(id){
+async function dossier11(id,focus=''){
  if(!canList13())return;
- modal('Досье игрока','<div id="dossier11" class="stack">Загрузка…</div>');
+ modal(({access:'Доступ к проекту',role:'Смена роли',block:'Блокировки'})[focus]||'Досье игрока','<div id="dossier11" class="stack">Загрузка…</div>');
  const box=$('#dossier11');
  try{
  const d=await online17('file',{player:id});
  if(!box.isConnected||!canList13())return;
  const p=d.profile;
+ for(const key of ['grants','orders','badges','logs'])if(!Array.isArray(d[key]))d[key]=[];
  box.innerHTML=`<div class="row between"><b>${e(p.nickname)}</b>${roleTag(p.role)}</div>
  <small>Регистрация · ${p.created_at?e(time(p.created_at)):'—'} · Аккаунт: ${p.blocked?'заблокирован':'активен'} · Онлайн: ${p.online_blocked?'заблокирован':'без блокировки'}</small>
  <small>${p.access_until?(Date.parse(p.access_until)>Date.now()?'Подписка до ':'Подписка истекла ')+e(time(p.access_until)):'Нет подписки'} ${e(access15(p.role))}</small>
  ${d.grants.map(g=>'<small>'+e(prodTitle(g.slug))+' · '+(g.expires_at?e(time(g.expires_at)):'Бессрочный доступ')+'</small>').join('')}
- ${manage15(id,p,d.extras)}
- ${canPreview()?`<details><summary>Заказы · ${d.orders.length}</summary>${d.orders.map(orderRow11).join('')}</details>
+ ${manage15(id,p,d.extras||{},focus,d.grants)}
+ ${!focus&&canPreview()?`<details><summary>Заказы · ${d.orders.length}</summary>${d.orders.map(orderRow11).join('')}</details>
  <details><summary>Достижения · ${d.badges.length}</summary>${d.badges.map(b=>'<p>'+e(b.title)+'</p>').join('')}</details>
  <details><summary>Последние события</summary>${logRows(d.logs)}</details>`:''}`;
- bindDossier15(id,p)
+ bindDossier15(id,p,d.grants,focus)
  }catch{box.textContent='Не удалось открыть досье. Проверьте права и миграцию 017.'}
 }
 document.addEventListener('click',ev=>{
@@ -1090,11 +1336,12 @@ document.addEventListener('click',ev=>{
 },true);
 function auditPanel11(orders){
  const list=orders?[['','Все заказы'],['paid','Оплачены'],['pending','Ожидают оплаты'],['cancelled','Отменены']]:[['','Все'],['login','Входы'],['roles','Роли и доступ'],['keys','Ключи'],['applications','Заявки'],['security','Подозрительная активность']];
- return `<p class="small">${orders?'Оплату подтверждает платёжный сервис.':'Сервер фиксирует изменения в базе. Сигналы браузера указывают на подозрительные запросы и могут быть ошибочными.'}</p>
- ${orders?'':'<input id="auditTerm15" placeholder="Ник участника или администратора" type="search">'}<div class="row" id="filters11">${list.map(([v,label])=>`<button class="choice" data-kind="${v}" aria-pressed="${!v}">${label}</button>`).join('')}<button class="textlink" id="refresh11">Обновить</button></div>
+ return `<p class="small">${orders?'Оплату подтверждает платёжный сервис.':'Действие · кто → над кем · время по Москве. Нажмите ник для досье. Входы хранятся 90 дней, другие события — 365. Сигнал браузера требует проверки.'}</p>
+ ${orders?'':'<input id="auditTerm15" placeholder="Ник игрока или сотрудника" aria-label="Поиск по журналу" type="search">'}<div class="row" id="filters11">${list.map(([v,label])=>`<button class="choice" data-kind="${v}" aria-pressed="${!v}">${label}</button>`).join('')}<button class="textlink" id="refresh11">Обновить</button></div>
  <div id="rows11" aria-live="polite"></div><button hidden id="more11" class="btn fit">Показать ещё</button>`
 }
 function bindAudit11(orders){
+ if(!orders)return auditPager18();
  const box=$('#rows11'),more=$('#more11');let kind='',before=null,page=0,stamp=0;
  async function load(reset){
   if(!canPreview())return;
@@ -1132,60 +1379,69 @@ function intro(h,p){return `<div class="intro"><h1>${e(h)}</h1>${p?'<p>'+e(p)+'<
 function page(h,p,body,cl=''){return `<section class="page wrap ${cl}">${intro(h,p)}${body}</section>`}
 function home(){
  const dirs=[
-  ['castle','Живые миры','Мы создаём миры, где жизнь продолжается и без игрока. В Crowns Will Break жители сами строят поселения.','projects'],
-  ['gem','Свои технологии','Для нас технология — это свобода реализации. Команда студии самостоятельно проектирует архитектуру, внутренние системы и защиту, превращая сложные идеи в цельные игровые продукты.','news'],
+  ['castle','Живые миры','Создаём игры и исследуем, как решения игроков меняют мир, его обитателей и их истории.','projects'],
+  ['gem','Свои технологии','Разрабатываем инструменты для авторов и сервисы для игроков. Один аккаунт объединяет сайт и приложения студии.','news'],
   ['people','Сообщество','Вместе с игроками проверяем новые механики. Расскажи, что заметил в игре, или присоединяйся к команде.','team']
  ];
  return `<section class="hero"><canvas id="planet" aria-hidden="true"></canvas><div class="wrap heroText">
- <button class="pulse" data-act="pulse">${icon('pulse')}Импульс Ядра</button>
+
  <h1>Novaria <span class="gradient">Studio</span></h1>
  <p class="motto">Создаём<b>.</b> Улучшаем<b>.</b> Воплощаем<b>.</b></p>
  <div class="row actions"><a class="btn primary" id="download" href="${e(installer)}" target="_blank" rel="noopener">${icon('down')}Скачать лаунчер</a><a class="btn secondary" href="#/projects">${icon('pad')}Наши проекты</a></div>
- <div class="meta">${icon('win')}Windows 10 / 11 (x64)<span id="release">${e(releaseMeta)}</span><button class="midDot textlink" data-act="versions">История версий</button></div>
+ <div class="meta">${icon('win')}Windows 10 / 11 (x64)<span id="release">${e(releaseMeta)}</span></div>
  </div><button class="down" data-act="about" aria-label="О студии">${icon('chevron')}</button></section>
  <section class="about" id="about"><div class="wrap"><div class="lineTitle"><i></i><h2>О студии</h2><i></i></div><div class="grid">${dirs.map(([k,t,p,to],i)=>`<a class="card" href="#/${to}">${emblem(["castle","cpu","people"][i])}<div class="cardBody"><h3 class="heading">${t}</h3><p>${p}</p></div></a>`).join('')}</div></div></section>`
 }
 const fallbackNews=[
  {title:'Как жители выбирают место для лагеря',kind:'roadmap',body:'В Medieval Evolution жители сравнивают несколько участков. На склоне дому понадобятся опоры, а рядом с густым лесом строителю нужен свободный проход. От этих условий зависит, какой вариант попадёт в план поселения.\n\nПлан первого постоянного дома составляется ещё в лагере. Мы проверяем, как строители справляются с нехваткой материалов и продолжают стройку после перезапуска мира.',art:0},
- {title:'Что объединяет Novaria Launcher',kind:'news',body:'Один аккаунт даёт доступ к личному кабинету на сайте и в лаунчере. После входа список сборок зависит от роли и активированных ключей.\n\nЕсли у тебя уже есть аккаунт лаунчера, используй тот же адрес почты и пароль.',art:1},
- {title:'Присоединяйся к Novaria Studio',kind:'announcement',body:'Ищем тестировщиков, модераторов и художников. Если тебе близка идея живого средневекового мира, расскажи о себе и о том, чем хотел бы заняться. На странице команды можно подготовить письмо.',art:2}
+ {title:'Единый аккаунт Novaria',kind:'news',body:'На сайте можно управлять профилем, активировать коды и обращаться в поддержку. В лаунчере тот же аккаунт открывает доступные проекты.',art:1},
+ {title:'Присоединяйся к Novaria Studio',kind:'announcement',body:'Ищем тестировщиков, модераторов и художников. Если тебе близка идея живого средневекового мира, расскажи о себе и о том, чем хотел бы заняться. На странице команды можно отправить анкету.',art:2}
 ];
 const kinds={roadmap:'Разработка',announcement:'Объявление',news:'Новости',patch:'Обновление',maintenance:'Технические работы'};
 const roleWeight=Object.freeze({creator:100,co_owner:90,curator:85,admin:80,moderator:50,media:30,art:30,tester:30,player:10});
 const roles={creator:'Создатель',co_owner:'Совладелец',curator:'Куратор',admin:'Администратор',moderator:'Модератор',media:'Медиа',art:'Контент / 3D',tester:'Тестер',player:'Игрок'};
 const channels={public:'Публичный релиз',early:'Ранний релиз (Медиа и Контент)',test:'Закрытый тест',private:'Скрытый черновик',player:'Публичный релиз',tester:'Закрытый тест',admin:'Скрытый черновик'};
-const flagship=`<article class="panel banner stack">${emblem("crown")}<span class="badge">Minecraft · Сборка</span><h2>Crowns Will Break</h2><p>Средневековый мир, в котором жители сами создают поселения. Наблюдай за ростом городов, знакомься с их обитателями и решай, чью сторону занять.</p><div class="row"><button class="btn primary" data-act="cwb">${icon('castle')}О проекте</button><a class="btn" href="#/news">Новости</a></div></article>`;
-function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Флагманская сборка Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><div id="cwb17" class="stack"></div><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`);catalog17($('#cwb17'),'cwb')}
+const flagship=`<article class="panel banner stack">${emblem("crown")}<span class="badge">Проект студии</span><h2>Crowns Will Break</h2><p>Средневековый мир, в котором жители сами создают поселения. Наблюдай за ростом городов, знакомься с их обитателями и решай, чью сторону занять.</p><div class="row"><button class="btn primary" data-act="cwb">${icon('castle')}О проекте</button><a class="btn" href="#/news">Новости</a></div></article>`;
+function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Проект Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><div id="cwb17" class="stack"></div><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`);catalog17($('#cwb17'),'cwb')}
 let displayedNews=[],newsCount=6;
 function newsCards(list){
  displayedNews=list;
  return '<div class="stack">'+list.slice(0,newsCount).map((n,i)=>`<article class="newsRow card">${emblem(["castle","cpu","people"][n.art??i%3])}<div class="cardBody"><div class="row"><span class="badge">${e(kinds[n.kind]||'Новости')}</span><small>${e(n.created_at?new Date(n.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'От студии')}</small></div><h3>${e(n.title)}</h3><p class="newsText">${e(n.body)}</p><button class="fit textlink" data-act="article" data-idx="${i}">Читать полностью</button></div></article>`).join('')+(newsCount<list.length?'<button class="btn" data-act="more">Показать ещё</button>':'')+'</div>'
 }
-function projectCards(data){
- if(!data.length)return '<p>Для этого аккаунта пока нет доступных сборок. Если у тебя есть ключ, <a class="textlink" href="#/account/key">активируй его</a>.</p>';
- const seen=new Set();
- return '<div class="grid">'+data.filter(b=>{if(seen.has(b.slug))return false;seen.add(b.slug);return true}).map((b,i)=>`<article class="card">${emblem("castle")}<div class="cardBody stack"><small>${e(channels[b.channel]||'Сборка')} · ${e(b.version)}</small><h3>${e(b.title)}</h3><p>${e(b.description)}</p><div class="chips">${[b.mc_version,b.loader,Number(b.size_mb)>0?fmt(b.size_mb)+' МБ':''].filter(Boolean).map(x=>'<span class="badge">'+e(x)+'</span>').join('')}</div><div class="tail"><a class="btn" data-installer href="${e(installer)}" target="_blank" rel="noopener">${icon('down')}Скачать лаунчер</a></div></div></article>`).join('')+'</div>';
-}
+
+
+
+
+
 async function loadContent(){
  const node=$('#feed');if(!node)return;
- const isNews=route==='news';
  let html='';
  try{
- if(!isNews&&!user){html='<p>Войди с аккаунтом лаунчера, чтобы увидеть свои сборки.</p><a class="btn fit" href="#/account">Войти в кабинет</a>'}
- else if(!db){html=isNews?newsCards(fallbackNews):''}
- else if(isNews){
- const r=await siteRpc13('studio_web_news');
- if(!node.isConnected)return;if(r.error)throw r.error;
- html=newsCards(r.data.length?r.data:fallbackNews);
- }else{
- const {data,error}=await siteRpc13('licensed_builds');
- if(error)throw error;
- html=projectCards(data||[]);
- }
- }catch{if(!node.isConnected)return;html='<div class="status">Не удалось загрузить '+(isNews?'новости':'список сборок')+'. <button class="textlink" data-act="retry">Повторить</button></div>'+(isNews?newsCards(fallbackNews):'')}
+  if(!db)html=newsCards(fallbackNews);
+  else{
+   const r=await siteRpc13('studio_web_news');
+   if(!node.isConnected)return;if(r.error)throw r.error;
+   html=newsCards(r.data.length?r.data:fallbackNews);
+  }
+ }catch{if(!node.isConnected)return;html='<div class="status">Не удалось загрузить новости. <button class="textlink" data-act="retry">Повторить</button></div>'+newsCards(fallbackNews)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  if(node.isConnected){node.innerHTML=html;decorate(node)}
 }
-function projects(){return page('Проекты','',flagship+'<div class="stack spaced" id="catalog17"></div><div class="stack spaced"><h2>Мои сборки</h2><div class="stack" id="feed">Загрузка…</div></div>')}
+function projects(){return page('Проекты','Игры и технологии Novaria Studio.', '<div class="stack spaced" id="catalog17">'+flagship+'</div>')}
 function news(){return page('Новости','', '<div class="stack" id="catalog17"></div><div id="feed" class="stack">Загрузка…</div>')}
 function article(i){
  const n=displayedNews[i];if(!n)return;
@@ -1193,8 +1449,8 @@ function article(i){
 }
 
 const jobs=[
- ['Тестер','shield','Ищи баги, вылеты и конфликты модов на закрытых тестах до релиза. Чётко фиксируй шаги, при которых возникла ошибка, чтобы разработчики могли её устранить. Нужен опыт игры со сложными сборками и умение записывать видео или прикладывать краш-логи.'],
- ['Модератор','people','Следи за порядком в Discord-сервере и чатах, помогай новичкам разобраться с запуском лаунчера и решай спорные ситуации. Нужна адекватность, знание правил студии и стабильный онлайн.'],
+ ['Тестер','shield','Проверяй новые проекты и обновления до релиза. Чётко фиксируй шаги, при которых возникла ошибка, чтобы разработчики могли её устранить. Прикладывай видео или журнал ошибок без личных данных.'],
+ ['Модератор','people','Следи за порядком в Discord-сервере и чатах, помогай новичкам разобраться с сайтом и проектами и решай спорные ситуации. Нужна адекватность, знание правил студии и стабильный онлайн.'],
  ['Контент / 3D','art','Создавай 3D-модели в Blockbench, текстуры, арты или оформляй визуал для вселенных Novaria Studio. Приложи портфолио или примеры работ в стилистике тёмного фэнтези и космоса.'],
  ['Медиа','pad','Снимай ролики или веди стримы по проектам Novaria Studio на YouTube, Twitch или TikTok. Рассматриваем каналы с живой аудиторией и стабильным онлайном (начинающие каналы без аудитории не рассматриваются).']
 ];
@@ -1206,11 +1462,11 @@ function team(){
 `)
 }
 
-function teamAdmin(){
- const hint='Ник, прежний ник или почта';
- return `<form id="memberSearch" class="row"><input type="search" name="term" autocomplete="off" spellcheck="false" placeholder="${hint}" aria-label="${hint}" maxlength="254"><button class="btn primary">Найти</button></form>
- <div id="memberResult" class="stack" aria-live="polite"></div>`
-}
+
+
+
+
+
 function canManage(m){
  return Boolean(canPreview()&&m?.id&&m.id!==user.id&&m.role!=='creator'&&
   Object.hasOwn(roleWeight,m.role)&&roleWeight[m.role]<roleWeight[profile.role])
@@ -1223,157 +1479,171 @@ function assignable(role){
 function confirmCreator15(nickname){
  return confirm('Назначить «'+nickname+'» Создателем? Аккаунт получит все права, включая назначение других Создателей. Снять эту роль, заблокировать или удалить аккаунт через панель будет нельзя.')
 }
-function memberRow(m,i){
- const status=access15(m.role)|| (m.access_until?(Date.parse(m.access_until)>Date.now()?'До ':'Истёк ')+time(m.access_until):'Нет подписки');
- const controls=canManage(m)?`<div class="row memberActions">
- <button class="choice" data-op="extend">Продлить</button>
- <button class="choice danger10" data-op="revoke">Снять доступ</button>
- <button class="choice" data-op="role">Изменить роль</button>
- ${m.role!=='player'?'<button class="choice" data-op="remove">Снять роль</button>':''}
- <button class="choice ${m.blocked?'':'danger10'}" data-op="${m.blocked?'unban':'ban'}">${m.blocked?'Разблокировать':'Заблокировать'}</button>
- </div>`:`<small class="row protected10">${icon('lock')}Защищено иерархией</small>`;
- return `<article class="info stack member10" data-row="${i}"><div class="row between"><b>${e(m.nickname)}${m.previous_nickname?` <small class="former13">(ранее: ${e(m.previous_nickname)})</small>`: ''}</b>${roleTag(m.role)}</div>
- <small>Crowns Will Break · ${e(status)}${m.granted?' · Индивидуальный доступ':''}${m.blocked?' · Заблокирован':''}</small>${controls}${canList13()?`<button type="button" class="textlink fit" data-dossier="${e(m.id)}">Досье / Активность</button>` : ''}</article>`
-}
-function bindTeam(){
- const form=$('#memberSearch'),out=$('#memberResult');
- if(!form||!canList13())return;
- const actor=user.id,limit=10;
- let page=0,seq=0,rows=[],term='',timer;
- const live=()=>out.isConnected&&canList13()&&user.id===actor;
- async function load(){
-  const stamp=++seq;
-  rows=[];out.textContent='Загружаем игроков…';
-  try{
-   const data=await request(siteRpc13('list_admin_players',{p_term:term,p_offset:page*limit,p_limit:limit+1}));
-   if(!live()||seq!==stamp)return;
-   if(!Array.isArray(data))throw {code:'BAD_LIST'};
-   if(!data.length&&page){page--;return load()}
-   if(!data.length){out.textContent='Игроки не найдены.';return}
-   rows=data.slice(0,limit);
-   out.innerHTML=rows.map(memberRow).join('')+
-    (page||data.length>limit?`<div class="row between"><button class="choice" data-page="-1"
- ${page?'':'disabled'}>Назад</button><small>Страница ${page+1}</small><button class="choice" data-page="1" ${data.length>limit?'':'disabled'}>Далее</button></div>`:'');
-   findSurfaces()
-  }catch(err){
-   if(!live()||seq!==stamp)return;
-   const why=err?.code==='42501'?'Нет прав на просмотр игроков.':err?.code==='PGRST202'||err?.code==='CONTRACT'?'Список игроков недоступен. Проверьте миграцию 013.':'Не удалось загрузить игроков. Проверьте соединение.';
-   out.innerHTML=why+' <button class="textlink fit" data-page="0">Повторить</button>'
-  }
- }
- function search13(immediate){
-  clearTimeout(timer);
-  ++seq;
-  page=0;term=form.elements.term.value.trim();
-  rows=[];out.textContent='Ищем игроков…';
-  if(immediate||!term){load();return}
-  timer=setTimeout(()=>{if(live())load()},275)
- }
- form.onsubmit=ev=>{ev.preventDefault();search13(true)};
- form.elements.term.oninput=ev=>{if(!ev.isComposing)search13(false)};
- form.elements.term.oncompositionend=()=>search13(false);
- out.onclick=ev=>{
-  const btn=ev.target.closest('button');
-  if(!btn||btn.disabled||!live())return;
-  if(btn.dataset.page!==undefined){if(btn.dataset.page==='0')catalog13=null;page+=Number(btn.dataset.page);load();return}
-  const m=rows[btn.closest('[data-row]')?.dataset.row];
-  if(!canManage(m))return;
-  const op=btn.dataset.op,stamp=seq;
-  const title={extend:'Продлить доступ',revoke:'Снять доступ',role:'Изменить роль',remove:'Снять роль',ban:'Заблокировать',unban:'Разблокировать'}[op];
-  if(!title)return;
-  const fields={
-   extend:'<label>Срок продления в днях<input type="number" name="days" value="30" min="1" max="3650" required></label>',
-   revoke:'<p>Срок подписки обнулится, индивидуальный доступ к Crowns Will Break будет удалён. Роль и внешние лицензии сохранятся.</p>'+(access15(m.role)?'<p>Сохранится доступ по роли «'+e(roles[m.role])+'».</p>':''),
-   role:`<label>Новая роль<select name="role" required><option value="" selected disabled>Выбери роль</option>${Object.entries(roles).filter(([k])=>k!==m.role&&assignable(k)).map(([k,v])=>`<option value="${k}">${e(v)}</option>`).join('')}</select></label>`,
-   remove:'<p>Игрок получит роль «Игрок» и потеряет права текущей роли.</p>',
-   ban:'<p>Вход в аккаунт будет заблокирован.</p><label>Причина блокировки<textarea name="reason" minlength="3" maxlength="300" required></textarea></label>',
-   unban:'<p>Аккаунт будет удалён из чёрного списка студии.</p>'
-  };
-  modal(title,`<form class="stack" id="memberAction"><div class="row"><b>${e(m.nickname)}${m.previous_nickname?` <small class="former13">(ранее: ${e(m.previous_nickname)})</small>`: ''}</b>${roleTag(m.role)}</div>
-   ${op==='extend'?'<p>Crowns Will Break</p>':''}${fields[op]}${statusBox}
-   <div class="row"><button type="submit" class="btn primary">${title}</button><button type="button" class="btn" data-six="stay">Отмена</button></div></form>`);
-  const action=$('#memberAction'),submit=action.querySelector('[type=submit]'),msg=action.querySelector('.status');
-  action.onsubmit=async ev=>{
-   ev.preventDefault();
-   if(submit.disabled||!live()||seq!==stamp||!canManage(m))return;
-   const args={p_user:m.id},v=Object.fromEntries(new FormData(action));
-   let fn,done;
-   switch(op){
-    case 'extend':
-     args.p_days=Number(v.days);
-     if(!Number.isInteger(args.p_days)||args.p_days<1||args.p_days>3650)return feedback(msg,'Укажи от 1 до 3650 дней.',true);
-     fn='admin_grant_access';done='Доступ продлён';break;
-    case 'revoke':fn='admin_revoke_access';done='Подписка и индивидуальный доступ сняты';break;
-    case 'remove':case 'role':
-     args.p_role=op==='remove'?'player':v.role;
-     if(args.p_role==='creator'&&m.blocked)return feedback(msg,'Сначала разблокируйте аккаунт.',true);
-     if(!assignable(args.p_role)||args.p_role===m.role)return feedback(msg,'Эта роль недоступна.',true);
-     if(args.p_role==='creator'&&!confirmCreator15(m.nickname))return;
-     fn='admin_set_role';done='Роль обновлена';break;
-    case 'ban':
-     args.p_reason=v.reason.trim();
-     if(args.p_reason.length<3||args.p_reason.length>300)return feedback(msg,'Укажи причину от 3 до 300 символов.',true);
-     fn='admin_set_blacklist';done='Игрок заблокирован';break;
-    case 'unban':fn='admin_lift_blacklist';done='Блокировка снята';break;
-    default:return
-   }
-   submit.disabled=true;out.inert=true;
-   try{
-    await request(siteRpc13(fn,args));
-    if(!live())return;
-    if(action.isConnected)dialog.close();
-    notify(done);await load()
-   }catch(err){
-    if(!live())return;
-    if(err?.code==='42501'){
-     if(action.isConnected)dialog.close();
-     notify(err.message?.includes('Устройство')?'Устройство связано с защищённым аккаунтом':'Действие запрещено иерархией');
-     await load()
-    }else{
-     const message=err?.code==='CONTRACT'?err.message:'Сервер не подтвердил действие. Проверь статус игрока перед повторной попыткой.';
-     if(action.isConnected)feedback(msg,message,true);else notify(message)
-    }
-   }finally{submit.disabled=false;out.inert=false}
-  }
- };
- load()
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function mail(subject,body){return 'mailto:'+STUDIO.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
 const control15=(op,d={})=>rpc6('control15',{op,d});
 const access15=role=>roleWeight[role]>=90?'Все каналы по роли':roleWeight[role]>=50?'Публичный релиз по роли':role==='tester'?'Закрытый тест по роли':['media','art'].includes(role)?'Ранний релиз по роли':'';
-function manage15(id,p,extra={}){
- if(!canList13()||user.id===id||!(roleWeight[profile.role]>roleWeight[p.role]))return '<small>Изменения запрещены иерархией</small>';
- return `<div id="actions15" class="stack">
- ${canPreview()?`<div class="row"><select aria-label="Новая роль" id="rank15"><option value="" selected disabled>Выберите роль</option>${Object.entries(roles).filter(([r])=>assignable(r)&&r!==p.role).map(([v,n])=>'<option value="'+v+'">'+e(n)+'</option>').join('')}</select><button class="btn" data-change="role">Назначить роль</button></div>
- <b>Crowns Will Break · срок подписки</b>
- <div class="row">${[7,30,365,-7,-30].map(n=>'<button class="choice" data-change="days" data-n="'+n+'">'+(n>0?'+':'')+n+'</button>').join('')}</div>
- <div class="row"><input type="number" id="days15" placeholder="Например, −12" aria-label="Дней со знаком" min="-3650" max="3650"><button class="choice" data-change="days">Изменить срок</button></div>
- <div class="row"><label>До конца дня по Москве<input type="date" id="date15"></label><button class="choice" data-change="date">Установить дату</button></div>
- <button class="choice danger10" data-change="revoke">Отозвать доступ полностью</button>
- <small>Изменение срока заменяет индивидуальную выдачу. Доступ по роли сохраняется до смены роли.</small>
- <details><summary>Настройки игрока</summary><div class="stack">
- <label>Заметка<textarea id="note15" maxlength="2000">${e(extra.note)}</textarea></label><button class="choice" data-change="note">Сохранить заметку</button>
- <select id="cloak15">${options14({'':'Без плаща',beta:'Плащ тестера',founder:'Плащ основателя'},extra.cloak||'')}</select><button class="choice" data-change="cloak">Сохранить плащ</button>
 
- <button class="choice" data-change="hwid">Отвязать компьютер</button></div></details>`:''}
- <button class="choice" data-change="online">${p.online_blocked?'Разблокировать онлайн':'Заблокировать онлайн'}</button>
- <small>Блокировка онлайна не затрагивает одиночную игру.</small> ${p.blocked?'':'<input id="reason15" maxlength="300" placeholder="Причина блокировки" aria-label="Причина блокировки">'}
- <button class="choice danger10" data-change="${p.blocked?'unban':'ban'}">${p.blocked?'Разблокировать аккаунт':'Полный бан аккаунта'}</button>${statusBox}</div>`
-}
-function bindDossier15(id,p){
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function bindDossier15(id,p,grants,focus){
  const root=$('#actions15');if(!root)return;
+
+ const project=root.querySelector('#accessProject18'),calendar=root.querySelector('#date15')
+ if(project&&calendar){
+  project.onchange=()=>{
+   const dates=grants.filter(g=>g.slug===project.value).map(g=>g.expires_at)
+   if(project.value==='crowns-will-break')dates.push(p.access_until)
+   calendar.value=dates.filter(Boolean).map(date18).sort().at(-1)||''
+  }
+  project.onchange()
+  projects18().then(rows=>{
+   if(project.isConnected)project.insertAdjacentHTML('beforeend',rows.filter(x=>x.slug!=='crowns-will-break').map(x=>`<option value="${e(x.slug)}">${e(x.title)}</option>`).join(''))
+  }).catch(()=>{if(project.isConnected)feedback(root.querySelector('.status'),'Другие проекты сейчас недоступны.',true)})
+ }
+
  root.onclick=async ev=>{
   const b=ev.target.closest('[data-change]');if(!b||root.inert)return;
-  const mode=b.dataset.change,days=Number(b.dataset.n||$('#days15')?.value),date=$('#date15')?.value;
+  const mode=b.dataset.change,date=calendar?.value,slug=project?.value||'crowns-will-break';
   const reason=$('#reason15')?.value.trim(),role=$('#rank15')?.value;
   const msg=root.querySelector('.status');
-  if(mode==='days'&&(!Number.isInteger(days)||!days||Math.abs(days)>3650))return feedback(msg,'Введите от 1 до 3650 дней со знаком.',true);
+
   if(mode==='date'&&!date)return feedback(msg,'Выберите дату.',true);
   if(mode==='ban'&&reason.length<3)return feedback(msg,'Укажите причину от трёх символов.',true);
   if(mode==='role'&&role==='creator'&&p.blocked)return feedback(msg,'Сначала разблокируйте аккаунт.',true);
   if(mode==='role'&&(!assignable(role)||role===p.role))return feedback(msg,'Выберите доступную роль.',true);
-  const title=mode==='role'?roles[role]:mode==='date'?date:mode==='days'?(days>0?'+':'')+days+' дн.':b.textContent;
+  const title=mode==='role'?roles[role]:mode==='date'?project.selectedOptions[0].textContent+' · до '+date+' включительно':mode==='revoke'?b.textContent+' · '+project.selectedOptions[0].textContent:b.textContent;
   if(mode==='role'&&role==='creator'?!confirmCreator15(p.nickname):!confirm(p.nickname+' · '+title+'?'))return;
   root.inert=true;
   try{
@@ -1381,48 +1651,135 @@ function bindDossier15(id,p){
    else if(['note','cloak','hwid'].includes(mode))await control15('extras',{field:mode,value:$('#'+mode+'15')?.value,player:id});
    else if(mode==='role')await request(siteRpc13('admin_set_role',{p_user:id,p_role:role}));
    else if(mode==='ban'||mode==='unban')await request(siteRpc13(mode==='ban'?'admin_set_blacklist':'admin_lift_blacklist',mode==='ban'?{p_user:id,p_reason:reason}:{p_user:id}));
-   else await control15('access',{player:id,mode,days,date});
+   else if(slug==='crowns-will-break')await control15('access',{player:id,mode,date});
+   else await site18('access',{player:id,mode,date,slug});
    notify('Изменения сохранены');
-   if(root.isConnected&&dialog.open)await dossier11(id);
-   $('#memberSearch')?.requestSubmit()
+   if(root.isConnected&&dialog.open){if(focus)dialog.close();else await dossier11(id)}
+   $('#memberSearch')?.reload18?.()
   }catch(err){feedback(msg,err.code==='42501'?'Нет прав для этого действия.':err.message,true)}
   finally{root.inert=false}
  }
 }
-async function content15(){
- const box=$('#content15');if(!box||!canPreview())return;
- try{
- const {news,promos,builds}=await control15('content');
- const projects=await control15('projects');
- if(!box.isConnected)return;
- box.innerHTML=`<details class="info" open><summary>Новости</summary><form class="stack" data-post15="post">
- <label>Заголовок<input required name="title" maxlength="200"></label><label>Текст<textarea name="body" required maxlength="8000"></textarea></label>
- <select name="kind" aria-label="Тип публикации">${options14(kinds,'news')}</select>
- <select name="slug" aria-label="Проект"><option value="">Студия</option>${projects.map(x=>'<option value="'+e(x.slug)+'">'+e(x.title)+'</option>').join('')}</select>
- <label class="check"><input type="checkbox" name="visible">Показывать гостям</label><button class="btn primary">Опубликовать новость</button></form>
- ${news.map(x=>`<div class="row between"><b>${e(x.title)}</b><button class="textlink" data-do15="remove_post" data-id="${e(x.id)}">Удалить новость</button></div>`).join('')}</details>
- <details class="info"><summary>Промокоды</summary><form class="stack" data-post15="promo">
- <label>Код<input required name="code" pattern="[A-Za-z0-9\\-]{3,32}"></label>
- <label>Описание<input name="description" maxlength="500"></label>
- <label>Количество активаций (0 — без ограничения)<input name="max_uses" type="number" min="0" max="100000" required value="1"></label>
- <select name="reward" aria-label="Награда"><option value="none">Без плаща</option><option value="beta_cloak">Плащ тестера</option><option value="founder_cloak">Плащ основателя</option></select>
- <label class="check"><input type="checkbox" name="grant_beta_cloak">Дополнительно выдать плащ тестера</label>
- <button class="btn primary">Создать промокод</button></form>
- ${promos.map(x=>`<div class="row between">${e(x.code)} · ${fmt(x.used_count)}<button class="choice" data-do15="toggle" data-id="${e(x.code)}" data-next="${!x.active}">${x.active?'Отключить':'Включить'}</button></div>`).join('')}</details>
- <details class="info"><summary>Версии Crowns Will Break</summary>
- <p>Публикация архива, смена канала с повторной подписью и удаление файлов GitHub выполняются в лаунчере.</p>
- ${builds.map(x=>`<div class="row">${e(x.version)} · ${x.hidden?'Скрыто':e(channels[x.channel])}
- <button class="choice" data-do15="${x.hidden?'show':'hide'}" data-id="${e(x.id)}">${x.hidden?'Показать':'Скрыть'}</button>
- ${x.hidden?'':`<button class="choice" data-do15="rollback" data-id="${e(x.id)}">Сделать активной</button>`}</div>`).join('')}</details>`;
- const send=async(op,d)=>{
- if(box.inert)return;box.inert=true;
- try{await control15(op,d);await content15();notify('Изменения сохранены')}catch(err){notify(err.code==='23505'?'Такой код уже есть':'Не удалось сохранить изменения')}finally{box.inert=false}
- };
- box.onsubmit=ev=>{ev.preventDefault();const f=ev.target;send(f.dataset.post15,Object.fromEntries(new FormData(f)))};
- box.onclick=ev=>{const b=ev.target.closest('[data-do15]');if(!b||!confirm(b.textContent+'?'))return;
- send(b.dataset.do15,{id:b.dataset.id,code:b.dataset.id,active:b.dataset.next})}
- }catch{box.textContent='Не удалось загрузить данные. Проверьте миграцию 015.'}
+
+async function projects18(){
+ try{return await site18('projects')}
+ catch(err){if(!missing18(err))throw err;return await control15('projects')}
 }
+async function content15(open='news'){
+ const box=$('#content15');if(!box||!canPreview())return
+ const labels={news:'Новости',promos:'Промокоды',builds:'Версии проектов'}
+ if(roleWeight[profile.role]>=90)labels.secret='Секрет'
+ box.innerHTML=`<div class="row">${Object.entries(labels).map(([v,n])=>`<button class="choice" data-tab18="${v}" aria-pressed="${v===open}">${n}</button>`).join('')}</div>
+ <div class="stack" id="part18"></div><div class="status" role="status"></div>`
+ const body=box.querySelector('#part18'),msg=box.querySelector('.status')
+ const error=(node,err)=>{node.innerHTML=`<p class="status error">${e(issue18(err))}</p><button class="textlink fit" data-tab18="${open}">Повторить</button>`}
+ const send=async(op,d)=>{
+  if(box.inert)return
+  box.inert=true
+  try{
+   if(['save_secret','toggle','hide','show','rollback'].includes(op)){
+    try{await site18(op,d)}catch(err){if(!missing18(err)||op==='save_secret')throw err;await control15(op,d)}
+   }
+   else await control15(op,d)
+   notify('Изменения сохранены')
+   if(box.isConnected)await content15(open)
+  }catch(err){feedback(msg,issue18(err),true)}
+  finally{box.inert=false}
+ }
+ box.onsubmit=ev=>{
+  ev.preventDefault()
+  const f=ev.target
+  if(!f.dataset.post15)return
+  const d=Object.fromEntries(new FormData(f))
+  if(open==='secret')d.enabled=f.elements.enabled.checked
+  send(f.dataset.post15,d)
+ }
+ box.onclick=ev=>{
+  const b=ev.target.closest('button')
+  if(!b||box.inert)return
+  if(b.dataset.tab18){content15(b.dataset.tab18);return}
+  if(!b.dataset.do15||!confirm(b.textContent+' · '+b.closest('.row').querySelector('b').textContent+'?'))return
+  send(b.dataset.do15,{id:b.dataset.id,code:b.dataset.id,active:b.dataset.next})
+ }
+ if(open==='secret'){
+  body.textContent='Загрузка…'
+  try{
+   const item=await site18('secret')
+   body.innerHTML=`<form class="stack" data-post15="save_secret">
+    <p>Пять быстрых нажатий на логотип открывают опубликованную пасхалку. В выключенном состоянии содержимое скрыто. Не размещайте здесь пароли или ключи.</p>
+    <label>Заголовок<input name="heading" maxlength="100" value="${e(item.heading)}"></label>
+    <label>Текст или подсказка<textarea name="body" rows="6" maxlength="3000">${e(item.body)}</textarea></label>
+    <label class="check"><input type="checkbox" name="enabled" ${item.enabled?'checked':''}>Показывать на сайте</label>
+    <button class="btn primary">Сохранить</button></form>`
+  }catch(err){error(body,err)}
+  return
+ }
+ body.innerHTML=(open==='news'?`<details class="info"><summary>Добавить новость</summary>
+ <form class="stack" data-post15="post">
+ <label>Заголовок<input name="title" maxlength="200" required></label>
+ <label>Текст<textarea name="body" maxlength="8000" required></textarea></label>
+ <div class="row"><label>Рубрика<select name="kind">${options14(kinds,'news')}</select></label>
+ <label>Проект<select name="slug"><option value="">Вся студия</option></select></label></div>
+ <label class="check"><input type="checkbox" name="visible">Показывать гостям</label>
+ <button class="btn primary">Опубликовать</button></form></details>`:
+ open==='promos'?`<details class="info"><summary>Создать промокод</summary><form class="stack" data-post15="promo">
+ <div class="row"><label>Код<input required name="code" pattern="[A-Za-z0-9\\-]{3,32}"></label>
+ <label>Лимит (0 — без ограничения)<input name="max_uses" type="number" min="0" max="100000" required value="1"></label></div>
+ <label>Описание<input name="description" maxlength="500"></label>
+ <label>Награда<select name="reward">${options14({none:'Без плаща',beta_cloak:'Плащ тестера',founder_cloak:'Плащ основателя'},'none')}</select></label>
+ <label class="check"><input type="checkbox" name="grant_beta_cloak">Дополнительно выдать плащ тестера</label>
+ <button class="btn primary">Создать</button></form></details>`:
+ '<small>Здесь можно скрыть версию или вернуть предыдущую. Загрузка файлов и подпись релиза доступны в лаунчере.</small>')+
+ '<div class="stack" data-list18>Загрузка…</div>'
+ if(open==='news')projects18().then(rows=>{
+  body.querySelector('[name=slug]')?.insertAdjacentHTML('beforeend',rows.map(x=>`<option value="${e(x.slug)}">${e(x.title)}</option>`).join(''))
+ }).catch(()=>feedback(msg,'Список проектов недоступен. Можно опубликовать новость всей студии.',true))
+ const list=body.querySelector('[data-list18]')
+ try{
+  let rows
+  try{rows=await site18(open)}catch(err){if(!missing18(err))throw err;rows=(await control15('content'))[open]}
+  list.innerHTML=rows.map(x=>{
+   const button=(op,label)=>`<button class="choice" data-do15="${op}" data-id="${e(x.id||x.code)}" data-next="${!x.active}">${label}</button>`
+   if(open==='news')return `<div class="row info"><b>${e(x.title)}</b><small>${x.is_public?'Всем':'После входа'}</small>${button('remove_post','Удалить')}</div>`
+   if(open==='promos')return `<div class="row info"><b>${e(x.code)}</b><small>${fmt(x.used_count||0)} / ${Number(x.max_uses)||'∞'}</small>${button('toggle',x.active?'Отключить':'Включить')}</div>`
+   return `<div class="row info"><b>${e(x.title)} · ${e(x.version)}</b><small>${x.hidden?'Скрыта':e(channels[x.channel]||x.channel)}</small>${button(x.hidden?'show':'hide',x.hidden?'Показать':'Скрыть')}${x.hidden?'':button('rollback','Сделать активной')}</div>`
+  }).join('')||'<small>Пока нет записей.</small>'
+ }catch(err){error(list,err)}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 function apply(i){
@@ -1454,48 +1811,203 @@ async function applications15(offset=0){
  }
  }catch(err){box.textContent='Не удалось получить анкеты. Проверьте миграцию 015.'}
 }
+
+function keysMarkup18(){
+ return `<div class="row"><button class="choice" data-keys18="issue" aria-pressed="true">Создать</button><button class="choice" data-keys18="campaigns">Раздачи</button><button class="choice" data-keys18="queue">Проверить задания</button></div>
+ <form id="keys15" class="stack">
+ <label>Для кого<select name="purpose">${options14({single:'Личные ключи или подарки',stream:'Подписчики блогера или стримера',contest:'Участники конкурса',community:'Участники сообщества',other:'Свой сценарий'},'single')}</select></label>
+ <div class="row"><label>Проект<select name="slug" required></select></label>
+ <label>Дней доступа<input name="days" required type="number" min="1" max="3650" value="30"></label>
+ <label><span id="limit18">Количество ключей</span><input name="count" required type="number" min="1" max="100" value="1"></label></div>
+ <fieldset class="stack" id="shared18" disabled hidden>
+ <div class="row"><label>Название раздачи<input name="title" minlength="2" maxlength="100" required placeholder="Например, декабрьский стрим"></label>
+ <label>Приём до конца дня по Москве<input name="deadline" type="date" min="${date18(new Date().toISOString())}" required></label></div>
+ <label class="check"><input name="review" type="checkbox">Проверять задание вручную</label>
+ <label id="task18">Что сделать и чем подтвердить<textarea name="task" required maxlength="600" rows="3" placeholder="Например, укажи ник на канале и ответ на вопрос из трансляции."></textarea></label>
+ <small>Один общий код для публикации. Один аккаунт получает доступ один раз. Подписки и задания проверяет команда. Без задания доступ выдаётся сразу.</small>
+ </fieldset>
+ <button class="btn primary" type="submit" disabled>Создать ключи</button>${statusBox}
+ <div class="stack" hidden id="generated18"><small>Сохраните коды сейчас. Позже их нельзя будет посмотреть.</small>
+ <textarea readonly name="result" rows="3" aria-label="Созданные коды"></textarea>
+ <button type="button" class="choice" id="copyKeys15">Скопировать</button></div>
+ </form><div class="stack" id="listKeys18" hidden></div>`
+}
 async function keyPanel15(){
- const f=$('#keys15');if(!f)return;
- const msg=f.querySelector('.status');
- try{
- const rows=await control15('projects');
- f.elements.slug.innerHTML=rows.map(r=>'<option value="'+e(r.slug)+'">'+e(r.title)+'</option>').join('');
- if(!rows.length)return feedback(msg,'Сначала опубликуйте сборку.');
- f.onsubmit=async ev=>{
- ev.preventDefault();if(f.inert)return;f.inert=true;
- try{
- const codes=await control15('keys',Object.fromEntries(new FormData(f)));
- f.elements.result.value=codes.join('\n');feedback(msg,'Скопируйте ключи сейчас. Повторно показать их нельзя.')
- }catch(err){feedback(msg,err.message,true)}finally{f.inert=false}
+ const f=$('#keys15');if(!f)return
+ const group=$('#shared18'),fields=f.elements,send=f.querySelector('[type=submit]'),result=$('#generated18'),msg=f.querySelector('.status'),box=$('#listKeys18')
+ const tabs=$$('[data-keys18]'),copy=$('#copyKeys15')
+ let serial=0
+ function sync(){
+  const single=fields.purpose.value==='single'
+  group.hidden=group.disabled=single
+  fields.task.disabled=$('#task18').hidden=single||!fields.review.checked
+  fields.count.max=single?'100':'10000'
+  $('#limit18').textContent=single?'Количество ключей':'Лимит получателей'
+  send.textContent=single?'Создать ключи':'Создать общий код'
  }
- }catch(err){feedback(msg,'Не удалось получить сборки.',true)}
+ fields.purpose.onchange=()=>{fields.review.checked=['stream','contest'].includes(fields.purpose.value);sync()}
+ fields.review.onchange=sync;sync()
+ copy.onclick=()=>copyText(fields.result.value,copy)
+ f.onsubmit=async ev=>{
+  ev.preventDefault();if(f.inert||!fields.slug.value)return
+  if(!result.hidden&&!confirm('Заменить показанные коды новыми? Сохраните предыдущие перед продолжением.'))return
+  const d=Object.fromEntries(new FormData(f)),single=d.purpose==='single'
+  if(!single&&fields.review.checked&&!d.task?.trim())return feedback(msg,'Укажите задание и способ подтверждения.',true)
+  f.inert=true
+  try{
+   let codes
+   try{codes=await site18(single?'single':'create',d)}catch(err){if(!single||!missing18(err))throw err;codes=await control15('keys',d)}
+   fields.result.value=codes.join('\n')
+   result.hidden=false;copy.textContent='Скопировать'
+   feedback(msg,single?'Ключей создано — '+codes.length:'Код готов. Получатели вводят его на сайте в разделе «Активация ключа».')
+  }catch(err){feedback(msg,issue18(err),true)}finally{f.inert=false}
+ }
+ async function view(op,offset=0){
+  const token=++serial
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(op===b.dataset.keys18)))
+  f.hidden=op!=='issue';box.hidden=!f.hidden
+  if(!f.hidden)return
+  box.textContent='Загрузка…'
+  try{
+   const rows=await site18(op,{offset})
+   if(serial!==token||!box.isConnected)return
+   if(!rows.length&&offset)return view(op,offset-20)
+   box.innerHTML=(rows.slice(0,20).map((x,i)=>op==='queue'?
+    `<article class="info stack"><b>${e(x.nickname)} · ${e(x.title)}</b><small>${e(x.task)}</small><p class="newsText">${e(x.evidence)}</p><div class="row"><button class="choice" data-dossier="${e(x.player)}">Досье</button><button class="choice" data-i="${i}" data-op18="approve">Одобрить и выдать</button><button class="choice" data-i="${i}" data-op18="decline">Отклонить</button></div></article>`:
+    `<article class="info stack"><div class="row between"><b>${e(x.title)}</b><small>${x.issued} из ${x.capacity} · ${x.days} дн.</small></div><small>${e(prodTitle(x.slug))} · ${x.enabled?(Date.parse(x.deadline)<=Date.now()?'Приём завершён':'Приём до '+date18(new Date(Date.parse(x.deadline)-1000).toISOString())):'На паузе'}</small><p>${e(x.task||'Без задания')}</p><button class="choice fit" data-i="${i}" data-op18="pause">${x.enabled?'Приостановить':'Возобновить'}</button></article>`).join('')||'<p>Пока нет записей.</p>')+
+    `<div class="row between"><button data-next18="-20" class="choice" ${!offset?'disabled':''}>Назад</button><button data-next18="20" class="choice" ${rows.length<=20?'disabled':''}>Далее</button></div>`
+   box.onclick=async ev=>{
+    const b=ev.target.closest('button')
+    if(!b||box.inert)return
+    if(b.dataset.next18)return view(op,offset+Number(b.dataset.next18))
+    const row=rows[b.dataset.i];if(!row||!confirm(b.textContent+' · '+(row.nickname||row.title)+'?'))return
+    box.inert=true
+    try{await site18(b.dataset.op18,{id:row.id,enabled:!row.enabled});if(serial===token)await view(op,offset)}
+    catch(err){notify(issue18(err))}finally{box.inert=false}
+   }
+  }catch(err){if(serial===token)box.textContent=issue18(err)}
+ }
+ tabs.forEach(b=>b.onclick=()=>view(b.dataset.keys18))
+ try{
+  const rows=await projects18()
+  fields.slug.innerHTML=rows.map(x=>`<option value="${e(x.slug)}">${e(x.title)}</option>`).join('')
+  if(rows.length)send.disabled=false
+  else feedback(msg,'Сначала добавьте проект.',true)
+ }catch(err){feedback(msg,issue18(err),true)}
+}
+async function claim18(f,code,msg,btn){
+ const part=f.querySelector('[data-claim18]')
+ if(!part)return feedback(msg,'Общий код нужно активировать в своём профиле.',true)
+ const show=state=>feedback(msg,({pending:'Подтверждение на проверке. Введите код повторно, чтобы узнать решение.',approved:'Доступ выдан. Проверьте раздел «Профиль и статус».',declined:'Заявка отклонена. Если это ошибка, обратитесь в поддержку.'})[state])
+ try{
+  if(part.dataset.code!==code){
+   const info=await site18('info',{code})
+   if(!part.isConnected||code!==f.elements.code.value.trim().toUpperCase())return
+   if(info.state){show(info.state);return}
+   part.innerHTML=`<b>${e(info.title)}</b><small>${e(prodTitle(info.slug))} · ${info.days} дн. · до ${date18(new Date(Date.parse(info.deadline)-1000).toISOString())} включительно</small>
+   ${info.task?`<p class="newsText">${e(info.task)}</p><label>Подтверждение для команды<textarea name="proof" minlength="3" maxlength="500" required></textarea></label><small>Не отправляйте пароли, коды входа или платёжные данные.</small>`:''}`
+   part.dataset.code=code;part.hidden=false;btn.textContent=info.task?'Отправить на проверку':'Получить доступ';feedback(msg,'')
+   return
+  }
+  const status=await site18('claim',{code,proof:f.elements.proof?.value||''})
+  f.reset();f.elements.code.oninput();show(status.state)
+  if(status.state==='approved')await loadProfile(false)
+ }catch(err){feedback(msg,issue18(err),true)}
 }
 
-const questions=[
- ['Как начать играть в Crowns Will Break?','Скачай Novaria Launcher для Windows 10 или 11 (x64) с главной страницы. Войди в аккаунт Novaria. Выбери срок доступа к сборке или активируй ключ в личном кабинете. Запусти доступную версию через лаунчер.'],
- ['Нужен ли второй аккаунт для сайта?','Нет. Используй почту и пароль от Novaria Launcher. Аккаунт Novaria и учётная запись Minecraft существуют отдельно.'],
- ['Что входит в стоимость доступа?','Доступ к самой сборке Crowns Will Break на 7, 30 или 365 дней. Привилегии зависят от срока покупки. Доступ не включает покупку Minecraft и не меняет роль в команде.'],
- ['Как продлить доступ?','Активируй новый ключ или оформи новый заказ. Если срок ещё не истёк, новые дни добавятся к оставшемуся времени. Иначе отсчёт пойдёт с момента активации.'],
- ['Как подарить доступ другу?','В кабинете открой «Подарок другу», укажи ник или почту зарегистрированного игрока и неиспользованный ключ. После подтверждения срок сразу начислится получателю.'],
- ['Поддержка через CloudTips открывает сборку?','Нет. Добровольная поддержка идёт на развитие студии. Доступ к сборке оформляется отдельно через кабинет.'],
- ['Что делать, если сборка не появилась?','Проверь почту аккаунта и срок в профиле. Обнови список сборок в лаунчере. Если проблема осталась, пришли ник, версию лаунчера и описание ошибки на '+STUDIO.email+'. Пароли и ключи присылать не нужно.']
-];
+
+const topics18=[
+ ['Студия и проекты',[
+ ['Чем занимается Novaria Studio?','Мы создаём игры, инструменты и собственные технологии. Студия основана 20 октября 2026 года. На сайте мы публикуем новости, описания проектов и условия участия.'],
+ ['Где узнать дату выхода и требования?','Открой «Проекты» и выбери интересующий проект. Смотри его статус и анонсы. Если вместо даты указано «Скоро», точный день ещё не объявлен. Требования у разных проектов могут отличаться.'],
+ ['Как присоединиться к команде?','Войди на сайт и открой «В команду». Выбери направление, укажи способ связи и приложи примеры работ или расскажи об опыте. Отклик не меняет роль автоматически.']]],
+ ['Аккаунт и безопасность',[
+ ['Нужен ли отдельный аккаунт для лаунчера?','Нет. Создай аккаунт Novaria на сайте. Этот же адрес и пароль подходят для лаунчера. Если уже регистрировался, просто войди.'],
+ ['Как восстановить доступ?','На странице входа нажми «Забыли пароль?» и укажи почту аккаунта. Проверь папку «Спам». Открывай только последнее письмо и никому не передавай ссылку восстановления.'],
+ ['Где сменить ник и найти друзей?','В личном кабинете открой «Профиль и статус». Для ника подходят латинские буквы, цифры и знак подчёркивания. Длина — от 3 до 16 символов. Ниже можно найти друга по нику и отправить приглашение.']]],
+ ['Покупки, ключи и поддержка',[
+ ['Один тариф подходит для всех проектов?','Тариф действует для проекта, указанного при оформлении. Перед оплатой проверь название, срок и сумму. Даты доступа видны в профиле, история заказов — в разделе «Тарифы».'],
+ ['Как получить доступ по коду автора?','В разделе «Активация ключа» введи код и посмотри условия. Если нужно выполнить задание, отправь подтверждение через форму. Введи тот же код повторно, чтобы узнать результат проверки.'],
+ ['Ключ не сработал. Что проверить?','Проверь, с какого аккаунта ты вошёл, и скопируй код без пробелов. У раздачи может закончиться срок или лимит. Если вопрос остался, укажи название проекта и текст ошибки в обращении. Сам ключ не присылай.'],
+ ['Донат через CloudTips открывает доступ?','Нет. Это добровольная поддержка студии. Покупки и выдача доступа оформляются отдельно.'],
+ ['Что делать, если оплата прошла, а доступ не появился?','Обнови статус заказа в личном кабинете. Если он не изменился, обратись в поддержку с номером заказа и временем оплаты. Не плати второй раз и не отправляй реквизиты карты.']]]
+]
 function faq(){
- const byTopic=location.hash==='#/faq';
- const tickets=`<section class="panel stack faqHelp">
-  <h2 class="heading">${icon('mail')}Техподдержка</h2>
-  ${help6()}
-  <small class="contact12">Почта студии · <a class="textlink" href="mailto:${STUDIO.email}">${e(STUDIO.email)}</a></small></section>`;
- const common=`<section class="panel"><h2 class="heading">Частые вопросы</h2>
- ${questions.map(([q,a])=>`<details name="faq"><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</section>`;
- return page('Помощь','',`<div class="split">${byTopic?common+tickets:tickets+common}</div>`,'help12')
+ return page('Частые вопросы','Выбери тему или найди ответ по словам.',`<div class="faq stack">
+ <input id="findFAQ18" type="search" placeholder="Например, код автора или смена ника" aria-label="Найти ответ">
+ ${topics18.map(([title,items])=>`<section class="panel stack"><h2 class="heading">${e(title)}</h2>${items.map(([q,a])=>`<details name="faq"><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</section>`).join('')}
+ <p id="emptyFAQ18" hidden>По этому запросу нет ответов.</p>
+ <a class="btn fit" href="#/help">Написать в поддержку</a></div>`)
 }
+function help18(){
+ return page('Техподдержка','Поможем с аккаунтом, оплатой, сайтом и любым проектом студии.',`<div class="split">
+ <section class="panel stack faqHelp"><h2 class="heading">${icon('mail')}Обращение в поддержку</h2>${help6()}</section>
+ <aside class="panel stack fit18"><h2 class="heading">Что указать</h2>
+ <p><b>Сайт или аккаунт</b> — адрес страницы, устройство и текст ошибки.</p>
+ <p><b>Оплата</b> — номер заказа и примерное время платежа.</p>
+ <p><b>Игра или приложение</b> — название, версию и шаги, после которых возникла ошибка.</p>
+ <a class="btn fit" href="#/faq">Частые вопросы</a>
+ <a class="textlink" href="mailto:${e(STUDIO.email)}">${e(STUDIO.email)}</a></aside></div>`,'help12')
+}
+function bindFAQ18(){
+ const field=$('#findFAQ18')
+ if(!field)return
+ field.oninput=()=>{
+  const text=field.value.trim().toLowerCase().replaceAll('ё','е')
+  let hits=0
+  for(const panel of $$('.faq section')){
+   const items=[...panel.querySelectorAll('details')]
+   for(const item of items){
+    item.hidden=!item.textContent.toLowerCase().replaceAll('ё','е').includes(text)
+    if(!item.hidden)hits++
+   }
+   panel.hidden=items.every(x=>x.hidden)
+  }
+  $('#emptyFAQ18').hidden=!!hits
+ }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 let total=0,goalKnown=false,amount=300,selectedDays=30;
 const byDays=days=>STUDIO.plans.find(p=>p.days===Number(days))||STUDIO.plans[1];
 const duration=days=>days+' дней';
 function benefits(days){
  const lines={
-  7:['Базовый доступ к сборке Crowns Will Break','Все обновления и патчи на 7 дней','Участие в голосованиях сообщества'],
+  7:['Доступ к проекту Crowns Will Break','Все обновления и патчи на 7 дней','Участие в голосованиях сообщества'],
   30:['Всё из тарифа «Неделя»','Системный значок в профиле','Бонус к реферальной программе'],
   365:['Всё из тарифа «Месяц»','Эксклюзивный значок «Novaria Gold» с золотой подсветкой на сайте и в лаунчере','Гарантированный доступ к закрытым бета-тестам и предрелизам новых проектов студии','Приоритетный ответ техподдержки','Ник в «Зале славы» на сайте']
  };
@@ -1515,7 +2027,7 @@ function plans(){
  const festive=discount?EVENTS[active]+' · Скидки до '+discount+'%':EVENTS[active];
  const gain=Math.round((1-offer(byDays(365),preview).amount*30/(offer(byDays(30),preview).amount*365))*100);
 
- return page('Доступ к сборке','Выбери срок доступа к Crowns Will Break.',`${discount||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
+ return page('Тарифы','Выбери срок доступа к Crowns Will Break.',`${discount||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
  <article class="card plan stack"><div class="row between">${icon(k,'big')}${days===7?'':`<span class="badge">${days===365?(gain>0?'Выгода '+gain+'%':'На год'):'Основной вариант'}</span>`}</div><h2>${name}</h2>${cost(p,preview)}<p>${duration(days)} · ${(price/days).toLocaleString('ru-RU',{maximumFractionDigits:2})} ₽ в день</p><ul>${benefits(days)}</ul>
  <a class="btn ${days===30?'primary':''}" href="#/account/buy/${days}">Выбрать на ${duration(days)}</a></article>`}).join('')}</div>
  <div class="row between spaced"><p>Уже есть лицензионный ключ?</p><a class="btn" href="#/account/key">${icon('key')}Активировать ключ</a></div><p class="small spaced">Выгода за год округлена и рассчитана относительно 365 дней по цене 30-дневного доступа. Покупка Minecraft в стоимость не входит.</p>`);
@@ -1641,11 +2153,11 @@ function account(){
  if(!authReady)return page('Личный кабинет','Проверяем сессию…','');
  if(!user)return authView();
  if(loading&&!profile)return page('Личный кабинет','Загрузка профиля…','');
- const tabs=Object.entries(acctTabs).map(([id,[ic,title]])=>`${(id==='launcher'||(id==='staff'&&!canPreview()))?'<span class="adminLabel11">Админ-панель</span>':''}<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''}>${icon(ic)}${title}</a>`).join('');
- return page('Личный кабинет','',`<div class="account">
+ const tabs=tabsMarkup18();
+ return page('Личный кабинет','',`<div class="account ${tabs18[section]?'admin18':''}">
  <div class="panel tabs stack">${tabs}<button class="choice" data-act="logout">${icon('logout')}Выйти</button></div>
  <div class="stack">${accountError?'<div class="status">'+e(accountError)+' <button class="textlink" data-act="reload">Обновить</button></div>':''}
- <section class="panel stack"><h2 class="heading">${icon(acctTabs[section][0])}${acctTabs[section][1]}</h2>${tabContent()}</section></div></div>`);
+ <section class="panel stack"><h2 class="heading">${icon(acctTabs[section][0])}${acctTabs[section][1]}</h2>${tabs18[section]?'<small class="small">'+e(tabs18[section])+'</small>':''}${tabContent()}</section></div></div>`);
 }
 function authView(){
  const reg=authMode==='register',reset=authMode==='reset';
@@ -1800,12 +2312,12 @@ function tabContent(){
  if(section==='help')return help6();
  if(section==='inbox'&&canPreview())return '<div id="apps15" class="stack"></div>';
  if(section==='content'&&canPreview())return '<div id="content15" class="stack">Загрузка…</div>';
- if(section==='codes'&&canPreview())return `<form id="keys15" class="stack">
- <label>Сборка<select name="slug" required></select></label>
- <label>Дней доступа после активации<input required type="number" name="days" min="1" max="3650" value="30"></label>
- <label>Количество ключей<input required type="number" name="count" min="1" max="100" value="1"></label>
- <button class="btn primary">Создать ключи</button>${statusBox}<textarea readonly name="result" rows="5" aria-label="Созданные ключи"></textarea>
- <button class="choice" type="button" id="copyKeys15">Скопировать ключи</button></form>`;
+ if(section==='codes'&&canPreview())return keysMarkup18();
+
+
+
+
+
  if(section==='desk'&&canList13())return '<button class="textlink fit" data-six="tickets">Обновить</button><div class="stack" id="tickets6"></div>';
  if(section==='profile'){
  const licenses=access.map(v=>`<div class="info"><b>${e(prodTitle(v.slug))}</b><p class="small">${!v.expires_at?'Бессрочный доступ':(Date.parse(v.expires_at)>Date.now()?'Активен до ':'Истёк ')+e(time(v.expires_at))}</p></div>`).join('');
@@ -1814,7 +2326,7 @@ function tabContent(){
  ${nicknameForm()}
  <div class="info stack" id="progress17">${progress17()}</div>
  ${profile&&!profile.blocked?'<section class="stack" id="friends17"></section>':''}
- <h3>Доступ к сборкам</h3>${profile&&!profile.blocked&&access15(profile.role)?'<p>'+e(access15(profile.role))+'</p>':''}${licenses||(accountError||access15(profile?.role)?'':'<p>Нет активных подписок.</p>')}
+ <h3>Доступ к проектам</h3>${profile&&!profile.blocked&&access15(profile.role)?'<p>'+e(access15(profile.role))+'</p>':''}${licenses||(accountError||access15(profile?.role)?'':'<p>Нет активных подписок.</p>')}
  `;
  }
  if(section==='buy'){
@@ -1841,9 +2353,9 @@ function tabContent(){
  <label>Повтори новый пароль<input type="password" name="confirm" required maxlength="256" autocomplete="new-password"></label>${statusBox}<button class="btn primary">Сменить пароль</button></form>`;
  }
  const gift=section==='gift';
- return `<form id="${gift?'gift':'activate'}" class="stack"><p>${gift?'Неиспользованный ключ будет активирован на аккаунте друга. Твой текущий доступ сохранится.':'Введи ключ или промокод от студии. Дополнительные дни прибавятся к оставшемуся сроку.'}</p>
+ return `<form id="${gift?'gift':'activate'}" class="stack"><p>${gift?'Неиспользованный ключ будет активирован на аккаунте друга. Твой текущий доступ сохранится.':'Введи ключ, промокод или код раздачи. Для кода автора сначала покажем условия.'}</p>
  ${gift?'<label>Ник или почта друга<input name="recipient" required maxlength="254" autocomplete="off"></label>':''}
- <label data-copyable>${gift?'Ключ доступа':'Ключ или промокод'}<input name="code" required maxlength="128" minlength="6" placeholder="Введи код" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+ <label data-copyable>${gift?'Ключ доступа':'Ключ или промокод'}<input name="code" required maxlength="128" minlength="3" placeholder="Введи код" spellcheck="false" autocapitalize="off" autocomplete="off"></label><div class="info stack" data-claim18 hidden></div>
  ${gift?'<label class="check"><input type="checkbox" required>Я проверил получателя и хочу передать ключ</label>':''}
  ${statusBox}<button class="btn primary">${gift?'Подарить доступ':'Активировать'}</button></form>`;
 }
@@ -1853,7 +2365,7 @@ function friendly(err){
  if(/already licensed/i.test(s))return 'У этого аккаунта уже есть бессрочный доступ.';
  if(/invalid login/i.test(s))return 'Неверная почта или пароль.';
  if(/email not confirmed/i.test(s))return 'Сначала подтверди адрес почты.';
- if(/user already registered/i.test(s))return 'Аккаунт уже существует. Войди с паролем лаунчера.';
+ if(/user already registered/i.test(s))return 'Аккаунт уже существует. Войди на сайт с паролем Novaria или восстанови доступ.';
  if(/rate limit|too many/i.test(s))return 'Слишком много попыток. Подожди и повтори позже.';
  if(/password/i.test(s))return 'Пароль не принят. Выбери новый надёжный пароль или повторно войди в аккаунт.';
  if(/database error saving|nickname|profiles_nickname/i.test(s))return 'Не удалось создать профиль. Проверь ник или выбери другой.';
@@ -1944,6 +2456,10 @@ async function handleSubmit(a){
  if(!order?.id)throw Error('order');orders=[order,...orders.filter(v=>v.id!==order.id)];render();
  }else{
  const gift=f.id==='gift',code=v.code.trim();
+ if(/^NV18-/i.test(code)){
+  if(gift)return feedback(node,'Код раздачи вводит сам получатель в разделе «Активация ключа».',true);
+  await claim18(f,code.toUpperCase(),node,btn);return
+ }
  const product=code.startsWith('NV15-')?await control15('redeem',{code,recipient:gift?v.recipient.trim():null}):await request(gift?siteRpc13('studio_gift',{recipient:v.recipient.trim(),activation_code:code}):siteRpc13('activate_product',{activation_code:code}));
  f.reset();feedback(node,(gift?'Доступ подарен. ':'Код активирован. ')+prodTitle(product));
  if(!gift){await loadProfile(route==='account'&&section!=='key');if(node.isConnected)node.innerHTML+= ' <a class="textlink" href="#/account/profile">Посмотреть доступ</a>'}
@@ -1971,7 +2487,7 @@ async function loadProfile(refresh=true){
  orders=ord.data||[];
  if(p.error||!profile)accountError=profileProblem11(p.error);
  else if(lic.error||ord.error||refs.error){
-  const failed=[lic.error&&'доступ к сборкам',ord.error&&'заказы',refs.error&&'приглашения'].filter(Boolean);
+  const failed=[lic.error&&'доступ к проектам',ord.error&&'заказы',refs.error&&'приглашения'].filter(Boolean);
   accountError='Не удалось обновить '+failed.join(', ')+'. Повтори запрос.'
  }
 
@@ -2020,7 +2536,7 @@ async function connect(){
 }
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let particleBoost=0;
+
 // Слои сцены. Текстуры — процедурные поля шума и аналитические кольца.
 const TAU=Math.PI*2,clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -2709,7 +3225,7 @@ function wind(a){
 }
 // Сугроб принадлежит элементу. Скролл и наклон карточки обрабатывает браузер.
 let banks=new Map(),ledges=[],dust=[],fallouts=[],speedX=0,speedY=0,lastMotion=0;
-const surfaceSelector='.btn,.card,.banner,.panel,.award6,.pulse,.choice';
+const surfaceSelector='.btn,.card,.banner,.panel,.award6,.choice';
 const bankSizer=new ResizeObserver(entries=>{
  for(const {target} of entries){
   const b=banks.get(target);
@@ -2730,7 +3246,7 @@ function sizeBank(b){
  const w=b.el.clientWidth;if(!w||b.w===w)return;
  b.w=w;
  if(active==='halloween'){
-  const r=Math.min(w*.32,b.el.clientHeight*.85,b.el.matches('.btn,.pulse')?44:86);
+  const r=Math.min(w*.32,b.el.clientHeight*.85,b.el.matches('.btn')?44:86);
   for(const s of b.sides){
    s.r=r;s.canvas.style.width=s.canvas.style.height=r+'px';
    s.c=ctxSize(s.canvas,r,r);s.dirty=true
@@ -2755,7 +3271,7 @@ function findSurfaces(){
  }
  if(!enabled){ledges=[];return}
  const surfaces=active==='halloween'?'header,.card,.panel,.banner':surfaceSelector;for(const el of $$(surfaces)){
-  if(banks.has(el)||el.closest('.tabs')||el.matches('.choice')&&active!=='winter')continue;
+  if(el.closest('.admin18,#dossier11')||banks.has(el)||el.closest('.tabs')||el.matches('.choice')&&active!=='winter')continue;
   const b={el,kind:active,w:0,settled:[],nodes:[],sides:[]};
   const attach=cls=>{
    const node=document.createElement('canvas');node.className='trim11 '+cls;node.setAttribute('aria-hidden','true');
@@ -3300,7 +3816,7 @@ function starField(t,dt){
  const r=p.r,tx=p.ox+pointer.ax*13*r+Math.sin(t*.00026+p.ph)*6,ty=p.oy+pointer.ay*10*r+Math.cos(t*.00024+p.ph)*7;
  if(!still){field(p,dt,.62+r*.24);p.vx+=(tx-p.x)*19*dt;p.vy+=(ty-p.y)*19*dt;
  const damp=Math.exp(-5.4*dt);p.vx*=damp;p.vy*=damp;p.x+=p.vx*dt;p.y+=p.vy*dt}
- c.globalAlpha=(.55+.33*Math.sin(p.ph+t*.0015))*(particleBoost>t?1.13:.93);
+ c.globalAlpha=(.55+.33*Math.sin(p.ph+t*.0015))*.93;
  if(p.flare)star(c,p.x,p.y,2.45+r*1.9,p.col);else dot(c,p.x,p.y,r,p.col)
  }
  c.globalAlpha=1;
@@ -3530,7 +4046,7 @@ function eventPanel(){
 function adminEvents(){
  const wanted=canPreview();
  if(wanted){
- acctTabs.launcher=['down','Релизы лаунчера'];acctTabs.projects17=['book','Проекты и анонсы'];acctTabs.audit=['shield','Камера наблюдения и логи'];acctTabs.purchases=['coin','Покупки и заказы'];acctTabs.staff=['people','Игроки и роли'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки игроков'];acctTabs.codes=['key','Генератор ключей'];acctTabs.content=['book','Новости, промокоды и сборки']}else{delete acctTabs.projects17;delete acctTabs.inbox;delete acctTabs.codes;delete acctTabs.content;
+ acctTabs.launcher=['down','Релизы лаунчера'];acctTabs.projects17=['book','Проекты и анонсы'];acctTabs.audit=['shield','Журнал действий'];acctTabs.purchases=['coin','Покупки и заказы'];acctTabs.staff=['people','Игроки и роли'];acctTabs.events=['spark','Сезонные события'];acctTabs.inbox=['mail','Заявки в команду'];acctTabs.codes=['key','Ключи и раздачи'];acctTabs.content=['book','Контент и промокоды']}else{delete acctTabs.projects17;delete acctTabs.inbox;delete acctTabs.codes;delete acctTabs.content;
  delete acctTabs.events;delete acctTabs.staff;
  delete acctTabs.launcher;delete acctTabs.audit;delete acctTabs.purchases;
  if(previewEvent!=='auto'||customVariant!==null){previewEvent='auto';customVariant=null;switchSeason(true)}
@@ -3594,8 +4110,8 @@ function huntData(){
 }
 // Вкладки SPA создаются по очереди. Запоминаем привязку, а не пиксели экрана.
 const shelters={
- '':'#about .grid > .card,.hero .pulse,.hero .actions .btn',
- projects:'.banner,#feed .card',news:'#feed .newsRow',plans:'.plan',
+ '':'#about .grid > .card,.hero .actions .btn',
+ projects:'.banner,#catalog17 .entry17',news:'#feed .newsRow',plans:'.plan',
  support:'.split .panel',team:'.grid .card',help:'details,.faqHelp',faq:'details,.faqHelp',
  account:'.login,.account .tabs,.account > .stack > section.panel'
 };
@@ -3681,7 +4197,7 @@ function hunt(){
  meter.innerHTML=icon('egg')+'<b>'+count+'/10</b>';
  meter.title='Пасхальная охота';meter.setAttribute('aria-label','Пасхальная охота · '+count+' из 10');
  if(route==='account'&&user&&section!=='profile')return;
- const slots=eggSlots.filter(s=>s.page===(route==='help'?'faq':route));
+ const slots=eggSlots.filter(s=>s.page===route);
  if(!slots.length||slots.every(s=>bits&(1<<(s.id-1))))return;
  const nodes=[...main.querySelectorAll(shelters[route])];
  if(!nodes.length)return;
@@ -4204,10 +4720,10 @@ main.addEventListener('click',ev=>{
 });
 
 function help6(){
- return `<form class="stack" data-form6="help"><p>Укажи версию проекта, опиши, что произошло и после каких действий возникла проблема. Не отправляй пароли, ключи или коды входа.</p>
+ return `<form class="stack" data-form6="help"><p>Укажи раздел сайта или название проекта, опиши, что произошло и после каких действий возникла проблема. Не отправляй пароли, ключи или коды входа.</p>
  <label>Тема<input name="topic" required minlength="3" maxlength="100"></label>
  <label>Сообщение<textarea rows="5" required name="message_text" minlength="12" maxlength="2000"></textarea></label>
- ${user?' <label>Версия лаунчера (если известна)<input name="app" maxlength="48"></label><label>Процессор, видеокарта и память (по желанию)<input name="pc" maxlength="180"></label><small>Текст и указанные характеристики увидит команда поддержки в Discord.</small>':''}
+ ${user?' <label>Версия игры или приложения (по желанию)<input name="app" maxlength="48"></label><label>Процессор, видеокарта и память (по желанию)<input name="pc" maxlength="180"></label><small>Текст и указанные характеристики увидит команда поддержки в Discord.</small>':''}
  <button class="btn primary">${user?'Отправить обращение':'Подготовить письмо'}</button>${statusBox}</form>
  ${user?`<div class="row between"><b>Мои обращения</b><button class="textlink" data-six="tickets">Обновить</button></div><div class="stack" id="tickets6"></div>`:'<small>Откроется почтовое приложение. Отправь письмо в нём или войди в аккаунт для отслеживания ответа на сайте.</small>'}`
 }
@@ -4376,7 +4892,8 @@ async function catalog17(root,kind,slug,id){
   }
   const posts=c.posts.filter(t=>t.stage!=='draft')
   const post=t=>`<article class="panel stack entry17"><div class="row between"><span class="badge">${postStages17[t.stage]} · ${e(t.version)}</span><small>${e(c.projects.find(p=>p.slug===t.slug)?.title)} · ${date17(t.release_date)}</small></div><h3>${e(t.title)}</h3><p>${e(t.features)}</p><details><summary>Список изменений</summary><p>${e(t.changes)}</p></details></article>`
-  root.innerHTML=kind==='news'?posts.map(post).join(''):c.projects.filter(p=>kind!=='cwb'||p.slug==='crowns-will-break').map(p=>`<section class="info stack entry17"><h3>${e(p.title)}</h3><div class="row"><span class="badge">${stages17[p.stage]}</span><small>${date17(p.release_date)}</small></div><p>${e(p.description)}</p>${posts.filter(t=>t.slug===p.slug).map(post).join('')}</section>`).join('')
+  if(kind==='projects'&&!c.projects.length)return;
+  root.innerHTML=kind==='news'?posts.map(post).join(''):c.projects.filter(p=>kind!=='cwb'||p.slug==='crowns-will-break').map(p=>`<section class="info stack entry17"><h3>${e(p.title)}</h3><div class="row"><span class="badge">${stages17[p.stage]}</span><small>${date17(p.release_date)}</small></div><p>${e(p.description)}</p>${kind==='projects'&&p.slug==='crowns-will-break'?'<button class="btn fit" data-act="cwb">О проекте</button>':''}${posts.filter(t=>t.slug===p.slug).map(post).join('')}</section>`).join('')
  }catch{if(kind==='admin')root.textContent='Не удалось открыть редактор. Проверьте подключение и миграцию 017.'}
 }
 function mount17(){
@@ -4389,6 +4906,16 @@ function mount17(){
 
 function route6(){
  mount17();
+ if(route==='faq')bindFAQ18()
+ const form18=$('#activate')
+ if(form18){
+  const part=form18.querySelector('[data-claim18]')
+  form18.elements.code.oninput=()=>{
+   part.replaceChildren();part.hidden=true;delete part.dataset.code
+   form18.querySelector('button').textContent=/^NV18-/i.test(form18.elements.code.value.trim())?'Посмотреть условия':'Активировать'
+   feedback(form18.querySelector('.status'),'')
+  }
+ }
  if(route==='account'&&user&&profile&&!profile.blocked){
  if(section==='staff')bindTeam();
  if(section==='launcher'&&canPreview())bindReleases();
@@ -4399,10 +4926,10 @@ function route6(){
  if(['desk','help'].includes(section))tickets6()
  if(section==='inbox'&&canPreview())applications15()
  if(section==='content'&&canPreview())content15()
- if(section==='codes'&&canPreview()){keyPanel15();$('#copyKeys15').onclick=()=>copyText($('#keys15').elements.result.value,$('#copyKeys15'))}
+ if(section==='codes'&&canPreview())keyPanel15()
  }
 
- if((route==='help'||route==='faq')&&user&&profile&&!profile.blocked)tickets6()
+ if(route==='help'&&user&&profile&&!profile.blocked)tickets6()
  if(route==='plans')prices6();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){prices6();refreshHistory();sync6()}});
@@ -4417,12 +4944,12 @@ function render(){
  if(section==='buy'&&parts[2])selectedDays=byDays(parts[2]).days;
  if(lastPath!==location.hash){authMode=parts[1]==='register'?'register':'login';newsCount=6;lastPath=location.hash}
  if(dialog.open)dialog.close();setMenu(false);
- $$('#nav a,#accountLink,#give12').forEach(a=>{if(a.hash==='#/'+(route==='faq'?'help':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $$('#nav a,#accountLink,#give12').forEach(a=>{if(a.hash==='#/'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title=route?titles[route]+' — Novaria Studio':'Novaria Studio (Новариа) — независимая студия разработки игр';
- main.innerHTML=({'':home,projects,news,help:faq,support,plans,team,faq,account})[route]();
+ main.innerHTML=({'':home,projects,news,help:help18,support,plans,team,faq,account})[route]();
  decorate(main);
  clockMail11();if($('#resend11'))$('#resend11').onclick=resendMail11;
- if(route==='news'||route==='projects')loadContent();
+ if(route==='news')loadContent();
  if(route==='support')loadGoal();route6();
 }
 document.addEventListener('click',a=>{
@@ -4435,10 +4962,10 @@ document.addEventListener('click',a=>{
  if(n){$('#sum').value=n;recalc();return}
  switch(act){
  case 'cancelOrder':confirmOrderCancel11(t.dataset.order);break;
- case 'versions':modal('История версий','<div id="releases11">'+historyMarkup()+'</div>');refreshHistory();break;
+
  case 'about':$('#about').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});break;
- case 'pulse':pulse();break;
- case 'magic':particleBoost=performance.now()+3600;dialog.close();notify('Ядро откликнулось');break;
+
+
  case 'cwb':cwb();break;
  case 'article':article(+idx);break;
  case 'apply':apply(+idx);break;
