@@ -926,6 +926,59 @@ footer .smallFoot{flex-wrap:wrap;row-gap:7px}
  .articleMeta19{gap:9px}
 }
 </style>
+<style>
+
+/* Один шаблон для начальной карточки и загруженного каталога. */
+#catalog17.projects20{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,2.4vw,36px);margin-top:0}
+.projects20 .project20{
+ min-width:0;gap:18px;isolation:isolate;justify-content:center;overflow-wrap:anywhere;
+ background:radial-gradient(ellipse at 82% 50%,rgba(var(--a),.21),transparent 44%),
+ linear-gradient(113deg,#19142bf5,#110d23f0 54%,#17102cce);
+ border:1px solid rgba(var(--a),.4);border-radius:var(--radius);
+ box-shadow:inset 0 1px 0 #ffffff0f,0 16px 42px #05031040
+}
+.project20 .sig{display:grid;place-items:center;pointer-events:none}
+.project20 .sig::after,.project20 .sig::before{
+ content:"";position:absolute;inset:auto;z-index:-1;pointer-events:none;border-radius:50%;
+ border:1px solid rgba(var(--a),.34);width:139%;height:62%;transform:rotate(-26deg);
+ background:transparent
+}
+.project20 .sig::before{
+ width:123%;height:114%;transform:rotate(22deg);border-color:#ffffff17;
+ background:radial-gradient(ellipse,rgba(var(--a),.19),transparent 68%)
+}
+.project20 .sig svg{width:84%;height:84%}
+.project20 h2{margin:0;line-height:1.13;text-wrap:balance}
+.project20 .brief20{max-width:62ch;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.65}
+.status20 .badge{gap:8px;line-height:1.35}
+.status20 .badge i{width:7px;height:7px;background:var(--accent);box-shadow:0 0 10px var(--accent);border-radius:50%}
+.project20[data-stage=available] .badge i{background:#80e7b5;box-shadow:0 0 10px #80e7b588}
+.project20 .links20{gap:12px;margin-top:8px}
+.project20 .update20,.status20 .release20{font-size:.87rem;color:#d4cce6}
+.project20 .update20{padding-top:13px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#dialog[data-view=project20]{width:min(820px,94vw);max-height:90dvh;overflow-y:auto}
+.projectInfo20>.entry17{padding:20px}
+.projectInfo20 p{line-height:1.7;overflow-wrap:anywhere}
+@media(min-width:1120px){
+ #catalog17.projects20:has(>.project20:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .projects20 .project20:not(:only-child){
+  justify-content:flex-start;padding:clamp(32px,3vw,46px) clamp(24px,2.4vw,36px) 28px;gap:16px
+ }
+ .projects20 .project20:not(:only-child) .sig{
+  position:relative;inset:auto;width:96px;height:96px;margin:6px 12px 12px
+ }
+ .projects20 .project20:not(:only-child) h2{font-size:clamp(1.6rem,2.45vw,2.45rem)}
+ .projects20 .project20:not(:only-child) .brief20{font-size:1rem}
+ .projects20 .project20:not(:only-child) .links20{margin-top:auto;padding-top:10px}
+}
+@media(max-width:800px){
+ .projects20 .project20{padding:30px 22px;gap:15px;min-height:auto}
+ .projects20 .project20 .sig{position:relative;inset:auto;width:96px;height:96px;margin:12px auto}
+ .projects20 .project20 .links20 .btn{flex:1 1 133px;padding:12px 14px}
+ .projectInfo20>.row .btn{flex:auto}
+}
+
+</style>
 </head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
@@ -1492,7 +1545,7 @@ document.addEventListener('click',ev=>{
 },true);
 function auditPanel11(orders){
  const list=orders?[['','Все заказы'],['paid','Оплачены'],['pending','Ожидают оплаты'],['cancelled','Отменены']]:[['','Все'],['login','Входы'],['roles','Роли и доступ'],['keys','Ключи'],['applications','Заявки'],['security','Подозрительная активность']];
- return `<p class="small">${orders?'Оплату подтверждает платёжный сервис.':'Действие · кто → над кем · время по Москве. Нажмите ник для досье. Входы хранятся 90 дней, другие события — 365. Сигнал браузера требует проверки.'}</p>
+ return `<p class="small">${orders?'Доступ открывается, когда заказ получает статус «Оплачен».':'Действие · кто → над кем · время по Москве. Нажмите ник для досье. Входы хранятся 90 дней, другие события — 365. Сигнал браузера требует проверки.'}</p>
  ${orders?'':'<input id="auditTerm15" placeholder="Ник игрока или сотрудника" aria-label="Поиск по журналу" type="search">'}<div class="row" id="filters11">${list.map(([v,label])=>`<button class="choice" data-kind="${v}" aria-pressed="${!v}">${label}</button>`).join('')}<button class="textlink" id="refresh11">Обновить</button></div>
  <div id="rows11" aria-live="polite"></div><button hidden id="more11" class="btn fit">Показать ещё</button>`
 }
@@ -1557,8 +1610,77 @@ const kinds={roadmap:'Разработка',announcement:'Объявление',
 const roleWeight=Object.freeze({creator:100,co_owner:90,curator:85,admin:80,moderator:50,media:30,art:30,tester:30,player:10});
 const roles={creator:'Создатель',co_owner:'Совладелец',curator:'Куратор',admin:'Администратор',moderator:'Модератор',media:'Медиа',art:'Контент / 3D',tester:'Тестер',player:'Игрок'};
 const channels={public:'Публичный релиз',early:'Ранний релиз (Медиа и Контент)',test:'Закрытый тест',private:'Скрытый черновик',player:'Публичный релиз',tester:'Закрытый тест',admin:'Скрытый черновик'};
-const flagship=`<article class="panel banner stack">${emblem("crown")}<span class="badge">Проект студии</span><h2>Crowns Will Break</h2><p>Средневековый мир, в котором жители сами создают поселения. Наблюдай за ростом городов, знакомься с их обитателями и решай, чью сторону занять.</p><div class="row"><button class="btn primary" data-act="cwb">${icon('castle')}О проекте</button><a class="btn" href="#/news">Новости</a></div></article>`;
-function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Проект Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p><div id="cwb17" class="stack"></div><a class="btn primary" href="#/account">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a>`);catalog17($('#cwb17'),'cwb')}
+
+const flagship20={
+ slug:'crowns-will-break',title:'Crowns Will Break',stage:'development',release_date:null,
+ description:'Средневековый мир, в котором жители сами создают поселения. Наблюдай за ростом городов, знакомься с их обитателями и решай, чью сторону занять.'
+}
+const projectDetails20={
+ development:'Команда работает над проектом. За ходом разработки можно следить в новостях.',
+ test:'Проект проходит закрытое тестирование.',
+ soon:'Проект готовится к выходу. Подробности появятся в новостях студии.',
+ maintenance:'Сейчас идут технические работы.',
+ available:'Проект уже доступен. Проверь свой доступ в профиле.'
+}
+function projectMark20(slug){
+ if(slug===flagship20.slug)return 'crown'
+ const hash=Array.from(slug).reduce((n,c)=>(n*31+c.codePointAt(0))>>>0,0)
+ return ['gem','castle','cpu','art','shield'][hash%5]
+}
+function projectStatus20(p){
+ const release=p.release_date?`<span class="release20">${p.stage==='available'?'Дата выхода':'Планируемый выход'} · ${e(date17(p.release_date))}</span>`:''
+ return `<div class="row status20"><span class="badge"><i aria-hidden="true"></i>${e(stages17[p.stage]||'Проект студии')}</span>${release}</div>`
+}
+function projectDescription20(p){
+ return (p.description||'').trim()||(p.slug===flagship20.slug?flagship20.description:projectDetails20[p.stage]||'Проект Novaria Studio')
+}
+function projectCard20(p,updates){
+ const brief=projectDescription20(p)
+ return `<article class="panel banner stack project20" data-stage="${e(p.stage)}">
+ ${emblem(projectMark20(p.slug))}
+ ${projectStatus20(p)}
+ <h2>${e(p.title)}</h2>
+ <p class="brief20">${e(brief)}</p>
+ <div class="row links20">
+ <button class="btn primary" type="button" data-act="project20" data-slug="${e(p.slug)}" aria-label="О проекте ${e(p.title)}">${icon('book')}О проекте</button>
+ <a class="btn" href="#/news">Новости</a>
+ </div>
+ ${updates.length?`<small class="update20">${e(postStages17[updates[0].stage])} · ${e(updates[0].version)} · ${e(updates[0].title)}</small>`:''}
+ </article>`
+}
+function updateCard20(t,projectName){
+ return `<article class="panel stack entry17"><div class="row between"><span class="badge">${e(postStages17[t.stage])} · ${e(t.version)}</span><small>${projectName?e(projectName)+' · ':''}${e(date17(t.release_date))}</small></div><h3>${e(t.title)}</h3><p>${e(t.features)}</p>${t.changes?`<details><summary>Список изменений</summary><p>${e(t.changes)}</p></details>`:''}</article>`
+}
+function showProject20(slug){
+ const card=$('#catalog17')
+ if(!card||route!=='projects')return
+ const item=card.catalog20?.get(slug)||(slug===flagship20.slug?{project:flagship20,updates:[]}:null)
+ if(!item)return
+ const {project:p,updates}=item
+ const lore=p.slug===flagship20.slug?'<p>Проект Novaria Studio для Minecraft 1.20.1 на Forge. В основе симуляции поселений — наш мод Medieval Evolution.</p><p>Строители учитывают рельеф, лесорубы добывают брёвна, а жители делят рабочие места. Автономное развитие поселений ещё проходит отладку.</p>':''
+ modal(p.title,`<div class="stack projectInfo20">
+ ${projectStatus20(p)}
+ <p class="newsText">${e(projectDescription20(p))}</p>${lore}
+ <div class="row"><a class="btn primary" href="#/account/profile">${icon('user')}${user?'Мой доступ':'Войти и проверить доступ'}</a><a class="btn" href="#/news">Новости</a></div>
+ ${updates.length?'<h3>Обновления проекта</h3>'+updates.map(t=>updateCard20(t,'')).join(''):''}
+ </div>`,'project20')
+}
+function fillProjects20(root,projects,posts){
+ if(!projects.length)return
+ const entries=new Map()
+ for(const p of projects){
+  if(!p?.slug||!p.title)continue
+  entries.set(p.slug,{project:p,updates:[]})
+ }
+ if(!entries.size)return
+ for(const post of posts)entries.get(post.slug)?.updates.push(post)
+ const markup=Array.from(entries.values(),({project,updates})=>projectCard20(project,updates)).join('')
+ root.catalog20=entries
+ root.innerHTML=markup
+ decorate(root)
+}
+
+
 let displayedNews=[],newsCount=6;
 function newsCards(list){
  displayedNews=list;
@@ -1610,7 +1732,7 @@ async function loadContent(){
 
 
 
-function projects(){return page('Проекты','Игры и технологии Novaria Studio.', '<div class="stack spaced" id="catalog17">'+flagship+'</div>')}
+function projects(){return page('Проекты','Игры и технологии Novaria Studio.', '<div class="projects20" id="catalog17">'+projectCard20(flagship20,[])+'</div>')}
 function news(){return page('Новости','', '<div class="stack" id="catalog17"></div><div id="feed" class="stack">Загрузка…</div>')}
 
 function article(i){
@@ -2113,7 +2235,7 @@ const topics18=[
  ['Как получить доступ по коду автора?','Открой «Тарифы» → «Активировать ключ». Введи код и посмотри условия. Если нужно выполнить задание, отправь подтверждение через форму. Введи тот же код повторно, чтобы узнать результат проверки.'],
  ['Ключ не сработал. Что проверить?','Проверь, с какого аккаунта ты вошёл, и скопируй код без пробелов. У раздачи может закончиться срок или лимит. Если вопрос остался, укажи название проекта и текст ошибки в обращении. Сам ключ не присылай.'],
  ['Донат через CloudTips открывает доступ?','Нет. Это добровольная поддержка студии. Покупки и выдача доступа оформляются отдельно.'],
- ['Что делать, если оплата прошла, а доступ не появился?','Открой «Тарифы» → «Мои заказы» и обнови статус заказа. Если он не изменился, обратись в поддержку с номером заказа и временем оплаты. Не плати второй раз и не отправляй реквизиты карты.']]]
+ ['Что делать, если оплата прошла, а доступ не появился?','Открой «Тарифы» → «Мои заказы» и нажми «Обновить заказ». Доступ открывается при статусе «Оплачен». Если деньги списаны, а доступа нет, отправь в поддержку номер заказа и время оплаты. Не плати второй раз и не отправляй реквизиты карты.']]]
 ]
 function faq(){
  return page('Частые вопросы','Выбери тему или найди ответ по словам.',`<div class="faq stack">
@@ -2496,7 +2618,11 @@ function tabContent(){
  if(section==='launcher'&&canPreview())return releasesPanel();
  if(['audit','purchases'].includes(section)&&canPreview())return auditPanel11(section==='purchases');
  if(section==="events"&&canPreview())return eventPanel()+editor6();
- if(section==='achievements')return '<div id="badges6">'+badgeView()+'</div><h3>Коллекция наград</h3><div id="collection6">'+collection6()+'</div>';
+ if(section==='achievements'){
+  const collection='<div id="collection6">'+collection6()+'</div>';
+  if(location.hash==='#/account/achievements/collection')return '<div class="row between"><h3>Коллекция наград</h3><a class="textlink" href="#/account/achievements">Все достижения</a></div>'+collection;
+  return '<div id="badges6">'+badgeView()+'</div><h3>Коллекция наград</h3>'+collection;
+ }
  if(section==='help')return help6();
  if(section==='inbox'&&canPreview())return '<div id="apps15" class="stack"></div>';
  if(section==='content'&&canPreview())return '<div id="content15" class="stack">Загрузка…</div>';
@@ -2525,9 +2651,9 @@ function tabContent(){
  const msg=o?mail('Заказ Crowns Will Break '+o.id,'Здравствуйте! Прошу прислать ссылку на оплату заказа '+o.id+' на '+duration(o.days)+'. Сумма '+rub(o.amount)+'.'):'';
  return `<h3>Crowns Will Break</h3><div class="choices">${STUDIO.plans.map(t=>`<a class="choice ${t.days===selectedDays?'active':''}" href="#/account/buy/${t.days}">${duration(t.days)}</a>`).join('')}</div>
  ${o?`<div class="money">${rub(o.amount)}</div>${o.amount!==offer(p).amount?"<p>Для этого заказа сохранена исходная сумма. Чтобы оформить по новой цене, отмени неоплаченный заказ и создай новый.</p>":""}`:sim?'<small>Предпросмотр · '+e(EVENTS[active])+'</small>'+cost(p,true)+'<p>Текущая цена заказа по календарю — '+rub(offer(p).amount)+'. Для оформления верни режим «По календарю».</p>':cost(p)}
- ${o?`<p>Номер заказа</p><small>${e(o.id)}</small><p>Доступ начнётся после подтверждения оплаты студией. Если ты уже оплатил заказ, обнови статус в профиле.</p>
+ ${o?`<p>Номер заказа</p><small>${e(o.id)}</small><p>Доступ откроется, когда заказ получит статус «Оплачен». Если деньги уже списаны, нажми «Обновить заказ». Не оплачивай его повторно.</p>
  ${url?`<a href="${e(url)}" class="btn primary" target="_blank" rel="noopener">Оплатить ${rub(o.amount)}</a>`:`<p>Ссылка на оплату ещё не выдана. Запроси её у студии по почте.</p><a class="btn primary" href="${e(msg)}">${icon('mail')}Запросить ссылку</a>`}
- <button class="textlink fit" data-act="reload">Обновить заказ</button>${orderActions11(o,false)}`:sim?'<a class="btn fit" href="#/account/events">К сезонным событиям</a>':`<p>Заказ без автоматического списания. Ссылку на оплату выдаёт студия. После подтверждения платежа срок добавится к твоему доступу.</p><form class="stack" id="orderForm"><button class="btn primary">Оформить заказ на ${duration(p.days)}</button>${statusBox}</form>`}
+ <button class="textlink fit" data-act="reload">Обновить заказ</button>${orderActions11(o,false)}`:sim?'<a class="btn fit" href="#/account/events">К сезонным событиям</a>':`<p>При оформлении заказа деньги не списываются. Оплата проходит по ссылке. Когда заказ получит статус «Оплачен», оплаченные дни добавятся к сроку доступа.</p><form class="stack" id="orderForm"><button class="btn primary">Оформить заказ на ${duration(p.days)}</button>${statusBox}</form>`}
  ${orders.length?'<h3>Заказы</h3>'+orders.filter(entry=>entry.id!==o?.id).map(o=>`<div class="info"><b>${duration(o.days)} · ${rub(o.amount)}</b><p class="small">${e(time(o.created_at))} · ${e(({pending:'Ожидает оплаты',paid:'Оплачен',cancelled:'Отменён'})[o.status])}</p>${orderActions11(o)}</div>`).join(''):''}
  `;
  }
@@ -4446,7 +4572,7 @@ function huntDetails(){
  ${remote&&(guest&~bits)?'<button class="btn primary" data-six="transfer">Добавить находки гостя в мой профиль</button>':''}
  ${!remote&&!preview?'<p>Находки сохранены в этом браузере. Войди до конца апреля и нажми на счётчик, чтобы перенести их в профиль.</p><a class="btn primary" href="#/account">Войти в кабинет</a>':''}
  ${count===10?'<button class="btn" data-six="bonus">Забрать обои 4K</button>':''}
- ${remote?'<a class="textlink" href="#/account/profile">Открыть коллекцию</a>':''}${statusBox}`);
+ ${remote?'<a class="textlink" href="#/account/achievements/collection">Открыть коллекцию</a>':''}${statusBox}`);
 }
 async function importGuest6(btn){
  const s=huntData(),uid=user?.id;if(!s.remote||huntBusy)return;
@@ -5078,10 +5204,11 @@ async function catalog17(root,kind,slug,id){
 
 
 
-  const posts=c.posts.filter(t=>t.stage!=='draft')
-  const post=t=>`<article class="panel stack entry17"><div class="row between"><span class="badge">${postStages17[t.stage]} · ${e(t.version)}</span><small>${e(c.projects.find(p=>p.slug===t.slug)?.title)} · ${date17(t.release_date)}</small></div><h3>${e(t.title)}</h3><p>${e(t.features)}</p><details><summary>Список изменений</summary><p>${e(t.changes)}</p></details></article>`
-  if(kind==='projects'&&!c.projects.length)return;
-  root.innerHTML=kind==='news'?posts.map(post).join(''):c.projects.filter(p=>kind!=='cwb'||p.slug==='crowns-will-break').map(p=>`<section class="info stack entry17"><h3>${e(p.title)}</h3><div class="row"><span class="badge">${stages17[p.stage]}</span><small>${date17(p.release_date)}</small></div><p>${e(p.description)}</p>${kind==='projects'&&p.slug==='crowns-will-break'?'<button class="btn fit" data-act="cwb">О проекте</button>':''}${posts.filter(t=>t.slug===p.slug).map(post).join('')}</section>`).join('')
+  const posts=(c.posts||[]).filter(t=>t.stage!=='draft')
+  const projects=c.projects||[]
+  if(kind==='projects'){fillProjects20(root,projects,posts);return}
+  if(kind==='news')root.innerHTML=posts.map(t=>updateCard20(t,projects.find(p=>p.slug===t.slug)?.title)).join('')
+
  }catch{if(kind==='admin')root.textContent='Не удалось открыть редактор. Проверьте подключение и миграцию 017.'}
 }
 function mount17(){
@@ -5154,7 +5281,7 @@ document.addEventListener('click',a=>{
  case 'about':$('#about').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});break;
 
 
- case 'cwb':cwb();break;
+ case 'project20':showProject20(t.dataset.slug);break;
  case 'article':article(+idx);break;
  case 'apply':apply(+idx);break;
  case 'retry':loadContent();break;
