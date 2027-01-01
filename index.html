@@ -1260,7 +1260,7 @@ function manage15(id,p,extra={},focus='',grants=[]){
 
 const releaseBase='https://github.com/'+STUDIO.repo+'/releases';
 let installer=releaseBase+'/latest/download/'+encodeURIComponent(STUDIO.installer), releaseMeta='';
-const bucket11='novaria-installers',chunk11=6*1024*1024;
+const bucket11='novaria-installer-parts',chunk11=6*1024*1024;
 const mb11=size=>(size/1048576).toLocaleString('ru-RU',{maximumFractionDigits:2})+' МБ';
 let history11=[],releaseSeq=0,publishing11=false;
 function validLink11(link){
@@ -1295,8 +1295,8 @@ function releasesPanel(){
  return `<form id="publish11" class="stack">
  <label class="drop11">${icon('down')}<strong>Перетащи сюда установщик .exe</strong>
  <span class="choice">Выбрать файл Novaria Launcher Setup.exe</span>
- <input type="file" accept=".exe" aria-label="Выбрать установщик"><small id="picked11">Файл не выбран</small></label>
- <label>Версия<input name="version" placeholder="0.3.4-alpha" required maxlength="64" autocomplete="off"></label>
+ <input type="file" accept=".exe" aria-label="Выбрать установщик"><small id="picked11">Файл не выбран</small></label><small>До 600 МБ. Установщик передаётся частями по 6 МБ. Игрок скачивает один файл.</small>
+ <label>Версия<input name="version" placeholder="0.3.5" required maxlength="64" autocomplete="off"></label>
  <label>Что нового (список изменений)<textarea name="notes" rows="5" required maxlength="4000" placeholder="Каждое изменение с новой строки"></textarea></label>
  <progress hidden max="100" value="0" aria-label="Загрузка установщика"></progress>${statusBox}
  <button class="btn primary" ${publishing11?'disabled':''}>Опубликовать обновление</button></form>
@@ -1309,37 +1309,52 @@ async function verifyInstaller(file){
  const pe=new DataView(await file.slice(pos,pos+24).arrayBuffer());
  if(pe.getUint32(0,true)!==0x4550||!(pe.getUint16(22,true)&2)||(pe.getUint16(22,true)&8192))throw Error('file')
 }
+
+async function sha22(blob){
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('')
+}
 async function upload11(file,uid,id,progress){
- const path=uid+'/'+id+'/Novaria-Launcher-Setup.exe';
- const project=new URL(SUPABASE_PROJECT_URL),origin=project.origin.replace('.supabase.co','.storage.supabase.co');
- const endpoint=origin+'/storage/v1/upload/resumable';
- async function send(url,method,headers={},body){
-  const session=(await request(db.auth.getSession())).session;
-  if(!session||session.user.id!==uid||user?.id!==uid||!canPreview())throw Error('access');
-  const r=await fetch(url,{method,headers:{authorization:'Bearer '+session.access_token,apikey:SUPABASE_ANON_KEY,'Tus-Resumable':'1.0.0',...headers},body,redirect:'error',signal:AbortSignal.timeout(120000)});
-  if(!r.ok)throw Error(String(r.status));return r
- }
- const meta=Object.entries({bucketName:bucket11,objectName:path,contentType:'application/octet-stream',cacheControl:'31536000'}).map(([k,v])=>k+' '+btoa(v)).join(',');
- const created=await send(endpoint,'POST',{'Upload-Length':String(file.size),'Upload-Metadata':meta});
- const location=created.headers.get('Location');if(!location)throw Error('location');
- const link=new URL(location,endpoint);
- if(![origin,project.origin].includes(link.origin)||!link.pathname.startsWith('/storage/v1/upload/resumable/'))throw Error('location');
- let offset=0,retries=0;
- while(offset<file.size){
-  try{
-   const end=Math.min(offset+chunk11,file.size);
-   const res=await send(link.href,'PATCH',{'Upload-Offset':String(offset),'Content-Type':'application/offset+octet-stream'},file.slice(offset,end));
-   if(Number(res.headers.get('Upload-Offset'))!==end)throw Error('offset');
-   offset=end;retries=0
-  }catch(err){
-   if(['access','401','403','413','400'].includes(err.message)||++retries>3)throw err;
-   await new Promise(resolve=>setTimeout(resolve,750*retries));
-   const res=await send(link.href,'HEAD'),next=Number(res.headers.get('Upload-Offset'));
-   if(!Number.isSafeInteger(next)||next<offset||next>file.size)throw err;offset=next
+ const count=Math.ceil(file.size/chunk11)
+ if(file.size<1048576||count>100)throw Error('limit')
+ const endpoint=SUPABASE_PROJECT_URL+'/functions/v1/launcher-download/ready'
+ const ready=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(15000)})
+ if(ready.status!==204)throw Error('deploy')
+ const store=db.storage.from(bucket11),paths=[],parts=[]
+ try{
+  progress(0,'Считаем SHA-256 установщика…')
+  const sha256=await sha22(file)
+  for(let i=0;i<count;i++){
+   if(!canPreview()||user?.id!==uid)throw Error('access')
+   const path=uid+'/'+id+'/'+String(i).padStart(3,'0')+'.bin'
+   const part=file.slice(i*chunk11,(i+1)*chunk11,'application/octet-stream')
+   const hash=await sha22(part)
+   paths.push(path)
+   progress(Math.floor(98*i/count),'Часть '+(i+1)+' из '+count+' · загрузка и проверка')
+   for(let retry=0;;retry++){
+    try{
+     const {error}=await store.upload(path,part,{contentType:'application/octet-stream',upsert:false})
+     if(error&&Number(error.statusCode||error.status)!==409)throw error
+     const {data,error:err}=await store.download(path)
+     if(err)throw err
+     if(!data||data.size!==part.size||await sha22(data)!==hash)throw Error('integrity')
+     break
+    }catch(err){
+     const status=Number(err.statusCode||err.status)
+     if([400,401,403,413].includes(status))throw Error(String(status))
+     if(retry>=2||err.message==='integrity')throw err
+     await new Promise(resolve=>setTimeout(resolve,900*(retry+1)))
+    }
+   }
+   parts.push(hash)
   }
-  progress(Math.floor(100*offset/file.size))
+  return {id,sha256,parts,size:file.size}
+ }catch(err){
+  if(paths.length)await store.remove(paths).catch(()=>{})
+  throw err
  }
 }
+
+
 function bindReleases(){
  const f=$('#publish11');if(!f||!canPreview())return;
  const drop=f.querySelector('.drop11'),pick=f.querySelector('[type=file]'),btn=f.querySelector('button'),bar=f.querySelector('progress'),msg=f.querySelector('.status');
@@ -1357,25 +1372,29 @@ function bindReleases(){
  f.onsubmit=async ev=>{
   ev.preventDefault();if(!canPreview()||publishing11)return;
   const uid=user.id,version=f.elements.version.value.trim(),notes=f.elements.notes.value.trim();
-  if(!/^\d+\.\d+\.\d+(?:-\w+(?:\.\w+)*)?$/.test(version)||!notes)return feedback(msg,'Укажи версию вида 0.3.4-alpha и список изменений.',true);
+  if(!/^\d+\.\d+\.\d+(?:-\w+(?:\.\w+)*)?$/.test(version)||!notes)return feedback(msg,'Укажи версию вида 0.3.5 и список изменений.',true);
   if(history11.some(r=>r.version.toLowerCase()===version.toLowerCase()))return feedback(msg,'Эта версия уже опубликована.',true);
   publishing11=true;for(const el of f.elements)el.disabled=true;
   try{
    await verifyInstaller(file);
-   if(!await hasRpc13('studio_publish_launcher'))throw Error('contract');
-  if(!upload){
-    const id=crypto.randomUUID();bar.hidden=false;bar.value=0;feedback(msg,'Загружаем установщик…');
-    await upload11(file,uid,id,pct=>{bar.value=pct;feedback(msg,'Загружено '+pct+'%')});upload=id
+   if(!upload){
+    bar.hidden=false;bar.value=0;
+    upload=await upload11(file,uid,crypto.randomUUID(),(pct,text)=>{bar.value=pct;feedback(msg,text+' · '+pct+'%')})
    }
    if(!canPreview()||user.id!==uid)throw Error('access');
-   feedback(msg,'Проверяем размер и публикуем…');
-   const list=await rpc6('publish_launcher',{p_upload:upload,p_version:version,p_notes:notes,p_size:file.size});
-   ++releaseSeq;if(!applyHistory(list)||!history11.some(r=>r.version===version))throw Error('publish');
+   bar.value=99;feedback(msg,'Публикуем проверенный установщик…');
+   const list=await request(db.rpc('studio_publish22',{d:{...upload,version,notes}}));
+   ++releaseSeq;if(!applyHistory(list)||!history11.some(r=>r.version===version&&r.active))throw Error('publish');
    f.reset();file=null;upload=null;bar.hidden=true;f.querySelector('small').textContent='Файл не выбран';
    feedback(msg,'Опубликована версия '+version);notify('Лаунчер '+version+' опубликован');priceChannel?.postMessage('releases')
   }catch(err){
    const reason=err.code==='23505'?'Эта версия уже опубликована.':err.code==='42501'||['403','access','401'].includes(err.message)?'Проверь права администратора и авторизацию.':
-    err.message==='contract'?'Публикация недоступна. Проверьте отчёт миграции 013.':err.message==='file'?'Выбери установщик Windows в формате .exe.':err.message==='413'?'Установщик превышает лимит файла Supabase Storage.':'Публикация не подтверждена. Проверь сеть, лимит Storage и миграцию 011.';
+    err.message==='file'?'Выбери установщик Windows в формате .exe.':
+    err.message==='deploy'||err.code==='PGRST202'?'Проверьте миграцию 019 и функцию launcher-download.':
+    err.message==='limit'?'Размер установщика должен быть от 1 до 600 МБ.':
+    err.message==='integrity'?'Контрольная сумма части не совпала. Повторите загрузку.':
+    err.message==='413'?'Хранилище не приняло часть 6 МБ. Проверьте лимит объекта и свободное место.':
+    err.code==='P0001'?err.message:'Публикация не подтверждена. Проверьте историю релизов перед повтором.';
    feedback(msg,reason,true);if(!f.isConnected)notify(reason);refreshHistory()
   }finally{publishing11=false;for(const el of f.elements)el.disabled=false;const b=$('#publish11 button');if(b)b.disabled=false}
  };
