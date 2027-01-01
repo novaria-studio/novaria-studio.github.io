@@ -826,6 +826,106 @@ footer .smallFoot{flex-wrap:wrap;row-gap:7px}
 @media(min-width:1000px){.admin18 .tabs{position:sticky;top:96px;align-self:start;max-height:calc(100dvh - 112px);overflow-y:auto;scrollbar-width:thin}}
 
 </style>
+<style>
+/* Личный кабинет и одна панель управления */
+.account .tabs .return19{margin-top:5px;border-top:1px solid var(--line);border-radius:0 0 11px 11px;padding-top:12px;color:var(--lilac)}
+.account:not(.admin18) .tabs .choice{padding:12px 13px;font-size:.94rem}
+.shop19{max-width:860px;margin-inline:auto}
+.shopLinks19{margin:0 0 22px;gap:8px;flex-wrap:wrap}
+.shopLinks19 a.choice{font-size:.9rem;min-height:40px;padding:8px 14px}
+.shopLinks19 a[aria-current=page]{border-color:var(--accent);background:rgba(var(--a),.16)}
+#catalog17:has(.entry17)+#feed .emptyNews19{display:none}
+.emptyNews19{margin:36px 0;color:var(--muted)}
+/* Отдельные размеры для досье и чтения. Остальные диалоги не меняются. */
+#dialog:is([data-view="article"],[data-view="quick"],[data-view="dossier"]){
+ padding:0;max-width:96vw;max-height:92dvh;overflow:hidden;border:1px solid #cba7ff47;
+ background:radial-gradient(ellipse at 86% 0%,rgba(var(--a),.13),transparent 65%),#110e21;
+ box-shadow:0 30px 110px #03010ada,0 0 75px rgba(var(--a),.09);
+}
+#dialog:is([data-view="article"],[data-view="quick"],[data-view="dossier"]) .close{z-index:5;right:18px;top:17px;background:#17112dea;box-shadow:0 0 12px #100c24a1}
+#dialog:is([data-view="article"],[data-view="quick"],[data-view="dossier"]) #inside{
+ max-height:calc(92dvh - 2px);overflow-y:auto;overscroll-behavior:contain;display:block;
+ padding:clamp(20px,3vw,34px);scrollbar-width:thin;scrollbar-color:#77638c transparent
+}
+#dialog[data-view="dossier"]{width:min(1080px,94vw)}
+#dialog[data-view="quick"]{width:min(640px,94vw)}
+#dialog:is([data-view="dossier"],[data-view="quick"]) #modalTitle{font-size:clamp(1.13rem,2vw,1.56rem);margin-bottom:19px;padding-right:44px}
+#dossier11{gap:16px}
+#dossier11 .identity19{display:flex;align-items:center;gap:14px;min-width:0}
+#dossier11 .identity19>div:last-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+#dossier11 .identity19 h3{margin:0;font:700 1.12rem Body,sans-serif;overflow-wrap:anywhere}
+#dossier11 .avatar{width:44px;height:44px;font-size:1.04rem;flex-shrink:0}
+.summary19{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:1px;border-radius:14px;background:#d6bfff1f;overflow:hidden;border:1px solid #d6bfff0a}
+.summary19>div{background:#1b152d;display:grid;gap:6px;align-content:start;padding:13px 15px}
+.summary19 small,.grants19{color:var(--muted);font-size:.8rem}
+.summary19 b{line-height:1.4;font-size:.93rem}
+.summary19 .blocked19{color:#ffa3b2}
+.summary19 .available19{color:#92e0c3}
+.grants19{margin-top:-7px;gap:6px 16px}
+.dossierSwitch19{border-bottom:1px solid var(--line);gap:10px;padding-bottom:12px}
+.dossierSwitch19 .choice{padding:8px 13px;min-height:36px;font-size:.86rem}
+#actions15.manageWide19{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:12px 18px;grid-template-areas:"rank locks" "access locks" "extra extra" "message message"}
+#actions15.manageWide19>.rank19{grid-area:rank}
+#actions15.manageWide19>.license19{grid-area:access}
+#actions15.manageWide19>.extra19{grid-area:extra}
+#actions15.manageWide19>.locks19{grid-area:locks;align-self:stretch}
+#actions15.manageWide19>.status{grid-area:message}
+#dossier11 #actions15.manageWide19>:is(.rank19,.license19,.extra19,.locks19){
+ background:#c5abff08;border:1px solid var(--line);border-radius:15px;padding:15px 17px;margin:0;min-width:0
+}
+#actions15 :is(button,input,select,textarea){min-height:38px}
+#actions15 :is(.row,.stack){gap:10px}
+#actions15 .row>label{flex:2 1 152px;min-width:0}
+#actions15 .row>button{flex:1 1 126px}
+#actions15 small{color:var(--muted);line-height:1.55}
+#actions15 .extra19>.stack{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:9px}
+#actions15 .extra19 label{grid-row:span 2}
+#actions15 .extra19 button[data-change=note]{grid-column:1;grid-row:3}
+#actions15 .locks19>.stack{margin-top:9px;gap:13px}
+#actions15 .locks19 input{margin-top:3px}
+#actions15 .locks19 .danger10{background:#ff61700a;border-color:#ff849133}
+#actions15 .status:empty{display:none}
+.awards19{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.awards19>.info{display:flex;align-items:center;gap:9px}
+/* Чтение публикаций */
+#dialog[data-view="article"]{width:min(910px,94vw);background:#100d1c}
+#dialog[data-view="article"] #inside{
+ position:relative;isolation:isolate;padding:clamp(28px,5vw,62px) clamp(26px,6.6vw,84px) 32px;
+ display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-content:start
+}
+#dialog[data-view="article"] #modalTitle{position:relative;grid-row:2;margin:18px 0 24px;font-size:clamp(1.55rem,3vw,2.52rem);
+ letter-spacing:-.043em;line-height:1.18;padding:0;overflow-wrap:anywhere;text-wrap:balance}
+.articleSky19{position:absolute;inset:0 0 auto;height:295px;z-index:-1;overflow:hidden;pointer-events:none;
+ background:radial-gradient(ellipse at 85% -25%,rgba(var(--a),.46),transparent 67%),linear-gradient(180deg,#26184173,transparent)}
+.articleSky19 i,.articleSky19 i:before,.articleSky19 i:after{position:absolute;content:"";border-radius:50%;border:1px solid #dac1ff33}
+.articleSky19 i{width:480px;height:150px;right:-170px;top:-47px;transform:rotate(-25deg);box-shadow:0 0 28px #bc8eff16}
+.articleSky19 i:before{inset:-12px -30px}
+.articleSky19 i:after{inset:-34px -70px}
+.articleMeta19{grid-row:1;gap:10px 18px;color:#d4cce7;font-size:.86rem;flex-wrap:wrap;padding-right:35px}
+.articleMeta19 .badge{color:var(--lilac);border-color:#d4baff44;background:#100c207a}
+.prose19{grid-row:3;border-top:1px solid #ddcaff26;padding:24px 0 34px;min-width:0}
+.prose19 p{font-size:clamp(1rem,1.32vw,1.15rem);line-height:1.82;color:#ede8fa;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.prose19 p+p,.prose19 .badge+p{margin-top:1.15em}
+.articleFoot19{grid-row:4;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;font-size:.87rem}
+.articleFoot19 .textlink{margin-inline:auto}
+@media(max-width:850px){
+ #actions15.manageWide19{display:flex;align-items:stretch}
+ .summary19{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #actions15 .extra19>.stack{display:flex}
+ #dialog[data-view="article"] #inside{padding:34px 25px 24px}
+}
+@media(max-width:540px){
+ #dialog:is([data-view="article"],[data-view="quick"],[data-view="dossier"]) #inside{padding-inline:17px}
+ .summary19>div{padding:10px}
+ .summary19 b{font-size:.83rem}
+ .dossierSwitch19{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .dossierSwitch19 .choice{padding-inline:5px;font-size:.78rem}
+ .articleFoot19 .textlink{order:3;flex-basis:100%}
+ .shopLinks19 .choice{flex:1 1 130px}
+ #dialog[data-view="article"] #modalTitle{padding-right:7px}
+ .articleMeta19{gap:9px}
+}
+</style>
 </head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
@@ -841,7 +941,7 @@ footer .smallFoot{flex-wrap:wrap;row-gap:7px}
 <footer><div class="wrap">
 <div class="row between"><a href="#/" class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiA1MiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsIiB4Mj0iLjI4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZjZjVmZiIvPjxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjZDVhY2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODYyN2ViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Im0iIHgyPSIuOSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNjMTgxZmYiLz48c3RvcCBvZmZzZXQ9Ii42MyIgc3RvcC1jb2xvcj0iIzhlMzVmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzOTlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjbCkiIGQ9Ik00IDQ3VjdoMTB2MzN6bTI5LTM1IDEwLTZ2NDBIMzN6Ii8+PHBhdGggZmlsbD0idXJsKCNtKSIgZD0iTTQgN2gxMmwyNyAzOUgzMXoiLz48cGF0aCBmaWxsPSIjZWZkNWZmIiBkPSJNNCA3aDEybDEzIDE5TDE1IDl6Ii8+PHBhdGggZmlsbD0iI2ZiZWNmZiIgZD0ibTQzIDAgMS44IDYuMUw1MSA4bC02LjIgMS43TDQzIDE2bC0yLTYuM0wzNSA4bDYtMS45eiIvPjwvc3ZnPgo=" alt="">Novaria Studio</a>
 <div class="links" id="social"></div></div>
-<div class="row between small smallFoot"><span id="copyright">© 2026 Novaria Studio</span><span>Дата основания — 20.10.2026</span><a id="email"></a></div>
+<div class="row between small smallFoot"><span id="copyright">© 2026 Novaria Studio</span><a id="email"></a></div>
 </div></footer>
 <dialog id="dialog" aria-labelledby="modalTitle"><button class="iconBtn close" aria-label="Закрыть"></button><div class="stack" id="inside"></div></dialog>
 <div role="status" id="note" hidden></div>
@@ -923,10 +1023,11 @@ document.addEventListener('keydown',ev=>{
  if(ev.key==='F12'||ev.code==='F12'||(ev.ctrlKey&&!ev.altKey&&!ev.metaKey&&
     (ev.shiftKey?['I','J','C']:['U','S']).includes(key)))ev.preventDefault()
 },true);
-function modal(title,html){
+function modal(title,html,view=''){
+ dialog.dataset.view=view;
  $('#inside').innerHTML=`<h2 id="modalTitle">${e(title)}</h2>${html}`;
  if(!dialog.open)dialog.showModal();
- decorate(dialog);dialog.scrollTop=0;$('.close').focus();
+ decorate(dialog);dialog.scrollTop=0;$('#inside').scrollTop=0;$('.close').focus({preventScroll:true});
 }
 $('.close').onclick=()=>dialog.close();
 dialog.addEventListener('click',a=>{if(a.target===dialog){const b=dialog.getBoundingClientRect();if(a.clientX<b.left||a.clientX>b.right||a.clientY<b.top||a.clientY>b.bottom)dialog.close()}});
@@ -960,16 +1061,37 @@ const tabs18={
  events:'Оформление, скидки и лимитные награды.',
  inbox:'Анкеты кандидатов и назначение ролей.',
  desk:'Обращения пользователей и ответы команды.'}
-function tabsMarkup18(){
- const groups=[['Кабинет',['profile','achievements','friends','security']],['Доступ',['buy','key','gift','help']],['Администрация',['staff','inbox','desk','audit']],['Публикации',['projects17','content','launcher','events']],['Продажи и выдачи',['codes','purchases']]]
- return groups.map(([title,ids])=>{
-  const links=ids.filter(id=>acctTabs[id]).map(id=>{
-   const [ic,name]=acctTabs[id]
-   return `<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''} title="${e(tabs18[id]||name)}">${icon(ic)}${e(name)}</a>`
-  })
-  return links.length?`<span class="adminLabel11">${title}</span>${links.join('')}`:''
+
+function tabsMarkup18(admin){
+ const ids=admin
+  ?['staff','inbox','desk','audit','codes','purchases','projects17','content','launcher','events']
+  :['profile','achievements','friends','security']
+ const links=ids.filter(id=>Object.hasOwn(acctTabs,id)).map(id=>{
+  const [ic,name]=acctTabs[id]
+  return `<a class="choice ${section===id?'active':''}" href="#/account/${id}" ${section===id?'aria-current="page"':''} title="${e(tabs18[id]||name)}">${icon(ic)}${e(name)}</a>`
  }).join('')
+ if(admin)return links+`<a class="choice return19" href="#/account/profile">${icon('user')}Личный кабинет</a>`
+ const entry=canList13()?`<a class="choice return19" href="#/account/staff">${icon('shield')}Админ-панель</a>`:''
+ return `${links}${entry}<button class="choice" data-act="logout">${icon('logout')}Выйти</button>`
 }
+function commerce19(){
+ return `<div class="row shopLinks19">
+ ${route==='plans'?'':'<a class="choice" href="#/plans">Все тарифы</a>'}
+ <a class="choice" href="#/account/buy" ${section==='buy'?'aria-current="page"':''}>Мои заказы</a>
+ <a class="choice" href="#/account/key" ${section==='key'?'aria-current="page"':''}>${icon('key')}Активировать ключ</a>
+ <a class="choice" href="#/account/gift" ${section==='gift'?'aria-current="page"':''}>${icon('gift')}Подарить доступ</a>
+ </div>`
+}
+
+
+
+
+
+
+
+
+
+
 let logoClicks=[]
 $('#logo').onclick=async ev=>{
  const t=performance.now()
@@ -1045,18 +1167,18 @@ function bindTeam(){
 function manage15(id,p,extra={},focus='',grants=[]){
  if(!canList13()||user.id===id||!(roleWeight[profile.role]>roleWeight[p.role]))return '<small>Изменения запрещены иерархией</small>'
  const can=canPreview(),show=k=>!focus||focus===k
- return `<div id="actions15" class="stack">
- ${can&&show('role')?`<div class="row"><label>Роль<select id="rank15"><option value="">Выберите роль</option>${Object.entries(roles).filter(([r])=>assignable(r)&&r!==p.role).map(([v,n])=>`<option value="${v}">${e(n)}</option>`).join('')}</select></label><button class="btn" data-change="role">Назначить</button></div>`:''}
- ${can&&show('access')?`<div class="info stack">
+ return `<div id="actions15" class="stack ${can&&!focus?'manageWide19':''}">
+ ${can&&show('role')?`<div class="row rank19"><label>Роль<select id="rank15"><option value="">Выберите роль</option>${Object.entries(roles).filter(([r])=>assignable(r)&&r!==p.role).map(([v,n])=>`<option value="${v}">${e(n)}</option>`).join('')}</select></label><button class="btn" data-change="role">Назначить</button></div>`:''}
+ ${can&&show('access')?`<div class="info stack license19">
  <label>Проект<select id="accessProject18"><option value="crowns-will-break">Crowns Will Break</option></select></label>
  <div class="row"><label>До конца дня по Москве<input type="date" id="date15" value="${date18(p.access_until)}"></label><button class="btn primary" data-change="date">Сохранить дату</button></div>
  <small>Новая дата заменит срок. Доступ по роли сохранится.</small>
  <button class="textlink fit danger10" data-change="revoke">Отозвать доступ к проекту</button></div>`:''}
- ${can&&!focus?`<details><summary>Заметка, плащ и устройство</summary><div class="stack">
+ ${can&&!focus?`<details class="extra19"><summary>Заметка, плащ и устройство</summary><div class="stack">
  <label>Заметка<textarea id="note15" maxlength="2000">${e(extra.note||'')}</textarea></label><button class="choice" data-change="note">Сохранить заметку</button>
  <select id="cloak15">${options14({'':'Без плаща',beta:'Плащ тестера',founder:'Плащ основателя'},extra.cloak||'')}</select><button class="choice" data-change="cloak">Сохранить плащ</button>
  <button class="choice" data-change="hwid">Отвязать компьютер</button></div></details>`:''}
- ${show('block')?`<details ${focus?'open':''}><summary>Блокировки</summary><div class="stack">
+ ${show('block')?`<details class="locks19" open><summary>Блокировки</summary><div class="stack">
  <button class="choice" data-change="online">${p.online_blocked?'Разблокировать онлайн':'Заблокировать онлайн'}</button>
  <small>Запрет онлайна сохраняет доступ к одиночной игре.</small>
  ${p.blocked?'':'<input id="reason15" maxlength="300" placeholder="Причина полной блокировки" aria-label="Причина блокировки">'}
@@ -1311,23 +1433,57 @@ function orderRow11(o){
  return `<div class="info"><div class="row between"><b>${duration(o.days)} · ${rub(o.amount)}</b><span class="badge">${e(({paid:'Оплачен',pending:'Ожидает оплаты',cancelled:'Отменён'})[o.status])}</span></div>
  <small>${e(time(o.created_at))} · <span data-copyable>${e(o.id)}</span></small></div>`
 }
+
+function dossierMarkup19(id,p,d,focus){
+ const name=p.nickname||'Без ника'
+ const player=`<div class="identity19"><div class="avatar" aria-hidden="true">${e(name.slice(0,1).toUpperCase())}</div><div><h3>${e(name)}</h3>${roleTag(p.role)}</div></div>`
+ const manage=manage15(id,p,d.extras||{},focus,d.grants)
+ const block=(label,status)=>`<div><small>${label}</small><b class="${status?'blocked19':'available19'}">${status?'Заблокирован':'Без блокировки'}</b></div>`
+ const sub=p.access_until?(Date.parse(p.access_until)>Date.now()?'До ':'Истекла ')+e(date18(p.access_until)):'Нет подписки'
+ const summary=`<div class="summary19">
+  <div><small>Регистрация</small><b>${p.created_at?e(date18(p.created_at)):'—'}</b></div>
+  <div><small>Подписка · Crowns Will Break</small><b>${sub}</b></div>
+  ${block('Аккаунт',p.blocked)}${block('Онлайн',p.online_blocked)}</div>`
+ const rules=access15(p.role)
+ const grants=d.grants.map(g=>`<span>${e(prodTitle(g.slug))} · ${g.expires_at?e(time(g.expires_at)):'Бессрочный доступ'}</span>`).join('')
+ if(focus)return `${player}${focus==='access'?`<small>Подписка · ${sub}</small>`:''}${manage}`
+ const pages=[['manage','Управление',manage]]
+ if(canPreview())pages.push(
+  ['orders','Заказы · '+d.orders.length,d.orders.map(orderRow11).join('')||'<p>Заказов пока нет.</p>'],
+  ['badges','Достижения · '+d.badges.length,d.badges.length?`<div class="awards19">${d.badges.map(b=>`<div class="info">${icon('trophy')} ${e(b.title)}</div>`).join('')}</div>`:'<p>Пока нет достижений.</p>'],
+  ['logs','Журнал',logRows(d.logs)]
+ )
+ return `${player}${summary}
+ ${rules||grants?`<div class="row grants19">${rules?`<span>${e(rules)}</span>`:''}${grants}</div>`:''}
+ ${pages.length>1?`<div class="row dossierSwitch19" role="group" aria-label="Раздел досье">${pages.map(([key,title],i)=>`<button class="choice" type="button" aria-controls="sheet19-${key}" aria-pressed="${i===0}" data-sheet19="${key}">${e(title)}</button>`).join('')}</div>`:''}
+ ${pages.map(([key,,body],i)=>`<section class="sheet19" id="sheet19-${key}" ${i?'hidden':''}>${body}</section>`).join('')}`
+}
+function bindDossierTabs19(box){
+ const buttons=box.querySelectorAll('[data-sheet19]')
+ for(const button of buttons)button.onclick=()=>{
+  for(const other of buttons)other.setAttribute('aria-pressed',String(other===button))
+  for(const panel of box.querySelectorAll('.sheet19'))panel.hidden=panel.id!==button.getAttribute('aria-controls')
+ }
+}
+
 async function dossier11(id,focus=''){
  if(!canList13())return;
- modal(({access:'Доступ к проекту',role:'Смена роли',block:'Блокировки'})[focus]||'Досье игрока','<div id="dossier11" class="stack">Загрузка…</div>');
+ modal(({access:'Доступ к проекту',role:'Смена роли',block:'Блокировки'})[focus]||'Досье игрока','<div id="dossier11" class="stack">Загрузка…</div>',focus?'quick':'dossier');
  const box=$('#dossier11');
  try{
  const d=await online17('file',{player:id});
  if(!box.isConnected||!canList13())return;
  const p=d.profile;
  for(const key of ['grants','orders','badges','logs'])if(!Array.isArray(d[key]))d[key]=[];
- box.innerHTML=`<div class="row between"><b>${e(p.nickname)}</b>${roleTag(p.role)}</div>
- <small>Регистрация · ${p.created_at?e(time(p.created_at)):'—'} · Аккаунт: ${p.blocked?'заблокирован':'активен'} · Онлайн: ${p.online_blocked?'заблокирован':'без блокировки'}</small>
- <small>${p.access_until?(Date.parse(p.access_until)>Date.now()?'Подписка до ':'Подписка истекла ')+e(time(p.access_until)):'Нет подписки'} ${e(access15(p.role))}</small>
- ${d.grants.map(g=>'<small>'+e(prodTitle(g.slug))+' · '+(g.expires_at?e(time(g.expires_at)):'Бессрочный доступ')+'</small>').join('')}
- ${manage15(id,p,d.extras||{},focus,d.grants)}
- ${!focus&&canPreview()?`<details><summary>Заказы · ${d.orders.length}</summary>${d.orders.map(orderRow11).join('')}</details>
- <details><summary>Достижения · ${d.badges.length}</summary>${d.badges.map(b=>'<p>'+e(b.title)+'</p>').join('')}</details>
- <details><summary>Последние события</summary>${logRows(d.logs)}</details>`:''}`;
+ box.innerHTML=dossierMarkup19(id,p,d,focus);
+ bindDossierTabs19(box);
+
+
+
+
+
+
+
  bindDossier15(id,p,d.grants,focus)
  }catch{box.textContent='Не удалось открыть досье. Проверьте права и миграцию 017.'}
 }
@@ -1392,11 +1548,11 @@ function home(){
  </div><button class="down" data-act="about" aria-label="О студии">${icon('chevron')}</button></section>
  <section class="about" id="about"><div class="wrap"><div class="lineTitle"><i></i><h2>О студии</h2><i></i></div><div class="grid">${dirs.map(([k,t,p,to],i)=>`<a class="card" href="#/${to}">${emblem(["castle","cpu","people"][i])}<div class="cardBody"><h3 class="heading">${t}</h3><p>${p}</p></div></a>`).join('')}</div></div></section>`
 }
-const fallbackNews=[
- {title:'Как жители выбирают место для лагеря',kind:'roadmap',body:'В Medieval Evolution жители сравнивают несколько участков. На склоне дому понадобятся опоры, а рядом с густым лесом строителю нужен свободный проход. От этих условий зависит, какой вариант попадёт в план поселения.\n\nПлан первого постоянного дома составляется ещё в лагере. Мы проверяем, как строители справляются с нехваткой материалов и продолжают стройку после перезапуска мира.',art:0},
- {title:'Единый аккаунт Novaria',kind:'news',body:'На сайте можно управлять профилем, активировать коды и обращаться в поддержку. В лаунчере тот же аккаунт открывает доступные проекты.',art:1},
- {title:'Присоединяйся к Novaria Studio',kind:'announcement',body:'Ищем тестировщиков, модераторов и художников. Если тебе близка идея живого средневекового мира, расскажи о себе и о том, чем хотел бы заняться. На странице команды можно отправить анкету.',art:2}
-];
+
+
+
+
+
 const kinds={roadmap:'Разработка',announcement:'Объявление',news:'Новости',patch:'Обновление',maintenance:'Технические работы'};
 const roleWeight=Object.freeze({creator:100,co_owner:90,curator:85,admin:80,moderator:50,media:30,art:30,tester:30,player:10});
 const roles={creator:'Создатель',co_owner:'Совладелец',curator:'Куратор',admin:'Администратор',moderator:'Модератор',media:'Медиа',art:'Контент / 3D',tester:'Тестер',player:'Игрок'};
@@ -1406,7 +1562,7 @@ function cwb(){modal('Crowns Will Break',`${emblem("crown")}<p>Проект Nova
 let displayedNews=[],newsCount=6;
 function newsCards(list){
  displayedNews=list;
- return '<div class="stack">'+list.slice(0,newsCount).map((n,i)=>`<article class="newsRow card">${emblem(["castle","cpu","people"][n.art??i%3])}<div class="cardBody"><div class="row"><span class="badge">${e(kinds[n.kind]||'Новости')}</span><small>${e(n.created_at?new Date(n.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'От студии')}</small></div><h3>${e(n.title)}</h3><p class="newsText">${e(n.body)}</p><button class="fit textlink" data-act="article" data-idx="${i}">Читать полностью</button></div></article>`).join('')+(newsCount<list.length?'<button class="btn" data-act="more">Показать ещё</button>':'')+'</div>'
+ return '<div class="stack">'+list.slice(0,newsCount).map((n,i)=>`<article class="newsRow card">${emblem(["castle","cpu","people"][i%3])}<div class="cardBody"><div class="row"><span class="badge">${e(kinds[n.kind]||'Новости')}</span><small>${e(n.created_at?new Date(n.created_at).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'От студии')}</small></div><h3>${e(n.title)}</h3><p class="newsText">${e(n.body)}</p><button class="fit textlink" data-act="article" data-idx="${i}">Читать полностью</button></div></article>`).join('')+(newsCount<list.length?'<button class="btn" data-act="more">Показать ещё</button>':'')+'</div>'
 }
 
 
@@ -1415,38 +1571,65 @@ function newsCards(list){
 
 async function loadContent(){
  const node=$('#feed');if(!node)return;
- let html='';
+ displayedNews=[];
  try{
-  if(!db)html=newsCards(fallbackNews);
-  else{
-   const r=await siteRpc13('studio_web_news');
-   if(!node.isConnected)return;if(r.error)throw r.error;
-   html=newsCards(r.data.length?r.data:fallbackNews);
-  }
- }catch{if(!node.isConnected)return;html='<div class="status">Не удалось загрузить новости. <button class="textlink" data-act="retry">Повторить</button></div>'+newsCards(fallbackNews)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- if(node.isConnected){node.innerHTML=html;decorate(node)}
+  if(!db){node.textContent=authReady?'Сервис новостей недоступен.':'Загрузка…';return}
+  const {data,error}=await siteRpc13('studio_web_news');
+  if(!node.isConnected)return;
+  if(error||!Array.isArray(data))throw error||Error('news');
+  node.innerHTML=data.length?newsCards(data):'<p class="emptyNews19">Публикаций пока нет.</p>';
+  decorate(node)
+ }catch{
+  if(node.isConnected)node.innerHTML='<div class="status">Не удалось загрузить новости. <button class="textlink" data-act="retry">Повторить</button></div>'
+ }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function projects(){return page('Проекты','Игры и технологии Novaria Studio.', '<div class="stack spaced" id="catalog17">'+flagship+'</div>')}
 function news(){return page('Новости','', '<div class="stack" id="catalog17"></div><div id="feed" class="stack">Загрузка…</div>')}
+
 function article(i){
- const n=displayedNews[i];if(!n)return;
- modal(n.title,`<div class="row"><span class="badge">${e(kinds[n.kind]||'Новости')}</span>${n.stage?'<small>'+e(n.stage)+'</small>':''}</div><p class="newsText">${e(n.body)}</p><a href="#/${n.art===2?'team':'projects'}" class="btn">${n.art===2?'В команду':'К проектам'}</a>`);
+ const n=displayedNews[i]
+ if(!n)return
+ const body=String(n.body||'').trim()
+ const stamp=n.created_at&&Number.isFinite(Date.parse(n.created_at))?new Date(n.created_at).toLocaleDateString('ru-RU',{year:'numeric',month:'long',day:'numeric'}):''
+ const minutes=Math.max(1,Math.ceil(body.split(/\s+/).length/200))
+ const paragraphs=body.split(/\r?\n\s*\r?\n/).filter(Boolean).map(t=>`<p>${e(t)}</p>`).join('')
+ const turn=(index,label)=>displayedNews[index]?`<button class="choice" data-act="article" data-idx="${index}">${label}</button>`:''
+ modal(n.title,`<div class="articleSky19" aria-hidden="true"><i></i></div>
+ <div class="articleMeta19 row"><span class="badge">${e(kinds[n.kind]||'Новости')}</span>${stamp?`<time>${e(stamp)}</time>`:''}<span>${minutes} мин чтения</span></div>
+ <article class="prose19">${n.stage?`<div class="badge">${e(n.stage)}</div>`:''}${paragraphs}</article>
+ <div class="articleFoot19 row">${turn(i-1,'← Предыдущая')}<button class="textlink" data-six="stay">К ленте новостей</button>${turn(i+1,'Следующая →')}</div>`,'article')
 }
+
+
+
+
 
 const jobs=[
  ['Тестер','shield','Проверяй новые проекты и обновления до релиза. Чётко фиксируй шаги, при которых возникла ошибка, чтобы разработчики могли её устранить. Прикладывай видео или журнал ошибок без личных данных.'],
@@ -1458,7 +1641,7 @@ function roleTag(role){
  return `<span class="badge roleTag">${icon(({creator:'crown',co_owner:'crown',curator:'shield',admin:'crown',tester:'shield',moderator:'people',media:'pad',art:'art'})[role]||'user')}${e(roles[role]||'Игрок')}</span>`
 }
 function team(){
- return page('Команда','Выбери направление и расскажи о своём опыте.',`<div class="stack" id="catalog17"></div><div class="grid jobs7">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>
+ return page('Команда','Выбери направление и расскажи о своём опыте.',`<div class="grid jobs7">${jobs.map(([name,ic,desc],i)=>`<article class="card">${emblem(ic)}<div class="cardBody"><h3 class="heading">${name}</h3><p>${desc}</p><div class="tail"><button class="btn" style="width:100%" data-act="apply" data-idx="${i}">${icon('mail')}Откликнуться</button></div></div></article>`).join('')}</div>
 `)
 }
 
@@ -1859,7 +2042,7 @@ async function keyPanel15(){
    try{codes=await site18(single?'single':'create',d)}catch(err){if(!single||!missing18(err))throw err;codes=await control15('keys',d)}
    fields.result.value=codes.join('\n')
    result.hidden=false;copy.textContent='Скопировать'
-   feedback(msg,single?'Ключей создано — '+codes.length:'Код готов. Получатели вводят его на сайте в разделе «Активация ключа».')
+   feedback(msg,single?'Ключей создано — '+codes.length:'Код готов. Получатели вводят его на сайте в разделе «Тарифы» → «Активировать ключ».')
   }catch(err){feedback(msg,issue18(err),true)}finally{f.inert=false}
  }
  async function view(op,offset=0){
@@ -1897,7 +2080,7 @@ async function keyPanel15(){
 }
 async function claim18(f,code,msg,btn){
  const part=f.querySelector('[data-claim18]')
- if(!part)return feedback(msg,'Общий код нужно активировать в своём профиле.',true)
+ if(!part)return feedback(msg,'Общий код нужно активировать на странице активации ключа.',true)
  const show=state=>feedback(msg,({pending:'Подтверждение на проверке. Введите код повторно, чтобы узнать решение.',approved:'Доступ выдан. Проверьте раздел «Профиль и статус».',declined:'Заявка отклонена. Если это ошибка, обратитесь в поддержку.'})[state])
  try{
   if(part.dataset.code!==code){
@@ -1924,13 +2107,13 @@ const topics18=[
  ['Аккаунт и безопасность',[
  ['Нужен ли отдельный аккаунт для лаунчера?','Нет. Создай аккаунт Novaria на сайте. Этот же адрес и пароль подходят для лаунчера. Если уже регистрировался, просто войди.'],
  ['Как восстановить доступ?','На странице входа нажми «Забыли пароль?» и укажи почту аккаунта. Проверь папку «Спам». Открывай только последнее письмо и никому не передавай ссылку восстановления.'],
- ['Где сменить ник и найти друзей?','В личном кабинете открой «Профиль и статус». Для ника подходят латинские буквы, цифры и знак подчёркивания. Длина — от 3 до 16 символов. Ниже можно найти друга по нику и отправить приглашение.']]],
+ ['Где сменить ник и найти друзей?','В личном кабинете открой «Профиль и статус». Для ника подходят латинские буквы, цифры и знак подчёркивания. Длина — от 3 до 16 символов. Во вкладке «Друзья» ищи игроков по нику и отправляй приглашения.']]],
  ['Покупки, ключи и поддержка',[
  ['Один тариф подходит для всех проектов?','Тариф действует для проекта, указанного при оформлении. Перед оплатой проверь название, срок и сумму. Даты доступа видны в профиле, история заказов — в разделе «Тарифы».'],
- ['Как получить доступ по коду автора?','В разделе «Активация ключа» введи код и посмотри условия. Если нужно выполнить задание, отправь подтверждение через форму. Введи тот же код повторно, чтобы узнать результат проверки.'],
+ ['Как получить доступ по коду автора?','Открой «Тарифы» → «Активировать ключ». Введи код и посмотри условия. Если нужно выполнить задание, отправь подтверждение через форму. Введи тот же код повторно, чтобы узнать результат проверки.'],
  ['Ключ не сработал. Что проверить?','Проверь, с какого аккаунта ты вошёл, и скопируй код без пробелов. У раздачи может закончиться срок или лимит. Если вопрос остался, укажи название проекта и текст ошибки в обращении. Сам ключ не присылай.'],
  ['Донат через CloudTips открывает доступ?','Нет. Это добровольная поддержка студии. Покупки и выдача доступа оформляются отдельно.'],
- ['Что делать, если оплата прошла, а доступ не появился?','Обнови статус заказа в личном кабинете. Если он не изменился, обратись в поддержку с номером заказа и временем оплаты. Не плати второй раз и не отправляй реквизиты карты.']]]
+ ['Что делать, если оплата прошла, а доступ не появился?','Открой «Тарифы» → «Мои заказы» и обнови статус заказа. Если он не изменился, обратись в поддержку с номером заказа и временем оплаты. Не плати второй раз и не отправляй реквизиты карты.']]]
 ]
 function faq(){
  return page('Частые вопросы','Выбери тему или найди ответ по словам.',`<div class="faq stack">
@@ -2027,10 +2210,10 @@ function plans(){
  const festive=discount?EVENTS[active]+' · Скидки до '+discount+'%':EVENTS[active];
  const gain=Math.round((1-offer(byDays(365),preview).amount*30/(offer(byDays(30),preview).amount*365))*100);
 
- return page('Тарифы','Выбери срок доступа к Crowns Will Break.',`${discount||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
+ return page('Тарифы','Выбери срок доступа к Crowns Will Break.',`${commerce19()}${discount||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
  <article class="card plan stack"><div class="row between">${icon(k,'big')}${days===7?'':`<span class="badge">${days===365?(gain>0?'Выгода '+gain+'%':'На год'):'Основной вариант'}</span>`}</div><h2>${name}</h2>${cost(p,preview)}<p>${duration(days)} · ${(price/days).toLocaleString('ru-RU',{maximumFractionDigits:2})} ₽ в день</p><ul>${benefits(days)}</ul>
  <a class="btn ${days===30?'primary':''}" href="#/account/buy/${days}">Выбрать на ${duration(days)}</a></article>`}).join('')}</div>
- <div class="row between spaced"><p>Уже есть лицензионный ключ?</p><a class="btn" href="#/account/key">${icon('key')}Активировать ключ</a></div><p class="small spaced">Выгода за год округлена и рассчитана относительно 365 дней по цене 30-дневного доступа. Покупка Minecraft в стоимость не входит.</p>`);
+ <p class="small spaced">Выгода за год округлена и рассчитана относительно 365 дней по цене 30-дневного доступа. Покупка Minecraft в стоимость не входит.</p>`);
 }
 function support(){
  amount=300;total=0;goalKnown=false;
@@ -2143,7 +2326,7 @@ const dest=new URL(location.href);
 const ref=dest.searchParams.get('ref');
 const baseURL=location.href.split(/[?#]/)[0];
 const inviteURL=token=>baseURL+'?ref='+encodeURIComponent(token)+'#/account/register';
-const acctTabs={profile:['user','Профиль и статус'],achievements:['trophy','Достижения'],help:['mail','Техподдержка'],buy:['pad','Тарифы'],key:['key','Активация ключа'],friends:['people','Пригласить друзей'],gift:['gift','Подарок другу'],security:['lock','Безопасность']};
+const acctTabs={profile:['user','Профиль и статус'],achievements:['trophy','Достижения'],help:['mail','Техподдержка'],buy:['pad','Тарифы и заказы'],key:['key','Активация ключа'],friends:['people','Друзья'],gift:['gift','Подарок другу'],security:['lock','Безопасность']};
 const time=v=>new Date(v).toLocaleString('ru-RU',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const getPlan=()=>byDays(selectedDays);
 const currentOrder=()=>orders.find(o=>o.days===selectedDays&&o.status==='pending');
@@ -2153,10 +2336,15 @@ function account(){
  if(!authReady)return page('Личный кабинет','Проверяем сессию…','');
  if(!user)return authView();
  if(loading&&!profile)return page('Личный кабинет','Загрузка профиля…','');
- const tabs=tabsMarkup18();
- return page('Личный кабинет','',`<div class="account ${tabs18[section]?'admin18':''}">
- <div class="panel tabs stack">${tabs}<button class="choice" data-act="logout">${icon('logout')}Выйти</button></div>
- <div class="stack">${accountError?'<div class="status">'+e(accountError)+' <button class="textlink" data-act="reload">Обновить</button></div>':''}
+ const admin=Object.hasOwn(tabs18,section);
+ const shop=['buy','key','gift'].includes(section);
+ const notice=accountError?'<div class="status">'+e(accountError)+' <button class="textlink" data-act="reload">Обновить</button></div>':'';
+ if(shop)return page(acctTabs[section][1],'','<div class="stack shop19">'+commerce19()+notice+'<section class="panel stack">'+tabContent()+'</section></div>');
+ if(section==='help')return help18();
+ const tabs=tabsMarkup18(admin);
+ return page(admin?'Админ-панель':'Личный кабинет','',`<div class="account ${tabs18[section]?'admin18':''}">
+ <div class="panel tabs stack">${tabs}</div>
+ <div class="stack">${notice}
  <section class="panel stack"><h2 class="heading">${icon(acctTabs[section][0])}${acctTabs[section][1]}</h2>${tabs18[section]?'<small class="small">'+e(tabs18[section])+'</small>':''}${tabContent()}</section></div></div>`);
 }
 function authView(){
@@ -2325,7 +2513,7 @@ function tabContent(){
  <div class="info"><small>Электронная почта</small><p>${e(user.email)}</p></div>${profile?.blocked?'<div class="status error">Аккаунт заблокирован. Свяжись со студией.</div>':''}
  ${nicknameForm()}
  <div class="info stack" id="progress17">${progress17()}</div>
- ${profile&&!profile.blocked?'<section class="stack" id="friends17"></section>':''}
+
  <h3>Доступ к проектам</h3>${profile&&!profile.blocked&&access15(profile.role)?'<p>'+e(access15(profile.role))+'</p>':''}${licenses||(accountError||access15(profile?.role)?'':'<p>Нет активных подписок.</p>')}
  `;
  }
@@ -2341,11 +2529,11 @@ function tabContent(){
  ${url?`<a href="${e(url)}" class="btn primary" target="_blank" rel="noopener">Оплатить ${rub(o.amount)}</a>`:`<p>Ссылка на оплату ещё не выдана. Запроси её у студии по почте.</p><a class="btn primary" href="${e(msg)}">${icon('mail')}Запросить ссылку</a>`}
  <button class="textlink fit" data-act="reload">Обновить заказ</button>${orderActions11(o,false)}`:sim?'<a class="btn fit" href="#/account/events">К сезонным событиям</a>':`<p>Заказ без автоматического списания. Ссылку на оплату выдаёт студия. После подтверждения платежа срок добавится к твоему доступу.</p><form class="stack" id="orderForm"><button class="btn primary">Оформить заказ на ${duration(p.days)}</button>${statusBox}</form>`}
  ${orders.length?'<h3>Заказы</h3>'+orders.filter(entry=>entry.id!==o?.id).map(o=>`<div class="info"><b>${duration(o.days)} · ${rub(o.amount)}</b><p class="small">${e(time(o.created_at))} · ${e(({pending:'Ожидает оплаты',paid:'Оплачен',cancelled:'Отменён'})[o.status])}</p>${orderActions11(o)}</div>`).join(''):''}
- <a class="textlink fit" href="#/account/key">У меня есть ключ</a>`;
+ `;
  }
  if(section==='friends'){
- return `<p>Отправь ссылку другу. При регистрации по ней его аккаунт будет связан с твоим приглашением.</p>${invite?.code?`<label data-copyable>Твоя реферальная ссылка<input id="invite" readonly value="${e(inviteURL(invite.code))}"></label>
- <button class="btn fit primary" data-act="copyInvite">${icon('copy')}Скопировать ссылку</button><p>Приглашений принято — <b>${fmt(invite.invited)}</b></p>`:'<div class="status">Приглашения пока недоступны. <button class="textlink" data-act="reload">Обновить</button></div>'}`;
+ return `${profile&&!profile.blocked?'<section class="stack" id="friends17"></section>':''}<details class="info"><summary>Пригласить друга по ссылке</summary><p>Отправь ссылку другу. При регистрации по ней его аккаунт будет связан с твоим приглашением.</p>${invite?.code?`<label data-copyable>Твоя реферальная ссылка<input id="invite" readonly value="${e(inviteURL(invite.code))}"></label>
+ <button class="btn fit primary" data-act="copyInvite">${icon('copy')}Скопировать ссылку</button><p>Приглашений принято — <b>${fmt(invite.invited)}</b></p>`:'<div class="status">Приглашения пока недоступны. <button class="textlink" data-act="reload">Обновить</button></div>'}</details>`;
  }
  if(section==='security'){
  return `<form id="security" class="stack"><p>${recovering?'Установи новый пароль, чтобы завершить восстановление.':'Изменения вступят в силу и в Novaria Launcher.'}</p>
@@ -2457,7 +2645,7 @@ async function handleSubmit(a){
  }else{
  const gift=f.id==='gift',code=v.code.trim();
  if(/^NV18-/i.test(code)){
-  if(gift)return feedback(node,'Код раздачи вводит сам получатель в разделе «Активация ключа».',true);
+  if(gift)return feedback(node,'Код раздачи вводит сам получатель в разделе «Тарифы» → «Активировать ключ».',true);
   await claim18(f,code.toUpperCase(),node,btn);return
  }
  const product=code.startsWith('NV15-')?await control15('redeem',{code,recipient:gift?v.recipient.trim():null}):await request(gift?siteRpc13('studio_gift',{recipient:v.recipient.trim(),activation_code:code}):siteRpc13('activate_product',{activation_code:code}));
@@ -4797,7 +4985,7 @@ const progress17=()=>{
  return `<div class="row between"><b>Достижения: ${total??'…'} / 30</b><a href="#/account/achievements" class="btn">Открыть достижения</a></div><progress max="30" ${total==null?'':`value="${total}"`}></progress>`
 }
 async function friends17(root){
- root.innerHTML=`<h3>Друзья</h3><input type="search" aria-label="Найти игрока по нику" placeholder="Поиск по нику" maxlength="16"><div class="stack" data-hits></div><div class="stack" data-people></div><small role="status"></small>`
+ root.innerHTML=`<input type="search" aria-label="Найти игрока по нику" placeholder="Поиск по нику" maxlength="16"><div class="stack" data-hits></div><div class="stack" data-people></div><small role="status"></small>`
  const input=root.querySelector('input'),msg=root.querySelector('small'),hits=root.querySelector('[data-hits]'),people=root.querySelector('[data-people]')
  let list=[],timer,seq=0,rev=0
  const row=m=>{
@@ -4886,10 +5074,10 @@ async function catalog17(root,kind,slug,id){
   const c=await request(db.rpc('studio_catalog17'))
   if(!root.isConnected)return
   if(kind==='admin')return editor17(root,c,slug,id)
-  if(kind==='team'){
-   root.innerHTML=c.team.length?'<h2>Команда студии</h2><div class="grid">'+c.team.map(x=>`<div class="info row"><b>${e(x.nickname)}</b>${roleTag(x.role)}</div>`).join('')+'</div>':''
-   return
-  }
+
+
+
+
   const posts=c.posts.filter(t=>t.stage!=='draft')
   const post=t=>`<article class="panel stack entry17"><div class="row between"><span class="badge">${postStages17[t.stage]} · ${e(t.version)}</span><small>${e(c.projects.find(p=>p.slug===t.slug)?.title)} · ${date17(t.release_date)}</small></div><h3>${e(t.title)}</h3><p>${e(t.features)}</p><details><summary>Список изменений</summary><p>${e(t.changes)}</p></details></article>`
   if(kind==='projects'&&!c.projects.length)return;
