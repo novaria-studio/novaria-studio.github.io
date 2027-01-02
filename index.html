@@ -2351,7 +2351,7 @@ function plans(){
  const festive=discount?EVENTS[active]+' · Скидки до '+discount+'%':EVENTS[active];
  const gain=Math.round((1-offer(byDays(365),preview).amount*30/(offer(byDays(30),preview).amount*365))*100);
 
- return page('Тарифы','Выбери срок доступа к Crowns Will Break.',`${commerce19()}${discount||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
+ return page('Тарифы','Выбери срок доступа к Crowns Will Break.',`<div class="info row" role="note"><span class="badge">ЮKassa</span><span>Онлайн-оплата в процессе подключения</span></div>${commerce19()}${discount||preview?`<div class="festivalLine">${icon("gift")} ${e(festive)} ${preview?" · Предпросмотр, цены заказа не меняются":""}</div>`:""}<div class="grid">${STUDIO.plans.map(p=>{const {name,days,icon:k}=p,price=offer(p,preview).amount;return `
  <article class="card plan stack"><div class="row between">${icon(k,'big')}${days===7?'':`<span class="badge">${days===365?(gain>0?'Выгода '+gain+'%':'На год'):'Основной вариант'}</span>`}</div><h2>${name}</h2>${cost(p,preview)}<p>${duration(days)} · ${(price/days).toLocaleString('ru-RU',{maximumFractionDigits:2})} ₽ в день</p><ul>${benefits(days)}</ul>
  <a class="btn ${days===30?'primary':''}" href="#/account/buy/${days}">Выбрать на ${duration(days)}</a></article>`}).join('')}</div>
  <p class="small spaced">Выгода за год округлена и рассчитана относительно 365 дней по цене 30-дневного доступа. Покупка Minecraft в стоимость не входит.</p>`);
@@ -2668,7 +2668,7 @@ function tabContent(){
  let url=null;
  if(o?.checkout_url){try{const u=new URL(o.checkout_url);if(u.protocol==='https:'&&!u.username&&!u.password)url=u.href}catch{}}
  const msg=o?mail('Заказ Crowns Will Break '+o.id,'Здравствуйте! Прошу прислать ссылку на оплату заказа '+o.id+' на '+duration(o.days)+'. Сумма '+rub(o.amount)+'.'):'';
- return `<h3>Crowns Will Break</h3><div class="choices">${STUDIO.plans.map(t=>`<a class="choice ${t.days===selectedDays?'active':''}" href="#/account/buy/${t.days}">${duration(t.days)}</a>`).join('')}</div>
+ return `<div class="info row" role="note"><span class="badge">ЮKassa</span><span>Онлайн-оплата в процессе подключения</span></div><h3>Crowns Will Break</h3><div class="choices">${STUDIO.plans.map(t=>`<a class="choice ${t.days===selectedDays?'active':''}" href="#/account/buy/${t.days}">${duration(t.days)}</a>`).join('')}</div>
  ${o?`<div class="money">${rub(o.amount)}</div>${o.amount!==offer(p).amount?"<p>Для этого заказа сохранена исходная сумма. Чтобы оформить по новой цене, отмени неоплаченный заказ и создай новый.</p>":""}`:sim?'<small>Предпросмотр · '+e(EVENTS[active])+'</small>'+cost(p,true)+'<p>Текущая цена заказа по календарю — '+rub(offer(p).amount)+'. Для оформления верни режим «По календарю».</p>':cost(p)}
  ${o?`<p>Номер заказа</p><small>${e(o.id)}</small><p>Доступ откроется, когда заказ получит статус «Оплачен». Если деньги уже списаны, нажми «Обновить заказ». Не оплачивай его повторно.</p>
  ${url?`<a href="${e(url)}" class="btn primary" target="_blank" rel="noopener">Оплатить ${rub(o.amount)}</a>`:`<p>Ссылка на оплату ещё не выдана. Запроси её у студии по почте.</p><a class="btn primary" href="${e(msg)}">${icon('mail')}Запросить ссылку</a>`}
